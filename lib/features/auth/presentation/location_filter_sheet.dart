@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/widgets/all_exhibitin_enm.dart';
 import '../model/location_model.dart';
 import '../viewmodel/location_viewmodel.dart';
 import '../viewmodel/exhibition_viewmodel.dart';
+import 'all_events_screen.dart';
 
 class LocationFilterSheet extends ConsumerWidget {
   const LocationFilterSheet({super.key});
@@ -143,14 +145,23 @@ class LocationFilterSheet extends ConsumerWidget {
                         return;
                       }
 
-                      ref.read(exhibitionProvider.notifier)
-                          .applyLocationFilter(
-                        country: locationState.selectedCountry!.name,
-                        stateCode: locationState.selectedState!.name,
-                        city: locationState.selectedCity!.name,
-                      );
+                      final country = locationState.selectedCountry!.name;
+                      final stateName = locationState.selectedState!.name;
+                      final city = locationState.selectedCity!.name;
 
-                      Navigator.pop(context);
+                      final navigator = Navigator.of(context);
+                      navigator.pop();
+                      navigator.push(
+                        MaterialPageRoute(
+                          builder: (_) => AllEventsScreen(
+                            title: "Exhibitions in $city",
+                            type: ExhibitionType.location,
+                            filterCountry: country,
+                            filterState: stateName,
+                            filterCity: city,
+                          ),
+                        ),
+                      );
                     },
                     child: Container(
                       width: double.infinity,

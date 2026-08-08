@@ -3,4 +3,5 @@ enum ExhibitionType {
   ongoing,
   previous,
   my,
+  location,
 }

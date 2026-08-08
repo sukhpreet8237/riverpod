@@ -29,12 +29,18 @@ import '../viewmodel/exhibition_viewmodel.dart';
 class AllEventsScreen extends ConsumerStatefulWidget {
   final String title;
   final ExhibitionType type;
+  final String? filterCountry;
+  final String? filterState;
+  final String? filterCity;
 
 
    AllEventsScreen({
     super.key,
     required this.title,
     required this.type,
+    this.filterCountry,
+    this.filterState,
+    this.filterCity,
   });
 
   @override
@@ -77,6 +83,14 @@ class _AllEventsScreenState extends ConsumerState<AllEventsScreen> {
               .fetchMyExhibitions();
           break;
 
+        case ExhibitionType.location:
+          ref.read(exhibitionProvider.notifier).applyLocationFilter(
+            country: widget.filterCountry!,
+            stateCode: widget.filterState!,
+            city: widget.filterCity!,
+          );
+          break;
+
       }
     });
     _scrollController.addListener(_loadMore);
@@ -101,6 +115,9 @@ class _AllEventsScreenState extends ConsumerState<AllEventsScreen> {
           ref.read(exhibitionProvider.notifier).loadMorePrevious();
           break;
         case ExhibitionType.my:
+          break;
+
+        case ExhibitionType.location:
           break;
 
       }
@@ -143,6 +160,11 @@ class _AllEventsScreenState extends ConsumerState<AllEventsScreen> {
 
       case ExhibitionType.my:
         events = myState.myExhibitions;
+        totalCount = events.length;
+        break;
+
+      case ExhibitionType.location:
+        events = exhibitionState.filteredExhibitions;
         totalCount = events.length;
         break;
     }
@@ -282,6 +304,10 @@ class _AllEventsScreenState extends ConsumerState<AllEventsScreen> {
                                   case ExhibitionType.my:
 
                                     break;
+
+                                  case ExhibitionType.location:
+
+                                    break;
                                 }
 
                                 return;
@@ -301,6 +327,10 @@ class _AllEventsScreenState extends ConsumerState<AllEventsScreen> {
                                   ref.read(exhibitionProvider.notifier).searchPrevious(value);
                                   break;
                                 case ExhibitionType.my:
+
+                                  break;
+
+                                case ExhibitionType.location:
 
                                   break;
                               }

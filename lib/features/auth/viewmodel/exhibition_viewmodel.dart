@@ -130,6 +130,7 @@ class ExhibitionState {
   final List<Exhibition> upcomingExhibitions;
   final List<Exhibition> ongoingExhibitions;
   final List<Exhibition> previousExhibitions;
+  final List<Exhibition> filteredExhibitions;
 
   final int upcomingTotal;
   final int ongoingTotal;
@@ -141,6 +142,7 @@ class ExhibitionState {
     this.upcomingExhibitions = const [],
     this.ongoingExhibitions = const [],
     this.previousExhibitions = const [],
+    this.filteredExhibitions = const [],
     this.upcomingTotal = 0,
     this.ongoingTotal = 0,
     this.previousTotal = 0,
@@ -152,6 +154,7 @@ class ExhibitionState {
     List<Exhibition>? upcomingExhibitions,
     List<Exhibition>? ongoingExhibitions,
     List<Exhibition>? previousExhibitions,
+    List<Exhibition>? filteredExhibitions,
     int? upcomingTotal,
     int? ongoingTotal,
     int? previousTotal,
@@ -165,6 +168,8 @@ class ExhibitionState {
       ongoingExhibitions ?? this.ongoingExhibitions,
       previousExhibitions:
       previousExhibitions ?? this.previousExhibitions,
+      filteredExhibitions:
+      filteredExhibitions ?? this.filteredExhibitions,
       upcomingTotal: upcomingTotal ?? this.upcomingTotal,
       ongoingTotal: ongoingTotal ?? this.ongoingTotal,
       previousTotal: previousTotal ?? this.previousTotal,
@@ -353,7 +358,7 @@ class ExhibitionViewModel extends StateNotifier<ExhibitionState> {
     selectedState = stateCode;
     selectedCity = city;
 
-    state = state.copyWith(isLoading: true);
+    state = state.copyWith(isLoading: true, filteredExhibitions: const []);
 
     try {
 
@@ -363,10 +368,10 @@ class ExhibitionViewModel extends StateNotifier<ExhibitionState> {
         city: city,
       );
 
-      // state = state.copyWith(
-      //   isLoading: false,
-      //   exhibitions: list,
-      // );
+      state = state.copyWith(
+        isLoading: false,
+        filteredExhibitions: list,
+      );
 
     } catch (e) {
 
@@ -383,7 +388,7 @@ class ExhibitionViewModel extends StateNotifier<ExhibitionState> {
     selectedState = null;
     selectedCity = null;
 
-   // await fetchExhibitions();
+    state = state.copyWith(filteredExhibitions: const []);
   }
 
   // Future<void> fetchExhibitions() async {
