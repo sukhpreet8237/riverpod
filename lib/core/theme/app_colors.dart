@@ -14,9 +14,12 @@ class AppTheme extends ThemeExtension<AppTheme> {
   Color get surfaceAlt => isDark ? const Color(0xFF202020) : const Color(0xFFEDE8DF);
   Color get cardBg => isDark ? const Color(0xFF1C1C1C) : Colors.white;
 
-  // Brand
-  Color get primary => AppThemeColors.primary;
-  Color get primaryLight => AppThemeColors.primaryLight;
+  // Brand — the deep-navy brand color is too close to the dark-mode
+  // surfaces (0xFF181818/0xFF0F0F0F) to work as foreground text/icons on
+  // them, so it gets a lighter slate-blue tint in dark mode. Still fine
+  // as a background (white text stays legible on either shade).
+  Color get primary => isDark ? const Color(0xFF6C93BE) : AppThemeColors.primary;
+  Color get primaryLight => isDark ? const Color(0xFF93B4D8) : AppThemeColors.primaryLight;
   Color get accent => AppThemeColors.accent;
   Color get accentGold => AppThemeColors.gold;
   Color get accentGoldLight => AppThemeColors.goldLight;
