@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:riverpod_sm_practise/core/theme/app_colors.dart';
+import 'package:riverpod_sm_practise/core/widgets/AuthFormContainer.dart';
+import 'package:riverpod_sm_practise/core/widgets/primary_button.dart';
 import 'package:riverpod_sm_practise/features/add_exhibition/StepOneBasicInformation.dart';
 import 'package:riverpod_sm_practise/features/add_exhibition/add_exhibition_viewmodel.dart';
 import 'package:riverpod_sm_practise/features/add_exhibition/app_step_indicator.dart';
-import 'package:riverpod_sm_practise/features/add_exhibition/progress_header.dart';
 import 'package:riverpod_sm_practise/features/add_exhibition/step_five_preview.dart';
 import 'package:riverpod_sm_practise/features/add_exhibition/step_four_organiser.dart';
 import 'package:riverpod_sm_practise/features/add_exhibition/step_three_details.dart';
@@ -58,14 +59,22 @@ class _AddExhibitionScreenState extends ConsumerState<AddExhibitionScreen> {
       backgroundColor:
       theme.bg,
 
-      appBar:AppBar(
-
+      appBar: AppBar(
+        backgroundColor: theme.surface,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        surfaceTintColor: Colors.transparent,
+        iconTheme: IconThemeData(color: theme.textMain),
+        shape: Border(bottom: BorderSide(color: theme.border, width: .8)),
         title: Text(
           widget.isEdit
               ? "Edit Exhibition"
               : "Add Exhibition",
+          style: TextStyle(
+            color: theme.textMain,
+            fontWeight: FontWeight.w700,
+          ),
         ),
-
       ),
 
       body:Padding(
@@ -128,47 +137,33 @@ class _AddExhibitionScreenState extends ConsumerState<AddExhibitionScreen> {
 
             ),
 
-            SizedBox(height:30),
-
-            //
-            // Expanded(
-            //   child: SingleChildScrollView(
-            //     child: IndexedStack(
-            //       index: state.currentStep,
-            //       children: [
-            //         StepOneBasicInformation(),
-            //         StepTwoMediaUpload(),
-            //         StepThreeDetails(),
-            //         StepFourOrganiser(),
-            //         StepFivePreview(),
-            //       ],
-            //     ),
-            //   ),
-            // ),
+            SizedBox(height:24),
 
             Expanded(
-              child: Builder(
-                builder: (_) {
-                  switch (state.currentStep) {
-                    case 0:
-                      return const StepOneBasicInformation();
+              child: AuthFormContainer(
+                child: Builder(
+                  builder: (_) {
+                    switch (state.currentStep) {
+                      case 0:
+                        return const StepOneBasicInformation();
 
-                    case 1:
-                      return const StepTwoMediaUpload();
+                      case 1:
+                        return const StepTwoMediaUpload();
 
-                    case 2:
-                      return const StepThreeDetails();
+                      case 2:
+                        return const StepThreeDetails();
 
-                    case 3:
-                      return const StepFourOrganiser();
+                      case 3:
+                        return const StepFourOrganiser();
 
-                    case 4:
-                      return const StepFivePreview();
+                      case 4:
+                        return const StepFivePreview();
 
-                    default:
-                      return const SizedBox();
-                  }
-                },
+                      default:
+                        return const SizedBox();
+                    }
+                  },
+                ),
               ),
             ),
 
@@ -179,13 +174,28 @@ class _AddExhibitionScreenState extends ConsumerState<AddExhibitionScreen> {
 
                 if (state.currentStep != 0)
                   Expanded(
-                    child: OutlinedButton(
-                      onPressed: () {
-                        ref
-                            .read(addExhibitionViewModelProvider.notifier)
-                            .previousStep();
-                      },
-                      child: const Text("Previous"),
+                    child: SizedBox(
+                      height: 58,
+                      child: OutlinedButton(
+                        onPressed: () {
+                          ref
+                              .read(addExhibitionViewModelProvider.notifier)
+                              .previousStep();
+                        },
+                        style: OutlinedButton.styleFrom(
+                          side: BorderSide(color: theme.primary, width: 1.3),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(18),
+                          ),
+                        ),
+                        child: Text(
+                          "Previous",
+                          style: TextStyle(
+                            color: theme.primary,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
                     ),
                   ),
 
@@ -193,14 +203,16 @@ class _AddExhibitionScreenState extends ConsumerState<AddExhibitionScreen> {
                   SizedBox(width: 15.w),
 
                 Expanded(
-                  child: ElevatedButton(
-                    onPressed: () async {
+                  child: PrimaryButton(
+                    isLoading: state.isLoading,
+                    title: state.currentStep == 4
+                        ? (widget.isEdit ? "Update" : "Submit")
+                        : "Next",
+                    onTap: () async {
 
                       if (state.currentStep != 4) {
 
                         ref.read(addExhibitionViewModelProvider.notifier).nextStep();
-                        print(ref.read(addExhibitionViewModelProvider).currentStep);
-                        print("exhibition data ");
 
                       } else {
 
@@ -226,11 +238,6 @@ class _AddExhibitionScreenState extends ConsumerState<AddExhibitionScreen> {
                         }
                       }
                     },
-                    child: Text(
-                      state.currentStep == 4
-                          ? (widget.isEdit ? "Update" : "Submit")
-                          : "Next",
-                    ),
                   ),
                 ),
               ],

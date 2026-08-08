@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../core/theme/app_colors.dart';
+import '../../core/widgets/premium_detail_widgets.dart';
 import 'add_exhibition_viewmodel.dart';
 import 'upload_box.dart';
 
@@ -21,13 +22,9 @@ class StepTwoMediaUpload extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
 
-          Text(
-            "Upload Media",
-            style: TextStyle(
-              fontSize: 24.sp,
-              fontWeight: FontWeight.bold,
-              color: theme.primary,
-            ),
+          const PremiumSectionHeader(
+            icon: Icons.perm_media_rounded,
+            title: "Media & Documents",
           ),
 
           SizedBox(height: 8.h),
@@ -39,7 +36,7 @@ class StepTwoMediaUpload extends ConsumerWidget {
             ),
           ),
 
-          SizedBox(height: 25.h),
+          SizedBox(height: 22.h),
 
           UploadBox(
             title: "Exhibition Image",

@@ -59,9 +59,11 @@ class AppStepIndicator extends StatelessWidget {
                         duration:
                         const Duration(milliseconds:350),
 
-                        width:40.w,
+                        curve: Curves.easeOutBack,
 
-                        height:40.w,
+                        width:active ? 46.w : 40.w,
+
+                        height:active ? 46.w : 40.w,
 
                         decoration:BoxDecoration(
 
@@ -83,6 +85,8 @@ class AppStepIndicator extends StatelessWidget {
                                 ?theme.sage
                                 :theme.border,
 
+                            width: completed ? 1 : 1.2,
+
                           ),
 
                           boxShadow:active
@@ -90,9 +94,11 @@ class AppStepIndicator extends StatelessWidget {
                             BoxShadow(
 
                               color:theme.accentGold
-                                  .withOpacity(.30),
+                                  .withOpacity(.40),
 
-                              blurRadius:18,
+                              blurRadius:22,
+
+                              spreadRadius: 1,
 
                             ),
                           ]
@@ -124,7 +130,9 @@ class AppStepIndicator extends StatelessWidget {
                                   ?theme.primary
                                   :theme.textSecondary,
 
-                              fontWeight:FontWeight.bold,
+                              fontWeight:FontWeight.w800,
+
+                              fontSize: active ? 16.sp : 14.sp,
 
                             ),
 
@@ -149,6 +157,8 @@ class AppStepIndicator extends StatelessWidget {
                           fontWeight:active
                               ?FontWeight.bold
                               :FontWeight.w500,
+
+                          letterSpacing: active ? 0.3 : 0.1,
 
                           color:active
                               ?theme.primary

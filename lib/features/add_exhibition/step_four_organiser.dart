@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/app_text_field.dart';
+import '../../core/widgets/premium_detail_widgets.dart';
 import 'add_exhibition_viewmodel.dart';
 
 class StepFourOrganiser extends ConsumerWidget {
@@ -41,7 +42,14 @@ class StepFourOrganiser extends ConsumerWidget {
             ),
           ),
 
-          SizedBox(height: 25.h),
+          SizedBox(height: 22.h),
+
+          const PremiumSectionHeader(
+            icon: Icons.business_rounded,
+            title: "About the Organiser",
+          ),
+
+          SizedBox(height: 16.h),
 
           AppTextField(
             controller: vm.aboutOrganiserController,
