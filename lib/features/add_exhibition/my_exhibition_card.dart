@@ -82,6 +82,7 @@ class MyExhibitionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final imageUrl = exhibition.exhibitionUrl ?? "";
+    final theme = context.appTheme;
 
     return GestureDetector(
       onTap: onTap,
@@ -112,8 +113,8 @@ class MyExhibitionCard extends StatelessWidget {
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: [
-                    AppThemeColors.accent,
-                    AppThemeColors.gold,
+                    theme.accent,
+                    theme.accentGold,
                   ],
                 ),
               ),
@@ -146,7 +147,7 @@ class MyExhibitionCard extends StatelessWidget {
                         width: double.infinity,
                       ),
                     )
-                        : _placeholder(),
+                        : _placeholder(theme),
                   ),
 
                   //--------------------------------------------------
@@ -257,7 +258,7 @@ class MyExhibitionCard extends StatelessWidget {
 
                       Icon(
                         Icons.calendar_today,
-                        color: AppThemeColors.gold,
+                        color: theme.accentGold,
                         size: 18.sp,
                       ),
 
@@ -290,7 +291,7 @@ class MyExhibitionCard extends StatelessWidget {
 
                       Icon(
                         Icons.location_city,
-                        color: AppThemeColors.accent,
+                        color: theme.accent,
                         size: 18.sp,
                       ),
 
@@ -324,14 +325,14 @@ class MyExhibitionCard extends StatelessWidget {
                         vertical: 7.h,
                       ),
                       decoration: BoxDecoration(
-                        color: AppThemeColors.gold.withOpacity(.12),
+                        color: theme.accentGold.withOpacity(.12),
                         borderRadius:
                         BorderRadius.circular(30.r),
                       ),
                       child: Text(
                         exhibition.category ?? "",
                         style: TextStyle(
-                          color: AppThemeColors.gold,
+                          color: theme.accentGold,
                           fontWeight: FontWeight.w700,
                           fontSize: 11.sp,
                         ),
@@ -457,10 +458,10 @@ class MyExhibitionCard extends StatelessWidget {
   // PLACEHOLDER
   //------------------------------------------------------------
 
-  Widget _placeholder() {
+  Widget _placeholder(AppTheme theme) {
 
     return Container(
-      color: AppThemeColors.primary,
+      color: theme.primary,
       child: Center(
         child: Icon(
           Icons.image,

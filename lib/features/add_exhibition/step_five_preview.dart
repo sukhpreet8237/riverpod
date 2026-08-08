@@ -17,6 +17,8 @@ class StepFivePreview extends ConsumerWidget {
 
     final exhibition = state.exhibition;
 
+    final theme = context.appTheme;
+
     return SingleChildScrollView(
 
       child: Column(
@@ -30,7 +32,7 @@ class StepFivePreview extends ConsumerWidget {
             style: TextStyle(
               fontSize: 24.sp,
               fontWeight: FontWeight.bold,
-              color: AppThemeColors.primary,
+              color: theme.primary,
             ),
           ),
 
@@ -39,7 +41,7 @@ class StepFivePreview extends ConsumerWidget {
           Text(
             "Please verify all details before submitting.",
             style: TextStyle(
-              color: AppThemeColors.textSecondary,
+              color: theme.textSecondary,
             ),
           ),
 
@@ -208,6 +210,8 @@ class _PreviewTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
 
+    final theme = context.appTheme;
+
     return Card(
 
       margin: const EdgeInsets.only(bottom: 12),
@@ -217,7 +221,7 @@ class _PreviewTile extends StatelessWidget {
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
         side: BorderSide(
-          color: AppThemeColors.border,
+          color: theme.border,
         ),
       ),
 

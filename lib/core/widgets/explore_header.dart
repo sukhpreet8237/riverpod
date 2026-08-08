@@ -7,6 +7,7 @@ class ExploreHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return Padding(
       padding: EdgeInsets.fromLTRB(20.w, 20.h, 20.w, 0),
       child: Row(
@@ -19,7 +20,7 @@ class ExploreHeader extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 30.sp,
                   fontWeight: FontWeight.w800,
-                  color: AppColors.dark,
+                  color: theme.textMain,
                 ),
               ),
               SizedBox(height: 4.h),
@@ -27,7 +28,7 @@ class ExploreHeader extends StatelessWidget {
                 "Exhibitions near you",
                 style: TextStyle(
                   fontSize: 14.sp,
-                  color: AppColors.textLight,
+                  color: theme.textSecondary,
                 ),
               ),
             ],
@@ -35,7 +36,7 @@ class ExploreHeader extends StatelessWidget {
           const Spacer(),
           CircleAvatar(
             radius: 22,
-            backgroundColor: AppColors.primary,
+            backgroundColor: theme.primary,
             child: const Icon(Icons.person, color: Colors.white),
           )
         ],

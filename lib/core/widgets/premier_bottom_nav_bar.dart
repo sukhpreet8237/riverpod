@@ -143,13 +143,14 @@ class ClassyBottomNav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
         boxShadow: [
           BoxShadow(
-              color: AppColors.primary.withOpacity(0.08),
+              color: theme.primary.withOpacity(0.08),
               blurRadius: 22,
               offset: const Offset(0, -4)),
           BoxShadow(
@@ -193,6 +194,7 @@ class _Tile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return GestureDetector(
       onTap: onTap,
       behavior: HitTestBehavior.opaque,
@@ -207,14 +209,14 @@ class _Tile extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 5.h),
               decoration: BoxDecoration(
                 color: selected
-                    ? AppColors.primary.withOpacity(0.10)
+                    ? theme.primary.withOpacity(0.10)
                     : Colors.transparent,
                 borderRadius: BorderRadius.circular(11),
               ),
               child: Icon(
                 selected ? item.active : item.icon,
                 size: 21,
-                color: selected ? AppColors.primary : AppColors.textLight,
+                color: selected ? theme.primary : theme.textSecondary,
               ),
             ),
             SizedBox(height: 2.h),
@@ -225,7 +227,7 @@ class _Tile extends StatelessWidget {
                 fontWeight:
                 selected ? FontWeight.w700 : FontWeight.w400,
                 color:
-                selected ? AppColors.primary : AppColors.textLight,
+                selected ? theme.primary : theme.textSecondary,
               ),
               child: Text(item.label),
             ),
@@ -235,7 +237,7 @@ class _Tile extends StatelessWidget {
               width: selected ? 12.w : 0,
               height: 2.5,
               decoration: BoxDecoration(
-                color: AppColors.primary,
+                color: theme.primary,
                 borderRadius: BorderRadius.circular(2),
               ),
             ),

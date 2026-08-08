@@ -60,11 +60,12 @@ class _MonthlyExhibitionsScreenState
     final state = ref.watch(monthlyProvider(_monthYear));
     final label =
         DateFormat('MMMM y').format(DateTime(_monthYear.year, _monthYear.month));
+    final theme = context.appTheme;
 
     return Scaffold(
-      backgroundColor: AppThemeColors.background,
+      backgroundColor: theme.bg,
       body: RefreshIndicator(
-        color: AppThemeColors.accent,
+        color: theme.accent,
         onRefresh: () => ref.read(monthlyProvider(_monthYear).notifier).fetch(),
         child: CustomScrollView(
           controller: _scrollController,
@@ -75,16 +76,16 @@ class _MonthlyExhibitionsScreenState
               pinned: true,
               elevation: 0,
               automaticallyImplyLeading: false,
-              backgroundColor: AppThemeColors.primary,
+              backgroundColor: theme.primary,
               flexibleSpace: FlexibleSpaceBar(
                 background: Container(
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     gradient: LinearGradient(
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
                       colors: [
-                        AppThemeColors.primary,
-                        AppThemeColors.primaryLight,
+                        theme.primary,
+                        theme.primaryLight,
                       ],
                     ),
                   ),
@@ -155,7 +156,7 @@ class _MonthlyExhibitionsScreenState
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
                                     Icon(Icons.calendar_month_rounded,
-                                        color: AppThemeColors.gold, size: 15.sp),
+                                        color: theme.accentGold, size: 15.sp),
                                     SizedBox(width: 6.w),
                                     Text(
                                       label,
@@ -188,9 +189,9 @@ class _MonthlyExhibitionsScreenState
             ),
 
             if (state.isLoading && state.exhibitions.isEmpty)
-              const SliverFillRemaining(
+              SliverFillRemaining(
                 child: Center(
-                  child: CircularProgressIndicator(color: AppThemeColors.accent),
+                  child: CircularProgressIndicator(color: theme.accent),
                 ),
               ),
 
@@ -205,14 +206,14 @@ class _MonthlyExhibitionsScreenState
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Icon(Icons.wifi_off_rounded,
-                            size: 44.sp, color: AppThemeColors.textSecondary),
+                            size: 44.sp, color: theme.textSecondary),
                         SizedBox(height: 16.h),
                         Text(
                           state.error!,
                           textAlign: TextAlign.center,
                           style: TextStyle(
                               fontSize: 13.sp,
-                              color: AppThemeColors.textSecondary),
+                              color: theme.textSecondary),
                         ),
                         SizedBox(height: 20.h),
                         GestureDetector(
@@ -222,7 +223,7 @@ class _MonthlyExhibitionsScreenState
                             padding: EdgeInsets.symmetric(
                                 horizontal: 28.w, vertical: 13.h),
                             decoration: BoxDecoration(
-                              gradient: AppThemeColors.navyGradient,
+                              gradient: theme.navyGradient,
                               borderRadius: BorderRadius.circular(12.r),
                             ),
                             child: Text(
@@ -249,14 +250,14 @@ class _MonthlyExhibitionsScreenState
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Icon(Icons.event_busy_outlined,
-                          size: 60.sp, color: AppThemeColors.textSecondary),
+                          size: 60.sp, color: theme.textSecondary),
                       SizedBox(height: 14.h),
                       Text(
                         'No Exhibitions in $label',
                         style: TextStyle(
                           fontSize: 18.sp,
                           fontWeight: FontWeight.w700,
-                          color: AppThemeColors.textPrimary,
+                          color: theme.textMain,
                         ),
                       ),
                       SizedBox(height: 6.h),
@@ -264,7 +265,7 @@ class _MonthlyExhibitionsScreenState
                         'Try a different month.',
                         style: TextStyle(
                             fontSize: 13.sp,
-                            color: AppThemeColors.textSecondary),
+                            color: theme.textSecondary),
                       ),
                     ],
                   ),
@@ -308,7 +309,7 @@ class _MonthlyExhibitionsScreenState
                   padding: EdgeInsets.symmetric(vertical: 20.h),
                   child: Center(
                     child: CircularProgressIndicator(
-                        color: AppThemeColors.accent, strokeWidth: 2),
+                        color: theme.accent, strokeWidth: 2),
                   ),
                 ),
               ),

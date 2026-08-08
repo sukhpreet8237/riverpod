@@ -24,6 +24,7 @@ class EmailVerificationScreen extends ConsumerWidget {
     final state = ref.watch(emailVerificationProvider);
     final viewModel =
     ref.read(emailVerificationProvider.notifier);
+    final theme = context.appTheme;
 
     final defaultPinTheme = PinTheme(
       width: 52.w,
@@ -31,13 +32,13 @@ class EmailVerificationScreen extends ConsumerWidget {
       textStyle: TextStyle(
         fontSize: 22.sp,
         fontWeight: FontWeight.w700,
-        color: AppThemeColors.primary,
+        color: theme.primary,
       ),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(18.r),
         border: Border.all(
-          color: AppThemeColors.border,
+          color: theme.border,
         ),
         boxShadow: [
           BoxShadow(
@@ -52,7 +53,7 @@ class EmailVerificationScreen extends ConsumerWidget {
     final focusedPinTheme =
     defaultPinTheme.copyDecorationWith(
       border: Border.all(
-        color: AppThemeColors.gold,
+        color: theme.accentGold,
         width: 2,
       ),
     );
@@ -79,13 +80,13 @@ class EmailVerificationScreen extends ConsumerWidget {
                     color: Colors.white,
                     shape: BoxShape.circle,
                     border: Border.all(
-                      color: AppThemeColors.border,
+                      color: theme.border,
                     ),
                   ),
                   child: Icon(
                     Icons.arrow_back_ios_new_rounded,
                     size: 18.sp,
-                    color: AppThemeColors.primary,
+                    color: theme.primary,
                   ),
                 ),
               ),
@@ -116,7 +117,7 @@ class EmailVerificationScreen extends ConsumerWidget {
                   shape: BoxShape.circle,
                   boxShadow: [
                     BoxShadow(
-                      color: AppThemeColors.primary
+                      color: theme.primary
                           .withOpacity(.12),
                       blurRadius: 24,
                     ),
@@ -138,7 +139,7 @@ class EmailVerificationScreen extends ConsumerWidget {
               style: TextStyle(
                 fontSize: 28.sp,
                 fontWeight: FontWeight.w800,
-                color: AppThemeColors.primary,
+                color: theme.primary,
               ),
             ),
 
@@ -149,7 +150,7 @@ class EmailVerificationScreen extends ConsumerWidget {
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 14.sp,
-                color: AppThemeColors.textSecondary,
+                color: theme.textSecondary,
               ),
             ),
 
@@ -162,7 +163,7 @@ class EmailVerificationScreen extends ConsumerWidget {
                 vertical: 12.h,
               ),
               decoration: BoxDecoration(
-                color: AppThemeColors.primary
+                color: theme.primary
                     .withOpacity(.08),
                 borderRadius:
                 BorderRadius.circular(14.r),
@@ -171,7 +172,7 @@ class EmailVerificationScreen extends ConsumerWidget {
                 email,
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: AppThemeColors.primary,
+                  color: theme.primary,
                   fontWeight: FontWeight.w700,
                   fontSize: 14.sp,
                 ),
@@ -204,13 +205,13 @@ class EmailVerificationScreen extends ConsumerWidget {
               },
               icon: Icon(
                 Icons.refresh_rounded,
-                color: AppThemeColors.accent,
+                color: theme.accent,
                 size: 18.sp,
               ),
               label: Text(
                 "Resend Code",
                 style: TextStyle(
-                  color: AppThemeColors.accent,
+                  color: theme.accent,
                   fontWeight: FontWeight.w700,
                   fontSize: 14.sp,
                 ),

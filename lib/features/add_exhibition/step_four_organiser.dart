@@ -12,6 +12,7 @@ class StepFourOrganiser extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final vm = ref.read(addExhibitionViewModelProvider.notifier);
+    final theme = context.appTheme;
     print("STEP FOUR BUILD");
 
 
@@ -26,7 +27,7 @@ class StepFourOrganiser extends ConsumerWidget {
             style: TextStyle(
               fontSize: 24.sp,
               fontWeight: FontWeight.bold,
-              color: AppThemeColors.primary,
+              color: theme.primary,
             ),
           ),
 
@@ -36,7 +37,7 @@ class StepFourOrganiser extends ConsumerWidget {
             "Tell visitors about your organisation and why they should attend your exhibition.",
             style: TextStyle(
               fontSize: 14.sp,
-              color: AppThemeColors.textSecondary,
+              color: theme.textSecondary,
             ),
           ),
 

@@ -14,6 +14,7 @@ class StepTwoMediaUpload extends ConsumerWidget {
     final state = ref.watch(addExhibitionViewModelProvider);
 
     final vm = ref.read(addExhibitionViewModelProvider.notifier);
+    final theme = context.appTheme;
 
     return SingleChildScrollView(
       child: Column(
@@ -25,7 +26,7 @@ class StepTwoMediaUpload extends ConsumerWidget {
             style: TextStyle(
               fontSize: 24.sp,
               fontWeight: FontWeight.bold,
-              color: AppThemeColors.primary,
+              color: theme.primary,
             ),
           ),
 
@@ -34,7 +35,7 @@ class StepTwoMediaUpload extends ConsumerWidget {
           Text(
             "Upload all required exhibition files.",
             style: TextStyle(
-              color: AppThemeColors.textSecondary,
+              color: theme.textSecondary,
             ),
           ),
 

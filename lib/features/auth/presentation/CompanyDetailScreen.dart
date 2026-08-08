@@ -51,10 +51,11 @@ class CompanyDetailScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final companyState = ref.watch(companyDetailProvider(companyId));
     final scaffoldKey = GlobalKey<ScaffoldState>();
+    final theme = context.appTheme;
 
     return Scaffold(
       key: scaffoldKey,
-      backgroundColor: AppThemeColors.background,
+      backgroundColor: theme.bg,
       drawer: companyState.maybeWhen(
         data: (company) => CompanySideMenu(
           company: company,
@@ -66,7 +67,7 @@ class CompanyDetailScreen extends ConsumerWidget {
       ),
       body: companyState.when(
         loading: () => const PremiumLoader(),
-        error: (e, _) => _errorState(e),
+        error: (e, _) => _errorState(e, theme),
         data: (company) => _CompanyDetailBody(
           company: company,
           companyId: companyId,
@@ -79,9 +80,9 @@ class CompanyDetailScreen extends ConsumerWidget {
     );
   }
 
-  Widget _errorState(Object err) {
+  Widget _errorState(Object err, AppTheme theme) {
     return Center(
-      child: Text('Error: $err', style: TextStyle(color: AppThemeColors.textSecondary, fontSize: 13.sp)),
+      child: Text('Error: $err', style: TextStyle(color: theme.textSecondary, fontSize: 13.sp)),
     );
   }
 }
@@ -142,6 +143,7 @@ class _CompanyDetailBodyState extends State<_CompanyDetailBody> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return Stack(
       children: [
         CustomScrollView(
@@ -162,7 +164,7 @@ class _CompanyDetailBodyState extends State<_CompanyDetailBody> {
                     SizedBox(height: 14.h),
                     if (company.email.isNotEmpty)
                       PremiumActionCard(
-                        accentColor: AppThemeColors.accent,
+                        accentColor: theme.accent,
                         icon: Icons.email_outlined,
                         title: 'Email',
                         value: company.email,
@@ -170,7 +172,7 @@ class _CompanyDetailBodyState extends State<_CompanyDetailBody> {
                       ),
                     if (company.phoneNumber.isNotEmpty)
                       PremiumActionCard(
-                        accentColor: AppThemeColors.gold,
+                        accentColor: theme.accentGold,
                         icon: Icons.call_outlined,
                         title: 'Phone',
                         value: company.phoneNumber,
@@ -178,7 +180,7 @@ class _CompanyDetailBodyState extends State<_CompanyDetailBody> {
                       ),
                     if (company.website.isNotEmpty)
                       PremiumActionCard(
-                        accentColor: AppThemeColors.primary,
+                        accentColor: theme.primary,
                         icon: Icons.language_rounded,
                         title: 'Website',
                         value: company.website,
@@ -189,20 +191,20 @@ class _CompanyDetailBodyState extends State<_CompanyDetailBody> {
 
                     // ── DETAILS ────────────────────────────────
                     PremiumInfoCard(
-                      accentColor: AppThemeColors.accent,
+                      accentColor: theme.accent,
                       icon: Icons.location_on_rounded,
                       title: 'Address',
                       value: "${company.address}${company.pincode.isNotEmpty ? '\nPincode: ${company.pincode}' : ''}",
                     ),
                     PremiumInfoCard(
-                      accentColor: AppThemeColors.gold,
+                      accentColor: theme.accentGold,
                       icon: Icons.storefront_rounded,
                       title: 'Nature of Business',
                       value: company.nature,
                     ),
                     if (company.stallNo != null && company.stallNo!.isNotEmpty)
                       PremiumInfoCard(
-                        accentColor: AppThemeColors.primary,
+                        accentColor: theme.primary,
                         icon: Icons.store_rounded,
                         title: 'Stall Information',
                         value: 'Stall No: ${company.stallNo}\nHall No: ${company.hallNo ?? 'N/A'}',
@@ -215,7 +217,7 @@ class _CompanyDetailBodyState extends State<_CompanyDetailBody> {
                       Text(
                         company.about,
                         textAlign: TextAlign.justify,
-                        style: TextStyle(fontSize: 13.5.sp, height: 1.75, color: AppThemeColors.textPrimary),
+                        style: TextStyle(fontSize: 13.5.sp, height: 1.75, color: theme.textMain),
                       ),
                     ],
 
@@ -264,6 +266,7 @@ class _CompanyHero extends StatelessWidget {
   Widget build(BuildContext context) {
     final imageUrl = company.imageUrl;
     final screenHeight = MediaQuery.of(context).size.height;
+    final theme = context.appTheme;
 
     return SizedBox(
       height: screenHeight * 0.38,
@@ -294,7 +297,7 @@ class _CompanyHero extends StatelessWidget {
             right: 0,
             child: Container(
               height: 3,
-              decoration: const BoxDecoration(gradient: AppThemeColors.goldGradient),
+              decoration: BoxDecoration(gradient: theme.goldGradient),
             ),
           ),
 
@@ -314,7 +317,7 @@ class _CompanyHero extends StatelessWidget {
                         label: (company.hallNo?.isNotEmpty ?? false)
                             ? '${company.hallNo} · Stall ${company.stallNo}'
                             : 'Stall ${company.stallNo}',
-                        color: AppThemeColors.gold,
+                        color: theme.accentGold,
                       ),
                     ],
                   ],
@@ -337,7 +340,7 @@ class _CompanyHero extends StatelessWidget {
                   SizedBox(height: 8.h),
                   Row(
                     children: [
-                      const Icon(Icons.location_on_rounded, size: 13, color: AppThemeColors.gold),
+                      Icon(Icons.location_on_rounded, size: 13, color: theme.accentGold),
                       SizedBox(width: 4.w),
                       Expanded(
                         child: Text(
@@ -373,6 +376,7 @@ class _ProductsSection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final productsState = ref.watch(productListProvider(companyId));
+    final theme = context.appTheme;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -413,7 +417,7 @@ class _ProductsSection extends ConsumerWidget {
           ),
           error: (err, stack) => Text(
             'Error loading products: $err',
-            style: TextStyle(color: AppThemeColors.accent, fontSize: 12.sp),
+            style: TextStyle(color: theme.accent, fontSize: 12.sp),
           ),
         ),
       ],
@@ -427,6 +431,7 @@ class _ProductPreviewCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return GestureDetector(
       onTap: () => Navigator.push(
         context,
@@ -437,10 +442,10 @@ class _ProductPreviewCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(18.r),
-          border: Border.all(color: AppThemeColors.border, width: 1),
+          border: Border.all(color: theme.border, width: 1),
           boxShadow: [
             BoxShadow(
-              color: AppThemeColors.primary.withOpacity(0.10),
+              color: theme.primary.withOpacity(0.10),
               blurRadius: 16,
               offset: const Offset(0, 6),
             ),
@@ -480,7 +485,7 @@ class _ProductPreviewCard extends StatelessWidget {
                       style: TextStyle(
                         fontWeight: FontWeight.w800,
                         fontSize: 13.sp,
-                        color: AppThemeColors.textPrimary,
+                        color: theme.textMain,
                         height: 1.25,
                       ),
                     ),
@@ -488,7 +493,7 @@ class _ProductPreviewCard extends StatelessWidget {
                     if (product.category.isNotEmpty)
                       Row(
                         children: [
-                          Icon(Icons.sell_outlined, size: 11, color: AppThemeColors.accent),
+                          Icon(Icons.sell_outlined, size: 11, color: theme.accent),
                           SizedBox(width: 4.w),
                           Expanded(
                             child: Text(
@@ -498,7 +503,7 @@ class _ProductPreviewCard extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: 10.sp,
                                 fontWeight: FontWeight.w600,
-                                color: AppThemeColors.textSecondary,
+                                color: theme.textSecondary,
                               ),
                             ),
                           ),

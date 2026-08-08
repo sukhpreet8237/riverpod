@@ -27,6 +27,7 @@ class AppSearchDropdown<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -36,7 +37,7 @@ class AppSearchDropdown<T> extends StatelessWidget {
           style: TextStyle(
             fontSize: 14.sp,
             fontWeight: FontWeight.w600,
-            color: AppThemeColors.textPrimary,
+            color: theme.textMain,
           ),
         ),
 
@@ -102,8 +103,8 @@ class AppSearchDropdown<T> extends StatelessWidget {
                 borderRadius:
                 BorderRadius.circular(18.r),
 
-                borderSide: const BorderSide(
-                  color: AppThemeColors.border,
+                borderSide: BorderSide(
+                  color: theme.border,
                 ),
               ),
 
@@ -112,8 +113,8 @@ class AppSearchDropdown<T> extends StatelessWidget {
                 borderRadius:
                 BorderRadius.circular(18.r),
 
-                borderSide: const BorderSide(
-                  color: AppThemeColors.border,
+                borderSide: BorderSide(
+                  color: theme.border,
                 ),
               ),
 
@@ -122,8 +123,8 @@ class AppSearchDropdown<T> extends StatelessWidget {
                 borderRadius:
                 BorderRadius.circular(18.r),
 
-                borderSide: const BorderSide(
-                  color: AppThemeColors.gold,
+                borderSide: BorderSide(
+                  color: theme.accentGold,
                   width: 1.5,
                 ),
               ),

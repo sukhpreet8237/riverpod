@@ -13,6 +13,7 @@ class NewsFeedScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final newsState = ref.watch(newsProvider);
+    final theme = context.appTheme;
 
     if (newsState.isLoading || newsState.newsList.isEmpty) {
       return const SizedBox();
@@ -38,7 +39,7 @@ class NewsFeedScreen extends ConsumerWidget {
                     style: TextStyle(
                       fontSize: 18.sp,
                       fontWeight: FontWeight.w700,
-                      color: AppColorsNew.primary,   // ✅ AppColorsNew
+                      color: theme.primary,
                       letterSpacing: 0.2,
                     )
 
@@ -48,7 +49,7 @@ class NewsFeedScreen extends ConsumerWidget {
                     width: 30.w,
                     height: 2.h,
                     decoration: BoxDecoration(
-                      gradient: AppColorsNew.goldGradient,  // ✅ AppColorsNew
+                      gradient: theme.goldGradient,
                       borderRadius: BorderRadius.circular(1),
                     ),
                   ),
@@ -79,7 +80,7 @@ class NewsFeedScreen extends ConsumerWidget {
                   EdgeInsets.symmetric(horizontal: 12.w, vertical: 5.h),
                   decoration: BoxDecoration(
                     border: Border.all(
-                        color: AppColorsNew.secondary, width: 1),  // ✅ AppColorsNew
+                        color: theme.primaryLight, width: 1),
                     borderRadius: BorderRadius.circular(20.r),
                   ),
                   child: Row(
@@ -90,7 +91,7 @@ class NewsFeedScreen extends ConsumerWidget {
                         style: TextStyle(
                           fontSize: 10.sp,
                           fontWeight: FontWeight.w700,
-                          color: AppColorsNew.secondary,  // ✅ AppColorsNew
+                          color: theme.primaryLight,
                           letterSpacing: 0.8,
                         )
 
@@ -99,7 +100,7 @@ class NewsFeedScreen extends ConsumerWidget {
                       Icon(
                         Icons.arrow_forward_ios_rounded,
                         size: 9.sp,
-                        color: AppColorsNew.secondary,  // ✅ AppColorsNew
+                        color: theme.primaryLight,
                       ),
                     ],
                   ),

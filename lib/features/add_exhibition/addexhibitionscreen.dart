@@ -51,10 +51,12 @@ class _AddExhibitionScreenState extends ConsumerState<AddExhibitionScreen> {
 
     final loginState = ref.watch(loginViewModelProvider);
 
+    final theme = context.appTheme;
+
     return Scaffold(
 
       backgroundColor:
-      AppThemeColors.background,
+      theme.bg,
 
       appBar:AppBar(
 
@@ -92,7 +94,7 @@ class _AddExhibitionScreenState extends ConsumerState<AddExhibitionScreen> {
 
                     fontWeight: FontWeight.bold,
 
-                    color: AppThemeColors.primary,
+                    color: theme.primary,
 
                   ),
 
@@ -108,7 +110,7 @@ class _AddExhibitionScreenState extends ConsumerState<AddExhibitionScreen> {
 
                     fontSize: 13.sp,
 
-                    color: AppThemeColors.textSecondary,
+                    color: theme.textSecondary,
 
                   ),
 

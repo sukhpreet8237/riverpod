@@ -17,8 +17,10 @@ class NewsDetailScreen extends StatelessWidget {
       statusBarIconBrightness: Brightness.light,
     ));
 
+    final theme = context.appTheme;
+
     return Scaffold(
-      backgroundColor: AppColorsNew.background,  // ✅ AppColorsNew
+      backgroundColor: theme.bg,
       body: CustomScrollView(
         slivers: [
           // ── HERO APP BAR ─────────────────────────────────────────
@@ -26,7 +28,7 @@ class NewsDetailScreen extends StatelessWidget {
             expandedHeight: 260.h,
             pinned: true,
             stretch: true,
-            backgroundColor: AppColorsNew.primary,  // ✅ AppColorsNew
+            backgroundColor: theme.primary,
             leading: Padding(
               padding: EdgeInsets.all(8.w),
               child: GestureDetector(
@@ -83,13 +85,13 @@ class NewsDetailScreen extends StatelessWidget {
                     news.image,
                     fit: BoxFit.cover,
                     errorBuilder: (_, __, ___) => Container(
-                      color: AppColorsNew.primary,  // ✅ AppColorsNew
+                      color: theme.primary,
                     ),
                   ),
                   // Gradient overlay
                   DecoratedBox(
                     decoration: BoxDecoration(
-                      gradient: AppColorsNew.heroOverlay,  // ✅ AppColorsNew
+                      gradient: theme.heroOverlay,
                     ),
                   ),
                   // Gold category badge bottom-left
@@ -100,7 +102,7 @@ class NewsDetailScreen extends StatelessWidget {
                       padding: EdgeInsets.symmetric(
                           horizontal: 12.w, vertical: 5.h),
                       decoration: BoxDecoration(
-                        color: AppColorsNew.gold,  // ✅ AppColorsNew
+                        color: theme.accentGold,
                         borderRadius: BorderRadius.circular(4.r),
                       ),
                       child: Text(
@@ -108,7 +110,7 @@ class NewsDetailScreen extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 8.5.sp,
                           fontWeight: FontWeight.w800,
-                          color: AppColorsNew.primary,  // ✅ AppColorsNew
+                          color: theme.primary,
                           letterSpacing: 1.4,
                         )
 
@@ -127,7 +129,7 @@ class NewsDetailScreen extends StatelessWidget {
                   gradient: LinearGradient(
                     colors: [
                       Colors.transparent,
-                      AppColorsNew.gold.withOpacity(0.7),  // ✅ AppColorsNew
+                      theme.accentGold.withOpacity(0.7),
                       Colors.transparent,
                     ],
                   ),
@@ -139,7 +141,7 @@ class NewsDetailScreen extends StatelessWidget {
           // ── ARTICLE BODY ─────────────────────────────────────────
           SliverToBoxAdapter(
             child: Container(
-              color: AppColorsNew.background,  // ✅ AppColorsNew
+              color: theme.bg,
               padding: EdgeInsets.fromLTRB(20.w, 24.h, 20.w, 48.h),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -150,7 +152,7 @@ class NewsDetailScreen extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 22.sp,
                       fontWeight: FontWeight.w700,
-                      color: AppColorsNew.primary,  // ✅ AppColorsNew
+                      color: theme.primary,
                       height: 1.32,
                       letterSpacing: 0.2,
                     )
@@ -164,7 +166,7 @@ class NewsDetailScreen extends StatelessWidget {
                     width: 40.w,
                     height: 2.5.h,
                     decoration: BoxDecoration(
-                      gradient: AppColorsNew.goldGradient,  // ✅ AppColorsNew
+                      gradient: theme.goldGradient,
                       borderRadius: BorderRadius.circular(2),
                     ),
                   ),
@@ -178,7 +180,7 @@ class NewsDetailScreen extends StatelessWidget {
                         width: 34.w,
                         height: 34.w,
                         decoration: BoxDecoration(
-                          gradient: AppColorsNew.navyGradient,  // ✅ AppColorsNew
+                          gradient: theme.navyGradient,
                           shape: BoxShape.circle,
                         ),
                         alignment: Alignment.center,
@@ -189,7 +191,7 @@ class NewsDetailScreen extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 14.sp,
                             fontWeight: FontWeight.w700,
-                            color: AppColorsNew.gold,  // ✅ AppColorsNew
+                            color: theme.accentGold,
                           )
 
                         ),
@@ -203,7 +205,7 @@ class NewsDetailScreen extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 11.sp,
                               fontWeight: FontWeight.w700,
-                              color: AppColorsNew.textDark,  // ✅ AppColorsNew
+                              color: theme.textMain,
                               letterSpacing: 0.3,
 
                             )
@@ -213,7 +215,7 @@ class NewsDetailScreen extends StatelessWidget {
                             'Today · 5 min read',
                             style: TextStyle(
                               fontSize: 9.5.sp,
-                              color: AppColorsNew.textLight,  // ✅ AppColorsNew
+                              color: theme.textSecondary,
                               letterSpacing: 0.2,
 
                             )
@@ -226,18 +228,19 @@ class NewsDetailScreen extends StatelessWidget {
 
                   SizedBox(height: 22.h),
 
-                  Divider(color: AppColorsNew.rule, height: 1),  // ✅ AppColorsNew
+                  Divider(color: theme.border, height: 1),
 
                   SizedBox(height: 20.h),
 
                   // BODY with drop cap
-                  _buildArticleBody(news.description),
+                  _buildArticleBody(news.description, theme),
 
                   SizedBox(height: 20.h),
 
                   // PULL QUOTE
                   _buildPullQuote(
                     '"Journalism is the first draft of history. Every word carries the weight of truth."',
+                    theme,
                   ),
 
                   SizedBox(height: 20.h),
@@ -248,7 +251,7 @@ class NewsDetailScreen extends StatelessWidget {
                   //   style: GoogleFonts.cormorantGaramond(
                   //     fontSize: 16.sp,
                   //     height: 1.8,
-                  //     color: AppColorsNew.textDark,  // ✅ AppColorsNew
+                  //     color: AppColorsNew.textDark,
                   //     fontWeight: FontWeight.w400,
                   //   ),
                   // ),
@@ -261,7 +264,7 @@ class NewsDetailScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildArticleBody(String text) {
+  Widget _buildArticleBody(String text, AppTheme theme) {
     if (text.isEmpty) return const SizedBox();
     final firstLetter = text[0];
     final rest = text.substring(1);
@@ -276,7 +279,7 @@ class NewsDetailScreen extends StatelessWidget {
             style: TextStyle(
               fontSize: 52.sp,
               fontWeight: FontWeight.w700,
-              color: AppColorsNew.primary,  // ✅ AppColorsNew
+              color: theme.primary,
               height: 0.82,
             )
 
@@ -290,7 +293,7 @@ class NewsDetailScreen extends StatelessWidget {
             style: TextStyle(
               fontSize: 16.sp,
               height: 1.8,
-              color: AppColorsNew.textDark,  // ✅ AppColorsNew
+              color: theme.textMain,
               fontWeight: FontWeight.w400,
             )
 
@@ -302,18 +305,18 @@ class NewsDetailScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildPullQuote(String quote) {
+  Widget _buildPullQuote(String quote, AppTheme theme) {
     return Container(
       padding: EdgeInsets.fromLTRB(16.w, 14.h, 16.w, 14.h),
       decoration: BoxDecoration(
-        color: AppColorsNew.gold.withOpacity(0.06),  // ✅ AppColorsNew
+        color: theme.accentGold.withOpacity(0.06),
         borderRadius: BorderRadius.only(
           topRight: Radius.circular(8.r),
           bottomRight: Radius.circular(8.r),
         ),
         border: Border(
           left: BorderSide(
-            color: AppColorsNew.gold,  // ✅ AppColorsNew — only left border, no borderRadius conflict
+            color: theme.accentGold,
             width: 3,
           ),
         ),
@@ -323,7 +326,7 @@ class NewsDetailScreen extends StatelessWidget {
         style: TextStyle(
           fontSize: 14.5.sp,
           fontStyle: FontStyle.italic,
-          color: AppColorsNew.primary,  // ✅ AppColorsNew
+          color: theme.primary,
           height: 1.6,
           fontWeight: FontWeight.w500,
         )

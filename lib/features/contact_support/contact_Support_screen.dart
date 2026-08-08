@@ -114,9 +114,10 @@ class _ContactSupportScreenState
   @override
   Widget build(BuildContext context) {
     final vmState = ref.watch(supportViewModelProvider);
+    final theme = context.appTheme;
 
     return Scaffold(
-      backgroundColor: AppColorsNew.background,
+      backgroundColor: theme.bg,
       body: CustomScrollView(
         physics: const BouncingScrollPhysics(),
         slivers: [
@@ -125,7 +126,7 @@ class _ContactSupportScreenState
           SliverAppBar(
             expandedHeight:  140.h,
             pinned:          true,
-            backgroundColor: AppColorsNew.primary,
+            backgroundColor: theme.primary,
             automaticallyImplyLeading: false,
             leading: Padding(
               padding: EdgeInsets.all(8.w),
@@ -151,8 +152,8 @@ class _ContactSupportScreenState
             ),
             flexibleSpace: FlexibleSpaceBar(
               background: Container(
-                decoration: const BoxDecoration(
-                    gradient: AppColorsNew.navyGradient),
+                decoration: BoxDecoration(
+                    gradient: theme.navyGradient),
                 child: Stack(
                   children: [
                     // Gold glow top-right
@@ -163,7 +164,7 @@ class _ContactSupportScreenState
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           gradient: RadialGradient(colors: [
-                            AppColorsNew.gold.withOpacity(0.18),
+                            theme.accentGold.withOpacity(0.18),
                             Colors.transparent,
                           ]),
                         ),
@@ -177,7 +178,7 @@ class _ContactSupportScreenState
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           gradient: RadialGradient(colors: [
-                            AppColorsNew.goldLight.withOpacity(0.1),
+                            theme.accentGoldLight.withOpacity(0.1),
                             Colors.transparent,
                           ]),
                         ),
@@ -201,7 +202,7 @@ class _ContactSupportScreenState
                                         horizontal: 9.w, vertical: 3.h),
                                     decoration: BoxDecoration(
                                       border: Border.all(
-                                          color: AppColorsNew.gold
+                                          color: theme.accentGold
                                               .withOpacity(0.5)),
                                       borderRadius:
                                       BorderRadius.circular(20.r),
@@ -210,12 +211,12 @@ class _ContactSupportScreenState
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
                                         Icon(Icons.layers_outlined,
-                                            color: AppColorsNew.gold,
+                                            color: theme.accentGold,
                                             size:  9.sp),
                                         SizedBox(width: 4.w),
                                         Text('ONEXHIB',
                                             style: TextStyle(
-                                              color:        AppColorsNew.gold,
+                                              color:        theme.accentGold,
                                               fontSize:     8.sp,
                                               fontWeight:   FontWeight.w700,
                                               letterSpacing: 1.8,
@@ -234,7 +235,7 @@ class _ContactSupportScreenState
                                   Container(
                                     width: 40.w, height: 2.h,
                                     decoration: BoxDecoration(
-                                      gradient: AppColorsNew.goldGradient,
+                                      gradient: theme.goldGradient,
                                       borderRadius: BorderRadius.circular(1),
                                     ),
                                   ),
@@ -248,11 +249,11 @@ class _ContactSupportScreenState
                                   color: Colors.white.withOpacity(0.10),
                                   shape: BoxShape.circle,
                                   border: Border.all(
-                                      color: AppColorsNew.gold.withOpacity(0.3),
+                                      color: theme.accentGold.withOpacity(0.3),
                                       width: 1),
                                 ),
                                 child: Icon(Icons.support_agent_rounded,
-                                    color: AppColorsNew.goldLight,
+                                    color: theme.accentGoldLight,
                                     size:  24.sp),
                               ),
                             ],
@@ -332,6 +333,7 @@ class _FormBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -341,23 +343,23 @@ class _FormBody extends StatelessWidget {
           padding: EdgeInsets.all(16.w),
           decoration: BoxDecoration(
             gradient: LinearGradient(colors: [
-              AppColorsNew.gold.withOpacity(0.10),
-              AppColorsNew.goldLight.withOpacity(0.05),
+              theme.accentGold.withOpacity(0.10),
+              theme.accentGoldLight.withOpacity(0.05),
             ]),
             borderRadius: BorderRadius.circular(14.r),
             border: Border.all(
-                color: AppColorsNew.gold.withOpacity(0.25), width: 1),
+                color: theme.accentGold.withOpacity(0.25), width: 1),
           ),
           child: Row(
             children: [
               Container(
                 padding: EdgeInsets.all(8.w),
                 decoration: BoxDecoration(
-                  color:        AppColorsNew.gold.withOpacity(0.15),
+                  color:        theme.accentGold.withOpacity(0.15),
                   borderRadius: BorderRadius.circular(10.r),
                 ),
                 child: Icon(Icons.info_outline_rounded,
-                    color: AppColorsNew.gold, size: 18.sp),
+                    color: theme.accentGold, size: 18.sp),
               ),
               SizedBox(width: 12.w),
               Expanded(
@@ -369,7 +371,7 @@ class _FormBody extends StatelessWidget {
                       style: TextStyle(
                         fontSize:   13.sp,
                         fontWeight: FontWeight.w700,
-                        color:      AppColorsNew.dark,
+                        color:      theme.textMain,
                       ),
                     ),
                     SizedBox(height: 2.h),
@@ -377,7 +379,7 @@ class _FormBody extends StatelessWidget {
                       'Fill in the form below and our team will get back to you via email.',
                       style: TextStyle(
                           fontSize: 11.sp,
-                          color:    AppColorsNew.textLight,
+                          color:    theme.textSecondary,
                           height:   1.4),
                     ),
                   ],
@@ -392,12 +394,12 @@ class _FormBody extends StatelessWidget {
         // ── Form card ────────────────────────────────────
         Container(
           decoration: BoxDecoration(
-            color:        AppColorsNew.surface,
+            color:        theme.surface,
             borderRadius: BorderRadius.circular(20.r),
-            border:       Border.all(color: AppColorsNew.border),
+            border:       Border.all(color: theme.border),
             boxShadow: [
               BoxShadow(
-                color:      AppColorsNew.primary.withOpacity(0.05),
+                color:      theme.primary.withOpacity(0.05),
                 blurRadius: 16,
                 offset:     const Offset(0, 6),
               ),
@@ -416,7 +418,7 @@ class _FormBody extends StatelessWidget {
                 isFirst:    true,
               ),
 
-              Divider(height: 1, color: AppColorsNew.border, indent: 56.w),
+              Divider(height: 1, color: theme.border, indent: 56.w),
 
               // Email
               _SupportField(
@@ -428,7 +430,7 @@ class _FormBody extends StatelessWidget {
                 keyboard:    TextInputType.emailAddress,
               ),
 
-              Divider(height: 1, color: AppColorsNew.border, indent: 56.w),
+              Divider(height: 1, color: theme.border, indent: 56.w),
 
               // Message
               _SupportField(
@@ -483,12 +485,12 @@ class _FormBody extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Icon(Icons.schedule_rounded,
-                  color: AppColorsNew.textMuted, size: 13.sp),
+                  color: theme.textMuted, size: 13.sp),
               SizedBox(width: 5.w),
               Text(
                 'Typical response time: 24–48 hours',
                 style: TextStyle(
-                    fontSize: 11.sp, color: AppColorsNew.textMuted),
+                    fontSize: 11.sp, color: theme.textMuted),
               ),
             ],
           ),
@@ -534,11 +536,12 @@ class _SupportFieldState extends State<_SupportField> {
   @override
   Widget build(BuildContext context) {
     final hasError = widget.errorText != null;
+    final theme = context.appTheme;
 
     return Container(
       decoration: BoxDecoration(
         color: _focused
-            ? AppColorsNew.primary.withOpacity(0.02)
+            ? theme.primary.withOpacity(0.02)
             : Colors.transparent,
         borderRadius: BorderRadius.vertical(
           top:    widget.isFirst ? Radius.circular(20.r) : Radius.zero,
@@ -561,8 +564,8 @@ class _SupportFieldState extends State<_SupportField> {
                 color: hasError
                     ? const Color(0xFFFFEEEE)
                     : _focused
-                    ? AppColorsNew.primary.withOpacity(0.10)
-                    : AppColorsNew.surfaceAlt,
+                    ? theme.primary.withOpacity(0.10)
+                    : theme.surfaceAlt,
                 borderRadius: BorderRadius.circular(10.r),
               ),
               child: Icon(
@@ -570,8 +573,8 @@ class _SupportFieldState extends State<_SupportField> {
                 color: hasError
                     ? const Color(0xFFD94F4F)
                     : _focused
-                    ? AppColorsNew.secondary
-                    : AppColorsNew.textMuted,
+                    ? theme.primaryLight
+                    : theme.textMuted,
                 size: 17.sp,
               ),
             ),
@@ -589,7 +592,7 @@ class _SupportFieldState extends State<_SupportField> {
                 maxLines:     widget.maxLines,
                 style: TextStyle(
                   fontSize:   13.sp,
-                  color:      AppColorsNew.dark,
+                  color:      theme.textMain,
                   fontWeight: FontWeight.w500,
                   height:     1.5,
                 ),
@@ -602,12 +605,12 @@ class _SupportFieldState extends State<_SupportField> {
                     color:      hasError
                         ? const Color(0xFFD94F4F)
                         : _focused
-                        ? AppColorsNew.secondary
-                        : AppColorsNew.textMuted,
+                        ? theme.primaryLight
+                        : theme.textMuted,
                     fontWeight: FontWeight.w600,
                   ),
                   hintStyle: TextStyle(
-                      color:    AppColorsNew.textMuted,
+                      color:    theme.textMuted,
                       fontSize: 12.sp),
                   errorStyle: TextStyle(
                       fontSize: 10.sp,
@@ -634,7 +637,9 @@ class _SubmitButton extends StatelessWidget {
   const _SubmitButton({required this.isLoading, required this.onPressed});
 
   @override
-  Widget build(BuildContext context) => GestureDetector(
+  Widget build(BuildContext context) {
+    final theme = context.appTheme;
+    return GestureDetector(
     onTap: isLoading ? null : onPressed,
     child: AnimatedContainer(
       duration: const Duration(milliseconds: 200),
@@ -643,19 +648,19 @@ class _SubmitButton extends StatelessWidget {
       decoration: BoxDecoration(
         gradient: isLoading
             ? LinearGradient(colors: [
-          AppColorsNew.primary.withOpacity(0.5),
-          AppColorsNew.secondary.withOpacity(0.5),
+          theme.primary.withOpacity(0.5),
+          theme.primaryLight.withOpacity(0.5),
         ])
-            : const LinearGradient(colors: [
-          AppColorsNew.primary,
-          AppColorsNew.secondary,
+            : LinearGradient(colors: [
+          theme.primary,
+          theme.primaryLight,
         ]),
         borderRadius: BorderRadius.circular(14.r),
         boxShadow: isLoading
             ? []
             : [
           BoxShadow(
-            color:      AppColorsNew.primary.withOpacity(0.35),
+            color:      theme.primary.withOpacity(0.35),
             blurRadius: 14,
             offset:     const Offset(0, 5),
           ),
@@ -672,16 +677,16 @@ class _SubmitButton extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             ShaderMask(
-              shaderCallback: (b) => const LinearGradient(
-                colors: [AppColorsNew.gold, AppColorsNew.goldLight],
+              shaderCallback: (b) => LinearGradient(
+                colors: [theme.accentGold, theme.accentGoldLight],
               ).createShader(b),
               child: Icon(Icons.send_rounded,
                   color: Colors.white, size: 18.sp),
             ),
             SizedBox(width: 10.w),
             ShaderMask(
-              shaderCallback: (b) => const LinearGradient(
-                colors: [AppColorsNew.gold, AppColorsNew.goldLight],
+              shaderCallback: (b) => LinearGradient(
+                colors: [theme.accentGold, theme.accentGoldLight],
               ).createShader(b),
               child: Text(
                 'Send Message',
@@ -698,6 +703,7 @@ class _SubmitButton extends StatelessWidget {
       ),
     ),
   );
+  }
 }
 
 // ──────────────────────────────────────────────────────────
@@ -719,6 +725,7 @@ class _SuccessCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return FadeTransition(
       opacity: fadeAnim,
       child: ScaleTransition(
@@ -733,14 +740,14 @@ class _SuccessCard extends StatelessWidget {
               height: 120.w,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                gradient: const LinearGradient(
-                  colors: [AppColorsNew.primary, AppColorsNew.secondary],
+                gradient: LinearGradient(
+                  colors: [theme.primary, theme.primaryLight],
                   begin:  Alignment.topLeft,
                   end:    Alignment.bottomRight,
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color:      AppColorsNew.primary.withOpacity(0.3),
+                    color:      theme.primary.withOpacity(0.3),
                     blurRadius: 24,
                     offset:     const Offset(0, 8),
                   ),
@@ -756,12 +763,12 @@ class _SuccessCard extends StatelessWidget {
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       border: Border.all(
-                          color: AppColorsNew.gold.withOpacity(0.3),
+                          color: theme.accentGold.withOpacity(0.3),
                           width: 1),
                     ),
                   ),
                   Icon(Icons.check_circle_outline_rounded,
-                      color: AppColorsNew.goldLight, size: 52.sp),
+                      color: theme.accentGoldLight, size: 52.sp),
                 ],
               ),
             ),
@@ -773,7 +780,7 @@ class _SuccessCard extends StatelessWidget {
               style: TextStyle(
                 fontSize:   22.sp,
                 fontWeight: FontWeight.w800,
-                color:      AppColorsNew.dark,
+                color:      theme.textMain,
               ),
             ),
 
@@ -784,7 +791,7 @@ class _SuccessCard extends StatelessWidget {
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 13.sp,
-                color:    AppColorsNew.textLight,
+                color:    theme.textSecondary,
                 height:   1.55,
               ),
             ),
@@ -797,12 +804,12 @@ class _SuccessCard extends StatelessWidget {
                     horizontal: 20.w, vertical: 14.h),
                 decoration: BoxDecoration(
                   gradient: LinearGradient(colors: [
-                    AppColorsNew.gold.withOpacity(0.12),
-                    AppColorsNew.goldLight.withOpacity(0.06),
+                    theme.accentGold.withOpacity(0.12),
+                    theme.accentGoldLight.withOpacity(0.06),
                   ]),
                   borderRadius: BorderRadius.circular(14.r),
                   border: Border.all(
-                      color: AppColorsNew.gold.withOpacity(0.3), width: 1),
+                      color: theme.accentGold.withOpacity(0.3), width: 1),
                 ),
                 child: Column(
                   children: [
@@ -811,7 +818,7 @@ class _SuccessCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize:    10.sp,
                         fontWeight:  FontWeight.w700,
-                        color:       AppColorsNew.textMuted,
+                        color:       theme.textMuted,
                         letterSpacing: 1.2,
                       ),
                     ),
@@ -821,7 +828,7 @@ class _SuccessCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize:    18.sp,
                         fontWeight:  FontWeight.w800,
-                        color:       AppColorsNew.primary,
+                        color:       theme.primary,
                         letterSpacing: 2,
                       ),
                     ),
@@ -839,14 +846,14 @@ class _SuccessCard extends StatelessWidget {
                 width: double.infinity,
                 height: 52.h,
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(colors: [
-                    AppColorsNew.primary,
-                    AppColorsNew.secondary,
+                  gradient: LinearGradient(colors: [
+                    theme.primary,
+                    theme.primaryLight,
                   ]),
                   borderRadius: BorderRadius.circular(14.r),
                   boxShadow: [
                     BoxShadow(
-                      color:      AppColorsNew.primary.withOpacity(0.3),
+                      color:      theme.primary.withOpacity(0.3),
                       blurRadius: 12,
                       offset:     const Offset(0, 4),
                     ),
@@ -854,8 +861,8 @@ class _SuccessCard extends StatelessWidget {
                 ),
                 child: Center(
                   child: ShaderMask(
-                    shaderCallback: (b) => const LinearGradient(
-                      colors: [AppColorsNew.gold, AppColorsNew.goldLight],
+                    shaderCallback: (b) => LinearGradient(
+                      colors: [theme.accentGold, theme.accentGoldLight],
                     ).createShader(b),
                     child: Text(
                       'Back to Home',

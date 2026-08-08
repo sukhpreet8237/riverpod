@@ -16,16 +16,17 @@ class ProductListScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final productsState = ref.watch(productListProvider(companyId));
+    final theme = context.appTheme;
 
     return Scaffold(
-      backgroundColor: AppThemeColors.background,
+      backgroundColor: theme.bg,
       body: CustomScrollView(
         physics: const BouncingScrollPhysics(),
         slivers: [
           SliverAppBar(
             pinned: true,
             elevation: 0,
-            backgroundColor: AppThemeColors.primary,
+            backgroundColor: theme.primary,
             expandedHeight: 108.h,
             leading: Padding(
               padding: EdgeInsets.only(left: 8.w, top: 6.h, bottom: 6.h),
@@ -48,14 +49,14 @@ class ProductListScreen extends ConsumerWidget {
               background: Stack(
                 fit: StackFit.expand,
                 children: [
-                  DecoratedBox(decoration: BoxDecoration(gradient: AppThemeColors.navyGradient)),
+                  DecoratedBox(decoration: BoxDecoration(gradient: theme.navyGradient)),
                   Positioned(
                     bottom: 0,
                     left: 0,
                     right: 0,
                     child: Container(
                       height: 3,
-                      decoration: const BoxDecoration(gradient: AppThemeColors.goldGradient),
+                      decoration: BoxDecoration(gradient: theme.goldGradient),
                     ),
                   ),
                 ],
@@ -93,7 +94,7 @@ class ProductListScreen extends ConsumerWidget {
               child: Center(
                 child: Text(
                   'Error: $err',
-                  style: TextStyle(color: AppThemeColors.accent, fontSize: 12.sp),
+                  style: TextStyle(color: theme.accent, fontSize: 12.sp),
                 ),
               ),
             ),
@@ -111,6 +112,7 @@ class _ProductGridCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return GestureDetector(
       onTap: () => Navigator.push(
         context,
@@ -120,10 +122,10 @@ class _ProductGridCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(18.r),
-          border: Border.all(color: AppThemeColors.border, width: 1),
+          border: Border.all(color: theme.border, width: 1),
           boxShadow: [
             BoxShadow(
-              color: AppThemeColors.primary.withOpacity(0.10),
+              color: theme.primary.withOpacity(0.10),
               blurRadius: 16,
               offset: const Offset(0, 6),
             ),
@@ -163,7 +165,7 @@ class _ProductGridCard extends StatelessWidget {
                       style: TextStyle(
                         fontWeight: FontWeight.w800,
                         fontSize: 13.sp,
-                        color: AppThemeColors.textPrimary,
+                        color: theme.textMain,
                       ),
                     ),
                     SizedBox(height: 5.h),
@@ -173,7 +175,7 @@ class _ProductGridCard extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: 10.5.sp,
-                        color: AppThemeColors.textSecondary,
+                        color: theme.textSecondary,
                         height: 1.4,
                       ),
                     ),
@@ -181,7 +183,7 @@ class _ProductGridCard extends StatelessWidget {
                     if (product.category.isNotEmpty)
                       Row(
                         children: [
-                          Icon(Icons.sell_outlined, size: 11, color: AppThemeColors.accent),
+                          Icon(Icons.sell_outlined, size: 11, color: theme.accent),
                           SizedBox(width: 4.w),
                           Expanded(
                             child: Text(
@@ -191,7 +193,7 @@ class _ProductGridCard extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: 10.sp,
                                 fontWeight: FontWeight.w600,
-                                color: AppThemeColors.textSecondary,
+                                color: theme.textSecondary,
                               ),
                             ),
                           ),

@@ -70,6 +70,7 @@ class CompanyCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     final imageUrl = company.companyUrl != null && company.companyUrl!.isNotEmpty
         ? company.companyUrl!
         : "${company.path}/${company.filename}";
@@ -111,7 +112,7 @@ class CompanyCard extends StatelessWidget {
                     style: TextStyle(
                       fontWeight: FontWeight.w700,
                       fontSize: 14.sp,
-                      color: AppColors.textDark,
+                      color: theme.textMain,
                     ),
                   ),
                   const Spacer(),
@@ -121,7 +122,7 @@ class CompanyCard extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontSize: 11.sp,
-                      color: AppColors.textLight,
+                      color: theme.textSecondary,
                     ),
                   ),
                 ],

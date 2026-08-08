@@ -24,20 +24,21 @@ class WhyExhibitDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
       statusBarIconBrightness: Brightness.light,
     ));
 
     return Scaffold(
-      backgroundColor: AppColorsNew.background,
+      backgroundColor: theme.bg,
       body: CustomScrollView(
         slivers: [
           // ── HERO APP BAR ─────────────────────────────────────────
           SliverAppBar(
             expandedHeight: 180.h,
             pinned: true,
-            backgroundColor: AppColorsNew.primary,
+            backgroundColor: theme.primary,
             leading: Padding(
               padding: EdgeInsets.all(8.w),
               child: GestureDetector(
@@ -71,7 +72,7 @@ class WhyExhibitDetailScreen extends StatelessWidget {
                   // Navy gradient background
                   DecoratedBox(
                     decoration: BoxDecoration(
-                      gradient: AppColorsNew.navyGradient,
+                      gradient: theme.navyGradient,
                     ),
                   ),
                   // Subtle pattern overlay
@@ -104,7 +105,7 @@ class WhyExhibitDetailScreen extends StatelessWidget {
                           padding: EdgeInsets.symmetric(
                               horizontal: 12.w, vertical: 5.h),
                           decoration: BoxDecoration(
-                            color: AppColorsNew.gold,
+                            color: theme.accentGold,
                             borderRadius: BorderRadius.circular(4.r),
                           ),
                           child: Text(
@@ -112,7 +113,7 @@ class WhyExhibitDetailScreen extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 8.5.sp,
                               fontWeight: FontWeight.w800,
-                              color: AppColorsNew.primary,
+                              color: theme.primary,
                               letterSpacing: 1.4,
                             )
 
@@ -144,7 +145,7 @@ class WhyExhibitDetailScreen extends StatelessWidget {
                   gradient: LinearGradient(
                     colors: [
                       Colors.transparent,
-                      AppColorsNew.gold.withOpacity(0.7),
+                      theme.accentGold.withOpacity(0.7),
                       Colors.transparent,
                     ],
                   ),
@@ -156,7 +157,7 @@ class WhyExhibitDetailScreen extends StatelessWidget {
           // ── BODY ────────────────────────────────────────────────
           SliverToBoxAdapter(
             child: Container(
-              color: AppColorsNew.background,
+              color: theme.bg,
               padding: EdgeInsets.fromLTRB(20.w, 24.h, 20.w, 48.h),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -168,13 +169,13 @@ class WhyExhibitDetailScreen extends StatelessWidget {
                         width: 38.w,
                         height: 38.w,
                         decoration: BoxDecoration(
-                          gradient: AppColorsNew.navyGradient,
+                          gradient: theme.navyGradient,
                           shape: BoxShape.circle,
                         ),
                         alignment: Alignment.center,
                         child: Icon(
                           Icons.lightbulb_circle_outlined,
-                          color: AppColorsNew.gold,
+                          color: theme.accentGold,
                           size: 18.sp,
                         ),
                       ),
@@ -187,7 +188,7 @@ class WhyExhibitDetailScreen extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 11.sp,
                               fontWeight: FontWeight.w700,
-                              color: AppColorsNew.textDark,
+                              color: theme.textMain,
                               letterSpacing: 0.3,
                             )
 
@@ -196,7 +197,7 @@ class WhyExhibitDetailScreen extends StatelessWidget {
                             '5 min read',
                             style: TextStyle(
                               fontSize: 9.5.sp,
-                              color: AppColorsNew.textLight,
+                              color: theme.textSecondary,
 
                             )
 
@@ -213,19 +214,19 @@ class WhyExhibitDetailScreen extends StatelessWidget {
                     width: 40.w,
                     height: 2.5.h,
                     decoration: BoxDecoration(
-                      gradient: AppColorsNew.goldGradient,
+                      gradient: theme.goldGradient,
                       borderRadius: BorderRadius.circular(2),
                     ),
                   ),
 
                   SizedBox(height: 18.h),
 
-                  Divider(color: AppColorsNew.rule, height: 1),
+                  Divider(color: theme.border, height: 1),
 
                   SizedBox(height: 20.h),
 
                   // ── ARTICLE BODY (paragraphs split) ───────────────
-                  ..._buildParagraphs(_fullText),
+                  ..._buildParagraphs(_fullText, theme),
                 ],
               ),
             ),
@@ -235,7 +236,7 @@ class WhyExhibitDetailScreen extends StatelessWidget {
     );
   }
 
-  List<Widget> _buildParagraphs(String fullText) {
+  List<Widget> _buildParagraphs(String fullText, AppTheme theme) {
     final paragraphs = fullText.split('\n\n');
     final List<Widget> widgets = [];
 
@@ -245,7 +246,7 @@ class WhyExhibitDetailScreen extends StatelessWidget {
 
       if (i == 0) {
         // First paragraph gets drop cap
-        widgets.add(_buildDropCap(text));
+        widgets.add(_buildDropCap(text, theme));
       } else {
         widgets.add(
           Text(
@@ -254,7 +255,7 @@ class WhyExhibitDetailScreen extends StatelessWidget {
             style: TextStyle(
               fontSize: 16.sp,
               height: 1.8,
-              color: AppColorsNew.textDark,
+              color: theme.textMain,
               fontWeight: FontWeight.w400,
 
             )
@@ -268,6 +269,7 @@ class WhyExhibitDetailScreen extends StatelessWidget {
         widgets.add(SizedBox(height: 20.h));
         widgets.add(_buildPullQuote(
           '"Our mission is to connect visitors, exhibitors, and organizers in one seamless digital environment."',
+          theme,
         ));
       }
 
@@ -277,7 +279,7 @@ class WhyExhibitDetailScreen extends StatelessWidget {
     return widgets;
   }
 
-  Widget _buildDropCap(String text) {
+  Widget _buildDropCap(String text, AppTheme theme) {
     if (text.isEmpty) return const SizedBox();
     final firstLetter = text[0];
     final rest = text.substring(1);
@@ -291,7 +293,7 @@ class WhyExhibitDetailScreen extends StatelessWidget {
             style: TextStyle(
               fontSize: 25.sp,
               fontWeight: FontWeight.w700,
-              color: AppColorsNew.primary,
+              color: theme.primary,
               height: 0.82,
 
             )
@@ -302,7 +304,7 @@ class WhyExhibitDetailScreen extends StatelessWidget {
             style: TextStyle(
               fontSize: 16.sp,
               height: 1.8,
-              color: AppColorsNew.textDark,
+              color: theme.textMain,
               fontWeight: FontWeight.w400,
 
             )
@@ -312,17 +314,17 @@ class WhyExhibitDetailScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildPullQuote(String quote) {
+  Widget _buildPullQuote(String quote, AppTheme theme) {
     return Container(
       padding: EdgeInsets.fromLTRB(16.w, 14.h, 16.w, 14.h),
       decoration: BoxDecoration(
-        color: AppColorsNew.gold.withOpacity(0.06),
+        color: theme.accentGold.withOpacity(0.06),
         borderRadius: BorderRadius.only(
           topRight: Radius.circular(8.r),
           bottomRight: Radius.circular(8.r),
         ),
         border: Border(
-          left: BorderSide(color: AppColorsNew.gold, width: 3),
+          left: BorderSide(color: theme.accentGold, width: 3),
         ),
       ),
       child: Text(
@@ -330,7 +332,7 @@ class WhyExhibitDetailScreen extends StatelessWidget {
         style: TextStyle(
           fontSize: 14.5.sp,
           fontStyle: FontStyle.italic,
-          color: AppColorsNew.primary,
+          color: theme.primary,
           height: 1.6,
           fontWeight: FontWeight.w500,
         )

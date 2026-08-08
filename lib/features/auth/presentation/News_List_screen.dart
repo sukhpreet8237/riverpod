@@ -12,13 +12,14 @@ class NewsListScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final newsState = ref.watch(newsProvider);
+    final theme = context.appTheme;
 
     return Scaffold(
-      backgroundColor: AppColorsNew.background,  // ✅ AppColorsNew
+      backgroundColor: theme.bg,
 
       // ── ELEGANT APP BAR ──────────────────────────────────────────
       appBar: AppBar(
-        backgroundColor: AppColorsNew.primary,   // ✅ AppColorsNew
+        backgroundColor: theme.primary,
         elevation: 0,
         leading: IconButton(
           icon: Icon(
@@ -63,7 +64,7 @@ class NewsListScreen extends ConsumerWidget {
               gradient: LinearGradient(
                 colors: [
                   Colors.transparent,
-                  AppColorsNew.gold.withOpacity(0.7),  // ✅ AppColorsNew
+                  theme.accentGold.withOpacity(0.7),
                   Colors.transparent,
                 ],
               ),
@@ -75,7 +76,7 @@ class NewsListScreen extends ConsumerWidget {
       body: newsState.isLoading
           ? Center(
         child: CircularProgressIndicator(
-          color: AppColorsNew.gold,   // ✅ AppColorsNew
+          color: theme.accentGold,
           strokeWidth: 2,
         ),
       )

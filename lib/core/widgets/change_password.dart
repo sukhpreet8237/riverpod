@@ -128,7 +128,7 @@ class _ChangePasswordSheetState extends State<ChangePasswordSheet> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: const Text('Password reset successfully ✓'),
-          backgroundColor: AppColorsNew.secondary,
+          backgroundColor: context.appTheme.primaryLight,
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.r)),
         ),
@@ -148,35 +148,38 @@ class _ChangePasswordSheetState extends State<ChangePasswordSheet> {
   }
 
   @override
-  Widget build(BuildContext context) => ProfileSheetBase(
-    title:    'Change Password',
-    subtitle: 'Reset your account password',
-    body: AnimatedSwitcher(
-      duration: const Duration(milliseconds: 300),
-      child: _otpSent ? _otpStep() : _passwordStep(),
-    ),
-  );
+  Widget build(BuildContext context) {
+    final theme = context.appTheme;
+    return ProfileSheetBase(
+      title:    'Change Password',
+      subtitle: 'Reset your account password',
+      body: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 300),
+        child: _otpSent ? _otpStep(theme) : _passwordStep(theme),
+      ),
+    );
+  }
 
-  Widget _passwordStep() => Column(
+  Widget _passwordStep(AppTheme theme) => Column(
     key: const ValueKey('step_password'),
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Container(
         padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
         decoration: BoxDecoration(
-          color: AppColorsNew.surfaceAlt,
+          color: theme.surfaceAlt,
           borderRadius: BorderRadius.circular(12.r),
-          border: Border.all(color: AppColorsNew.border),
+          border: Border.all(color: theme.border),
         ),
         child: Row(
           children: [
             Icon(Icons.info_outline_rounded,
-                color: AppColorsNew.secondary, size: 16.sp),
+                color: theme.primaryLight, size: 16.sp),
             SizedBox(width: 10.w),
             Expanded(
               child: Text(
                 'OTP will be sent to ${widget.email}',
-                style: TextStyle(fontSize: 12.sp, color: AppColorsNew.textLight),
+                style: TextStyle(fontSize: 12.sp, color: theme.textSecondary),
               ),
             ),
           ],
@@ -219,7 +222,7 @@ class _ChangePasswordSheetState extends State<ChangePasswordSheet> {
     ],
   );
 
-  Widget _otpStep() => Column(
+  Widget _otpStep(AppTheme theme) => Column(
     key: const ValueKey('step_otp'),
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
@@ -227,16 +230,16 @@ class _ChangePasswordSheetState extends State<ChangePasswordSheet> {
         padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 14.h),
         decoration: BoxDecoration(
           gradient: LinearGradient(colors: [
-            AppColorsNew.gold.withOpacity(0.12),
-            AppColorsNew.goldLight.withOpacity(0.08),
+            theme.accentGold.withOpacity(0.12),
+            theme.accentGoldLight.withOpacity(0.08),
           ]),
           borderRadius: BorderRadius.circular(12.r),
-          border: Border.all(color: AppColorsNew.gold.withOpacity(0.3)),
+          border: Border.all(color: theme.accentGold.withOpacity(0.3)),
         ),
         child: Row(
           children: [
             Icon(Icons.mark_email_read_outlined,
-                color: AppColorsNew.gold, size: 20.sp),
+                color: theme.accentGold, size: 20.sp),
             SizedBox(width: 10.w),
             Expanded(
               child: Column(
@@ -245,12 +248,12 @@ class _ChangePasswordSheetState extends State<ChangePasswordSheet> {
                   Text('OTP Sent!',
                       style: TextStyle(
                           fontSize: 13.sp,
-                          color: AppColorsNew.dark,
+                          color: theme.textMain,
                           fontWeight: FontWeight.w700)),
                   SizedBox(height: 2.h),
                   Text(
                     'Check ${widget.email} for your 6-digit code.',
-                    style: TextStyle(fontSize: 12.sp, color: AppColorsNew.textLight),
+                    style: TextStyle(fontSize: 12.sp, color: theme.textSecondary),
                   ),
                 ],
               ),
@@ -283,7 +286,7 @@ class _ChangePasswordSheetState extends State<ChangePasswordSheet> {
             'Resend / Change password',
             style: TextStyle(
                 fontSize: 12.sp,
-                color: AppColorsNew.secondary,
+                color: theme.primaryLight,
                 fontWeight: FontWeight.w600),
           ),
         ),

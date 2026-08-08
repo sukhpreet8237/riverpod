@@ -93,7 +93,7 @@ class _UpdateProfileSheetState extends ConsumerState<UpdateProfileSheet> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: const Text('Profile updated successfully ✓'),
-          backgroundColor: AppColorsNew.secondary,
+          backgroundColor: context.appTheme.primaryLight,
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.r)),
         ),

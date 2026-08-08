@@ -25,6 +25,7 @@ class _AnimatedLogoState extends State<AnimatedLogo>
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return AnimatedBuilder(
       animation: controller,
       builder: (_, child) {
@@ -40,7 +41,7 @@ class _AnimatedLogoState extends State<AnimatedLogo>
           color: Colors.white,
           boxShadow: [
             BoxShadow(
-              color: AppThemeColors.gold.withOpacity(.15),
+              color: theme.accentGold.withOpacity(.15),
               blurRadius: 50,
               spreadRadius: 15,
             )

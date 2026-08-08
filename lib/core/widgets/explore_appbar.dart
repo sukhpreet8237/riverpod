@@ -403,6 +403,7 @@ class _ClassyAppBarState extends ConsumerState<ClassyAppBar> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     // ✅ Listen to search state to refresh overlay
     final searchState = ref.watch(searchProvider);
     if (searchState.isVisible &&
@@ -418,7 +419,7 @@ class _ClassyAppBarState extends ConsumerState<ClassyAppBar> {
       onTap: _dismissKeyboard,
       behavior: HitTestBehavior.translucent,
       child: Container(
-        decoration: BoxDecoration(gradient: AppColorsNew.navyGradient),
+        decoration: BoxDecoration(gradient: theme.navyGradient),
         child: SafeArea(
           bottom: false,
           child: Column(
@@ -459,7 +460,7 @@ class _ClassyAppBarState extends ConsumerState<ClassyAppBar> {
                             width: 24.w,
                             height: 1.5,
                             decoration: BoxDecoration(
-                              gradient: AppColorsNew.goldGradient,
+                              gradient: theme.goldGradient,
                               borderRadius: BorderRadius.circular(1),
                             ),
                           ),
@@ -494,7 +495,7 @@ class _ClassyAppBarState extends ConsumerState<ClassyAppBar> {
                       borderRadius: BorderRadius.circular(22),
                       border: Border.all(
                         color: _focused
-                            ? AppColorsNew.gold
+                            ? theme.accentGold
                             : Colors.white.withOpacity(0.18),
                         width: 1.2,
                       ),
@@ -508,14 +509,14 @@ class _ClassyAppBarState extends ConsumerState<ClassyAppBar> {
                           height: 16,
                           child: CircularProgressIndicator(
                             strokeWidth: 2,
-                            color: AppColorsNew.gold,
+                            color: theme.accentGold,
                           ),
                         )
                             : Icon(
                           Icons.search_rounded,
                           size: 18,
                           color: _focused
-                              ? AppColorsNew.gold
+                              ? theme.accentGold
                               : Colors.white.withOpacity(0.55),
                         ),
                         SizedBox(width: 10.w),
@@ -567,7 +568,7 @@ class _ClassyAppBarState extends ConsumerState<ClassyAppBar> {
                   gradient: LinearGradient(
                     colors: [
                       Colors.transparent,
-                      AppColorsNew.gold.withOpacity(0.6),
+                      theme.accentGold.withOpacity(0.6),
                       Colors.transparent,
                     ],
                   ),
@@ -599,6 +600,7 @@ class _DropdownOverlay extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final theme = context.appTheme;
     final searchState = ref.watch(searchProvider);
     final screenWidth = MediaQuery.of(context).size.width;
 
@@ -622,9 +624,9 @@ class _DropdownOverlay extends ConsumerWidget {
                   width: screenWidth - 32.w,
                   constraints: BoxConstraints(maxHeight: 340.h),
                   decoration: BoxDecoration(
-                    color: AppColorsNew.surface,
+                    color: theme.surface,
                     borderRadius: BorderRadius.circular(14.r),
-                    border: Border.all(color: AppColorsNew.border),
+                    border: Border.all(color: theme.border),
                     boxShadow: [
                       BoxShadow(
                         color: Colors.black.withOpacity(0.16),
@@ -635,7 +637,7 @@ class _DropdownOverlay extends ConsumerWidget {
                   ),
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(14.r),
-                    child: _buildBody(searchState),
+                    child: _buildBody(theme, searchState),
                   ),
                 ),
               ),
@@ -646,7 +648,7 @@ class _DropdownOverlay extends ConsumerWidget {
     );
   }
 
-  Widget _buildBody(SearchState state) {
+  Widget _buildBody(AppTheme theme, SearchState state) {
     // Loading
     if (state.isLoading) {
       return Padding(
@@ -654,7 +656,7 @@ class _DropdownOverlay extends ConsumerWidget {
         child: Center(
           child: CircularProgressIndicator(
             strokeWidth: 2,
-            color: AppColorsNew.gold,
+            color: theme.accentGold,
           ),
         ),
       );
@@ -667,12 +669,12 @@ class _DropdownOverlay extends ConsumerWidget {
         child: Row(
           children: [
             Icon(Icons.wifi_off_rounded,
-                size: 16, color: AppColorsNew.textMuted),
+                size: 16, color: theme.textMuted),
             SizedBox(width: 8.w),
             Text(
               'Could not connect. Try again.',
               style: TextStyle(
-                  fontSize: 12.sp, color: AppColorsNew.textMuted),
+                  fontSize: 12.sp, color: theme.textMuted),
             ),
           ],
         ),
@@ -686,13 +688,13 @@ class _DropdownOverlay extends ConsumerWidget {
         child: Row(
           children: [
             Icon(Icons.search_off_rounded,
-                size: 16, color: AppColorsNew.textMuted),
+                size: 16, color: theme.textMuted),
             SizedBox(width: 8.w),
             Expanded(
               child: Text(
                 'No results found for "${state.query}"',
                 style: TextStyle(
-                    fontSize: 12.sp, color: AppColorsNew.textMuted),
+                    fontSize: 12.sp, color: theme.textMuted),
               ),
             ),
           ],
@@ -773,19 +775,20 @@ class _SectionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return Container(
       padding: EdgeInsets.fromLTRB(14.w, 8.h, 14.w, 6.h),
-      color: AppColorsNew.surfaceAlt,
+      color: theme.surfaceAlt,
       child: Row(
         children: [
-          Icon(icon, size: 11.sp, color: AppColorsNew.gold),
+          Icon(icon, size: 11.sp, color: theme.accentGold),
           SizedBox(width: 5.w),
           Text(
             label.toUpperCase(),
             style: TextStyle(
               fontSize: 9.sp,
               fontWeight: FontWeight.w700,
-              color: AppColorsNew.gold,
+              color: theme.accentGold,
               letterSpacing: 1.1,
             ),
           ),
@@ -794,7 +797,7 @@ class _SectionHeader extends StatelessWidget {
             padding:
             EdgeInsets.symmetric(horizontal: 7.w, vertical: 1.5.h),
             decoration: BoxDecoration(
-              color: AppColorsNew.gold.withOpacity(0.12),
+              color: theme.accentGold.withOpacity(0.12),
               borderRadius: BorderRadius.circular(10),
             ),
             child: Text(
@@ -802,7 +805,7 @@ class _SectionHeader extends StatelessWidget {
               style: TextStyle(
                 fontSize: 8.5.sp,
                 fontWeight: FontWeight.w700,
-                color: AppColorsNew.gold,
+                color: theme.accentGold,
               ),
             ),
           ),
@@ -825,6 +828,7 @@ class _ExhibitionRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     final name     = item['exhibition_name'] ?? 'Unknown';
     final venue    = item['venue'] ?? '';
     final city     = item['city'] ?? '';
@@ -840,7 +844,7 @@ class _ExhibitionRow extends StatelessWidget {
 
     return InkWell(
       onTap: onTap,
-      splashColor: AppColorsNew.gold.withOpacity(0.06),
+      splashColor: theme.accentGold.withOpacity(0.06),
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 9.h),
         child: Row(
@@ -855,9 +859,9 @@ class _ExhibitionRow extends StatelessWidget {
                 height: 48.w,
                 fit: BoxFit.cover,
                 errorBuilder: (_, __, ___) => _imgPlaceholder(
-                    Icons.event_rounded, AppColorsNew.primary),
+                    Icons.event_rounded, theme.primary),
               )
-                  : _imgPlaceholder(Icons.event_rounded, AppColorsNew.primary),
+                  : _imgPlaceholder(Icons.event_rounded, theme.primary),
             ),
             SizedBox(width: 10.w),
             Expanded(
@@ -873,7 +877,7 @@ class _ExhibitionRow extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 12.sp,
                       fontWeight: FontWeight.w600,
-                      color: AppColorsNew.textDark,
+                      color: theme.textMain,
                     ),
                   ),
 
@@ -885,7 +889,7 @@ class _ExhibitionRow extends StatelessWidget {
                       padding: EdgeInsets.symmetric(
                           horizontal: 6.w, vertical: 1.5.h),
                       decoration: BoxDecoration(
-                        color: AppColorsNew.primary.withOpacity(0.08),
+                        color: theme.primary.withOpacity(0.08),
                         borderRadius: BorderRadius.circular(4.r),
                       ),
                       child: Text(
@@ -893,7 +897,7 @@ class _ExhibitionRow extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 8.5.sp,
                           fontWeight: FontWeight.w600,
-                          color: AppColorsNew.primary,
+                          color: theme.primary,
                         ),
                       ),
                     ),
@@ -905,7 +909,7 @@ class _ExhibitionRow extends StatelessWidget {
                     Row(
                       children: [
                         Icon(Icons.location_on_outlined,
-                            size: 9.sp, color: AppColorsNew.gold),
+                            size: 9.sp, color: theme.accentGold),
                         SizedBox(width: 2.w),
                         Expanded(
                           child: Text(
@@ -916,7 +920,7 @@ class _ExhibitionRow extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                                 fontSize: 9.sp,
-                                color: AppColorsNew.textLight),
+                                color: theme.textSecondary),
                           ),
                         ),
                       ],
@@ -929,7 +933,7 @@ class _ExhibitionRow extends StatelessWidget {
                     Row(
                       children: [
                         Icon(Icons.calendar_today_rounded,
-                            size: 9.sp, color: AppColorsNew.gold),
+                            size: 9.sp, color: theme.accentGold),
                         SizedBox(width: 2.w),
                         Text(
                           endDate.isNotEmpty
@@ -937,7 +941,7 @@ class _ExhibitionRow extends StatelessWidget {
                               : startDate,
                           style: TextStyle(
                               fontSize: 9.sp,
-                              color: AppColorsNew.textLight),
+                              color: theme.textSecondary),
                         ),
                       ],
                     ),
@@ -947,7 +951,7 @@ class _ExhibitionRow extends StatelessWidget {
 
             SizedBox(width: 6.w),
             Icon(Icons.arrow_forward_ios_rounded,
-                size: 10.sp, color: AppColorsNew.textLight),
+                size: 10.sp, color: theme.textSecondary),
           ],
         ),
       ),
@@ -967,6 +971,7 @@ class _CompanyRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     final name     = item['name'] ?? item['company_name'] ?? 'Unknown';
     final nature   = item['nature'] ?? '';
     final address  = item['address'] ?? '';
@@ -975,7 +980,7 @@ class _CompanyRow extends StatelessWidget {
 
     return InkWell(
       onTap: onTap,
-      splashColor: AppColorsNew.gold.withOpacity(0.06),
+      splashColor: theme.accentGold.withOpacity(0.06),
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 9.h),
         child: Row(
@@ -990,10 +995,10 @@ class _CompanyRow extends StatelessWidget {
                 height: 48.w,
                 fit: BoxFit.cover,
                 errorBuilder: (_, __, ___) => _imgPlaceholder(
-                    Icons.business_rounded, AppColorsNew.secondary),
+                    Icons.business_rounded, theme.primaryLight),
               )
                   : _imgPlaceholder(
-                  Icons.business_rounded, AppColorsNew.secondary),
+                  Icons.business_rounded, theme.primaryLight),
             ),
             SizedBox(width: 10.w),
             Expanded(
@@ -1009,7 +1014,7 @@ class _CompanyRow extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 12.sp,
                       fontWeight: FontWeight.w600,
-                      color: AppColorsNew.textDark,
+                      color: theme.textMain,
                     ),
                   ),
 
@@ -1023,7 +1028,7 @@ class _CompanyRow extends StatelessWidget {
                           padding: EdgeInsets.symmetric(
                               horizontal: 6.w, vertical: 1.5.h),
                           decoration: BoxDecoration(
-                            color: AppColorsNew.secondary.withOpacity(0.08),
+                            color: theme.primaryLight.withOpacity(0.08),
                             borderRadius: BorderRadius.circular(4.r),
                           ),
                           child: Text(
@@ -1031,7 +1036,7 @@ class _CompanyRow extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 8.5.sp,
                               fontWeight: FontWeight.w600,
-                              color: AppColorsNew.secondary,
+                              color: theme.primaryLight,
                             ),
                           ),
                         ),
@@ -1042,7 +1047,7 @@ class _CompanyRow extends StatelessWidget {
                           padding: EdgeInsets.symmetric(
                               horizontal: 6.w, vertical: 1.5.h),
                           decoration: BoxDecoration(
-                            color: AppColorsNew.primary.withOpacity(0.08),
+                            color: theme.primary.withOpacity(0.08),
                             borderRadius: BorderRadius.circular(4.r),
                           ),
                           child: Text(
@@ -1050,7 +1055,7 @@ class _CompanyRow extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 8.5.sp,
                               fontWeight: FontWeight.w600,
-                              color: AppColorsNew.primary,
+                              color: theme.primary,
                             ),
                           ),
                         ),
@@ -1063,7 +1068,7 @@ class _CompanyRow extends StatelessWidget {
                     Row(
                       children: [
                         Icon(Icons.location_on_outlined,
-                            size: 9.sp, color: AppColorsNew.gold),
+                            size: 9.sp, color: theme.accentGold),
                         SizedBox(width: 2.w),
                         Expanded(
                           child: Text(
@@ -1072,7 +1077,7 @@ class _CompanyRow extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                                 fontSize: 9.sp,
-                                color: AppColorsNew.textLight),
+                                color: theme.textSecondary),
                           ),
                         ),
                       ],
@@ -1084,7 +1089,7 @@ class _CompanyRow extends StatelessWidget {
 
             SizedBox(width: 6.w),
             Icon(Icons.arrow_forward_ios_rounded,
-                size: 10.sp, color: AppColorsNew.textLight),
+                size: 10.sp, color: theme.textSecondary),
           ],
         ),
       ),
@@ -1104,6 +1109,7 @@ class _ProductRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     final name     = item['name'] ?? item['product_name'] ?? 'Unknown';
     final price    = item['price'];
     final category = item['category'] ?? '';
@@ -1112,7 +1118,7 @@ class _ProductRow extends StatelessWidget {
 
     return InkWell(
       onTap: onTap,
-      splashColor: AppColorsNew.gold.withOpacity(0.06),
+      splashColor: theme.accentGold.withOpacity(0.06),
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 9.h),
         child: Row(
@@ -1148,7 +1154,7 @@ class _ProductRow extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 12.sp,
                       fontWeight: FontWeight.w600,
-                      color: AppColorsNew.textDark,
+                      color: theme.textMain,
                     ),
                   ),
 
@@ -1192,7 +1198,7 @@ class _ProductRow extends StatelessWidget {
                           '  •  ',
                           style: TextStyle(
                               fontSize: 9.sp,
-                              color: AppColorsNew.textMuted),
+                              color: theme.textMuted),
                         ),
                       if (details.isNotEmpty)
                         Expanded(
@@ -1202,7 +1208,7 @@ class _ProductRow extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                                 fontSize: 9.sp,
-                                color: AppColorsNew.textLight),
+                                color: theme.textSecondary),
                           ),
                         ),
                     ],
@@ -1213,7 +1219,7 @@ class _ProductRow extends StatelessWidget {
 
             SizedBox(width: 6.w),
             Icon(Icons.arrow_forward_ios_rounded,
-                size: 10.sp, color: AppColorsNew.textLight),
+                size: 10.sp, color: theme.textSecondary),
           ],
         ),
       ),

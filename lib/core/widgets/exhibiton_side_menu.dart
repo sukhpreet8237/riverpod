@@ -713,12 +713,12 @@ class ExhibitionSideMenu extends StatelessWidget {
       backgroundColor: Colors.white,
       child: Column(
         children: [
-          _header(),
+          _header(context),
           Expanded(
             child: ListView(
               padding: EdgeInsets.zero,
               children: [
-                _section("Exhibition"),
+                _section(context, "Exhibition"),
                 Align(
                   alignment: Alignment.center,
                   child: _item(context, Icons.info, "About Organiser",
@@ -732,7 +732,7 @@ class ExhibitionSideMenu extends StatelessWidget {
                 _imageItem(context, Icons.map, "Exhibition Brochure",
                     exhibition.exhibitionBrochureUrl),
                 _divider(),
-                _section("Exhibitors"),
+                _section(context, "Exhibitors"),
                 _navigateItem(
                   context,
                   Icons.business,
@@ -751,7 +751,7 @@ class ExhibitionSideMenu extends StatelessWidget {
 
                 _divider(),
 
-                _section("Event Info"),
+                _section(context, "Event Info"),
                 _item(context, Icons.category, "Product Category",
                     exhibition.category),
                 _item(context, Icons.mic, "Speakers", exhibition.speakers),
@@ -765,7 +765,7 @@ class ExhibitionSideMenu extends StatelessWidget {
 
                 _divider(),
 
-                _section("Legal"),
+                _section(context, "Legal"),
                 _item(context, Icons.privacy_tip, "Privacy Policy",
                     exhibition.privacyPolicy),
                 _item(context, Icons.description, "Terms of Services",
@@ -789,16 +789,17 @@ class ExhibitionSideMenu extends StatelessWidget {
     );
   }
 
-  Widget _header() {
+  Widget _header(BuildContext context) {
+    final theme = context.appTheme;
     return Container(
       width: double.infinity,
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            AppThemeColors.primary,
-            AppThemeColors.primaryLight,
+            theme.primary,
+            theme.primaryLight,
           ],
         ),
         borderRadius: BorderRadius.only(
@@ -831,7 +832,7 @@ class ExhibitionSideMenu extends StatelessWidget {
                       shape: BoxShape.circle,
                       color: Colors.white.withOpacity(.12),
                       border: Border.all(
-                        color: AppThemeColors.gold,
+                        color: theme.accentGold,
                         width: 1.2,
                       ),
                     ),
@@ -886,7 +887,7 @@ class ExhibitionSideMenu extends StatelessWidget {
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [
-                      AppThemeColors.gold,
+                      theme.accentGold,
                       Colors.transparent,
                     ],
                   ),
@@ -900,7 +901,7 @@ class ExhibitionSideMenu extends StatelessWidget {
 
                   Icon(
                     Icons.event,
-                    color: AppThemeColors.gold,
+                    color: theme.accentGold,
                     size: 16.sp,
                   ),
 
@@ -910,7 +911,7 @@ class ExhibitionSideMenu extends StatelessWidget {
                     "Exhibition Information",
                     style: TextStyle(
                       color:
-                      AppThemeColors.goldLight,
+                      theme.accentGoldLight,
                       fontSize: 12.sp,
                       fontWeight:
                       FontWeight.w600,
@@ -948,7 +949,8 @@ class ExhibitionSideMenu extends StatelessWidget {
   //   );
   // }
 
-  Widget _section(String title) {
+  Widget _section(BuildContext context, String title) {
+    final theme = context.appTheme;
     return Padding(
       padding: EdgeInsets.fromLTRB(
         14.w,
@@ -963,7 +965,7 @@ class ExhibitionSideMenu extends StatelessWidget {
             width: 18.w,
             height: 2.h,
             decoration: BoxDecoration(
-              color: AppThemeColors.gold,
+              color: theme.accentGold,
               borderRadius:
               BorderRadius.circular(4),
             ),
@@ -978,7 +980,7 @@ class ExhibitionSideMenu extends StatelessWidget {
               fontWeight: FontWeight.w700,
               letterSpacing: 1.2,
               color:
-              AppThemeColors.textSecondary,
+              theme.textSecondary,
             ),
           ),
         ],
@@ -1009,6 +1011,7 @@ class ExhibitionSideMenu extends StatelessWidget {
       String title,
       String? value,
       ) {
+    final theme = context.appTheme;
     return Padding(
       padding: EdgeInsets.symmetric(
         horizontal: 12.w,
@@ -1043,7 +1046,7 @@ class ExhibitionSideMenu extends StatelessWidget {
               borderRadius:
               BorderRadius.circular(16.r),
               border: Border.all(
-                color: AppThemeColors.border,
+                color: theme.border,
               ),
               boxShadow: [
                 BoxShadow(
@@ -1062,7 +1065,7 @@ class ExhibitionSideMenu extends StatelessWidget {
                   width: 40.w,
                   height: 40.w,
                   decoration: BoxDecoration(
-                    color: AppThemeColors.primary
+                    color: theme.primary
                         .withOpacity(.08),
                     borderRadius:
                     BorderRadius.circular(
@@ -1071,7 +1074,7 @@ class ExhibitionSideMenu extends StatelessWidget {
                   child: Icon(
                     icon,
                     color:
-                    AppThemeColors.primary,
+                    theme.primary,
                   ),
                 ),
 
@@ -1084,8 +1087,7 @@ class ExhibitionSideMenu extends StatelessWidget {
                       fontSize: 13.sp,
                       fontWeight:
                       FontWeight.w600,
-                      color: AppThemeColors
-                          .textPrimary,
+                      color: theme.textMain,
                     ),
                   ),
                 ),
@@ -1094,7 +1096,7 @@ class ExhibitionSideMenu extends StatelessWidget {
                   Icons.arrow_forward_ios,
                   size: 14.sp,
                   color:
-                  AppThemeColors.gold,
+                  theme.accentGold,
                 ),
               ],
             ),
@@ -1127,7 +1129,7 @@ class ExhibitionSideMenu extends StatelessWidget {
   Widget _imageItem(
       BuildContext context, IconData icon, String title, String? imageUrl) {
     return ListTile(
-      leading: Icon(icon, color: AppColors.primary),
+      leading: Icon(icon, color: context.appTheme.primary),
       title: Text(title),
       onTap: () {
         Navigator.pop(context);
@@ -1145,7 +1147,7 @@ class ExhibitionSideMenu extends StatelessWidget {
   Widget _navigateItem(BuildContext context, IconData icon, String title,
       VoidCallback onTap) {
     return ListTile(
-      leading: Icon(icon, color: AppColors.secondary),
+      leading: Icon(icon, color: context.appTheme.primaryLight),
       title: Text(title),
       trailing: const Icon(Icons.arrow_forward_ios, size: 16),
       onTap: onTap,
@@ -1339,7 +1341,7 @@ class _SideMenuDetailScreenState extends State<SideMenuDetailScreen>
             Icon(
               Icons.insert_drive_file_outlined,
               size: 70.sp,
-              color: AppThemeColors.primary,
+              color: context.appTheme.primary,
             ),
 
             SizedBox(height: 12.h),
@@ -1370,13 +1372,13 @@ class _SideMenuDetailScreenState extends State<SideMenuDetailScreen>
     return PreferredSize(
       preferredSize: const Size.fromHeight(kToolbarHeight),
       child: Container(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              AppThemeColors.primary,
-              AppThemeColors.primaryLight,
+              context.appTheme.primary,
+              context.appTheme.primaryLight,
             ],
           ),
         ),
@@ -1441,10 +1443,10 @@ class _SideMenuDetailScreenState extends State<SideMenuDetailScreen>
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: const [
+              children: [
                 Row(
                   children: [
-                    Icon(Icons.info_outline, color: AppThemeColors.primary),
+                    Icon(Icons.info_outline, color: context.appTheme.primary),
                     SizedBox(width: 8),
                     Text(
                       "Layout Instructions",
@@ -1474,6 +1476,7 @@ class _SideMenuDetailScreenState extends State<SideMenuDetailScreen>
   // ── TEXT VIEW ────────────────────────────────────────────────
 
   Widget _textView() {
+    final theme = context.appTheme;
     final content =
     widget.content?.trim().isNotEmpty == true ? widget.content! : "N/A";
 
@@ -1493,23 +1496,23 @@ class _SideMenuDetailScreenState extends State<SideMenuDetailScreen>
               padding: EdgeInsets.symmetric(
                   horizontal: 24.w, vertical: 32.h),
               decoration: BoxDecoration(
-                gradient: const LinearGradient(
+                gradient: LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                   colors: [
-                    AppThemeColors.primary,
-                    AppThemeColors.primaryLight,
+                    theme.primary,
+                    theme.primaryLight,
                   ],
                 ),
                 borderRadius: BorderRadius.circular(32.r),
                 boxShadow: [
                   BoxShadow(
-                    color: AppThemeColors.primary.withOpacity(0.30),
+                    color: theme.primary.withOpacity(0.30),
                     blurRadius: 28,
                     offset: const Offset(0, 12),
                   ),
                   BoxShadow(
-                    color: AppThemeColors.gold.withOpacity(0.14),
+                    color: theme.accentGold.withOpacity(0.14),
                     blurRadius: 48,
                     spreadRadius: 4,
                   ),
@@ -1548,13 +1551,13 @@ class _SideMenuDetailScreenState extends State<SideMenuDetailScreen>
                         shape: BoxShape.circle,
                         color: Colors.white.withOpacity(0.14),
                         border: Border.all(
-                            color: AppThemeColors.goldLight.withOpacity(0.35),
+                            color: theme.accentGoldLight.withOpacity(0.35),
                             width: 1.5),
                       ),
                       child: Icon(
                         _getIcon(),
                         size: 32.sp,
-                        color: AppThemeColors.goldLight,
+                        color: theme.accentGoldLight,
                       ),
                     ),
                   ),
@@ -1566,7 +1569,7 @@ class _SideMenuDetailScreenState extends State<SideMenuDetailScreen>
                     widget.title.toUpperCase(),
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      color: AppThemeColors.goldLight,
+                      color: theme.accentGoldLight,
                       fontWeight: FontWeight.w700,
                       letterSpacing: 1.6,
                       fontSize: 10.sp,
@@ -1628,15 +1631,15 @@ class _SideMenuDetailScreenState extends State<SideMenuDetailScreen>
                       _InfoChip(
                           icon: Icons.verified,
                           text: "Verified",
-                          color: AppThemeColors.sage),
+                          color: theme.sage),
                       _InfoChip(
                           icon: Icons.event,
                           text: "Exhibition",
-                          color: AppThemeColors.gold),
+                          color: theme.accentGold),
                       _InfoChip(
                           icon: Icons.info,
                           text: "Details",
-                          color: AppThemeColors.accent),
+                          color: theme.accent),
                     ],
                   ),
                 ],
@@ -1652,7 +1655,7 @@ class _SideMenuDetailScreenState extends State<SideMenuDetailScreen>
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(20.r),
-                border: Border.all(color: AppThemeColors.border),
+                border: Border.all(color: theme.border),
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withOpacity(0.04),
@@ -1668,12 +1671,12 @@ class _SideMenuDetailScreenState extends State<SideMenuDetailScreen>
                     width: 40.w,
                     height: 40.w,
                     decoration: BoxDecoration(
-                      color: AppThemeColors.primary.withOpacity(0.08),
+                      color: theme.primary.withOpacity(0.08),
                       borderRadius: BorderRadius.circular(12.r),
                     ),
                     child: Icon(
                       Icons.lightbulb_outline_rounded,
-                      color: AppThemeColors.primary,
+                      color: theme.primary,
                       size: 20.sp,
                     ),
                   ),
@@ -1687,7 +1690,7 @@ class _SideMenuDetailScreenState extends State<SideMenuDetailScreen>
                           style: TextStyle(
                             fontSize: 13.sp,
                             fontWeight: FontWeight.w700,
-                            color: AppThemeColors.textPrimary,
+                            color: theme.textMain,
                           ),
                         ),
                         SizedBox(height: 4.h),
@@ -1696,7 +1699,7 @@ class _SideMenuDetailScreenState extends State<SideMenuDetailScreen>
                           style: TextStyle(
                             fontSize: 12.sp,
                             height: 1.6,
-                            color: AppThemeColors.textSecondary,
+                            color: theme.textSecondary,
                           ),
                         ),
                       ],
@@ -1721,7 +1724,7 @@ class _SideMenuDetailScreenState extends State<SideMenuDetailScreen>
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.all(10),
-          child: Icon(icon, color: AppThemeColors.primary),
+          child: Icon(icon, color: context.appTheme.primary),
         ),
       ),
     );

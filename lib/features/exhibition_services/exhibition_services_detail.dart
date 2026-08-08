@@ -26,11 +26,12 @@ class ExhibitionServiceDetailScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(exhibitionServiceDetailProvider(serviceId));
+    final theme = context.appTheme;
 
     return Scaffold(
-      backgroundColor: AppColorsNew.background,
+      backgroundColor: theme.bg,
       body: state.when(
-        loading: () => _loadingState(),
+        loading: () => _loadingState(theme),
         error:   (e, _) => _errorState(context, e.toString()),
         data:    (service) => _buildContent(context, service),
       ),
@@ -39,6 +40,7 @@ class ExhibitionServiceDetailScreen extends ConsumerWidget {
 
   // ── MAIN CONTENT ────────────────────────────────────────
   Widget _buildContent(BuildContext context, ExhibitionService s) {
+    final theme = context.appTheme;
     return CustomScrollView(
       physics: const BouncingScrollPhysics(),
       slivers: [
@@ -47,7 +49,7 @@ class ExhibitionServiceDetailScreen extends ConsumerWidget {
         SliverAppBar(
           expandedHeight:  280.h,
           pinned:          true,
-          backgroundColor: AppColorsNew.primary,
+          backgroundColor: theme.primary,
           automaticallyImplyLeading: false,
           leading: Padding(
             padding: EdgeInsets.all(8.w),
@@ -82,13 +84,13 @@ class ExhibitionServiceDetailScreen extends ConsumerWidget {
                   s.image!.url,
                   fit: BoxFit.cover,
                   errorBuilder: (_, __, ___) => Container(
-                    decoration: const BoxDecoration(
-                        gradient: AppColorsNew.navyGradient),
+                    decoration: BoxDecoration(
+                        gradient: theme.navyGradient),
                   ),
                 )
                     : Container(
-                  decoration: const BoxDecoration(
-                      gradient: AppColorsNew.navyGradient),
+                  decoration: BoxDecoration(
+                      gradient: theme.navyGradient),
                 ),
 
                 // Dark gradient overlay
@@ -97,7 +99,7 @@ class ExhibitionServiceDetailScreen extends ConsumerWidget {
                     gradient: LinearGradient(
                       colors: [
                         Colors.transparent,
-                        AppColorsNew.primary.withOpacity(0.85),
+                        theme.primary.withOpacity(0.85),
                       ],
                       begin: Alignment.topCenter,
                       end:   Alignment.bottomCenter,
@@ -113,7 +115,7 @@ class ExhibitionServiceDetailScreen extends ConsumerWidget {
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       gradient: RadialGradient(colors: [
-                        AppColorsNew.gold.withOpacity(0.2),
+                        theme.accentGold.withOpacity(0.2),
                         Colors.transparent,
                       ]),
                     ),
@@ -131,9 +133,9 @@ class ExhibitionServiceDetailScreen extends ConsumerWidget {
                         padding: EdgeInsets.symmetric(
                             horizontal: 12.w, vertical: 5.h),
                         decoration: BoxDecoration(
-                          gradient: const LinearGradient(colors: [
-                            AppColorsNew.gold,
-                            AppColorsNew.goldLight,
+                          gradient: LinearGradient(colors: [
+                            theme.accentGold,
+                            theme.accentGoldLight,
                           ]),
                           borderRadius: BorderRadius.circular(20.r),
                         ),
@@ -141,14 +143,14 @@ class ExhibitionServiceDetailScreen extends ConsumerWidget {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Icon(Icons.design_services_outlined,
-                                color: AppColorsNew.primary, size: 11.sp),
+                                color: theme.primary, size: 11.sp),
                             SizedBox(width: 5.w),
                             Text(
                               s.serviceName,
                               style: TextStyle(
                                 fontSize:   10.sp,
                                 fontWeight: FontWeight.w800,
-                                color:      AppColorsNew.primary,
+                                color:      theme.primary,
                                 letterSpacing: 0.3,
                               ),
                             ),
@@ -175,7 +177,7 @@ class ExhibitionServiceDetailScreen extends ConsumerWidget {
                       Row(
                         children: [
                           Icon(Icons.location_on_outlined,
-                              color: AppColorsNew.goldLight, size: 12.sp),
+                              color: theme.accentGoldLight, size: 12.sp),
                           SizedBox(width: 4.w),
                           Text(
                             [s.city, s.state, s.country]
@@ -266,8 +268,8 @@ class ExhibitionServiceDetailScreen extends ConsumerWidget {
   }
 
   // ── LOADING ─────────────────────────────────────────────
-  Widget _loadingState() => Scaffold(
-    backgroundColor: AppColorsNew.background,
+  Widget _loadingState(AppTheme theme) => Scaffold(
+    backgroundColor: theme.bg,
     body: Column(
       children: [
         _ShimmerBox(height: 280.h, radius: 0),
@@ -289,34 +291,37 @@ class ExhibitionServiceDetailScreen extends ConsumerWidget {
   );
 
   // ── ERROR ────────────────────────────────────────────────
-  Widget _errorState(BuildContext context, String message) => Scaffold(
-    backgroundColor: AppColorsNew.background,
-    appBar: AppBar(
-      backgroundColor: AppColorsNew.primary,
-      leading: IconButton(
-        icon: const Icon(Icons.arrow_back_ios_new_rounded,
-            color: Colors.white),
-        onPressed: () => Navigator.pop(context),
-      ),
-    ),
-    body: Center(
-      child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 32.w),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.error_outline_rounded,
-                size: 44.sp, color: AppColorsNew.textMuted),
-            SizedBox(height: 16.h),
-            Text(message,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                    fontSize: 13.sp, color: AppColorsNew.textLight)),
-          ],
+  Widget _errorState(BuildContext context, String message) {
+    final theme = context.appTheme;
+    return Scaffold(
+      backgroundColor: theme.bg,
+      appBar: AppBar(
+        backgroundColor: theme.primary,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back_ios_new_rounded,
+              color: Colors.white),
+          onPressed: () => Navigator.pop(context),
         ),
       ),
-    ),
-  );
+      body: Center(
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 32.w),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.error_outline_rounded,
+                  size: 44.sp, color: theme.textMuted),
+              SizedBox(height: 16.h),
+              Text(message,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                      fontSize: 13.sp, color: theme.textSecondary)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 // ──────────────────────────────────────────────────────────
@@ -327,28 +332,31 @@ class _SectionLabel extends StatelessWidget {
   const _SectionLabel({required this.label});
 
   @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      Container(
-        width:  3.w,
-        height: 16.h,
-        decoration: BoxDecoration(
-          gradient:     AppColorsNew.goldGradient,
-          borderRadius: BorderRadius.circular(2),
+  Widget build(BuildContext context) {
+    final theme = context.appTheme;
+    return Row(
+      children: [
+        Container(
+          width:  3.w,
+          height: 16.h,
+          decoration: BoxDecoration(
+            gradient:     theme.goldGradient,
+            borderRadius: BorderRadius.circular(2),
+          ),
         ),
-      ),
-      SizedBox(width: 8.w),
-      Text(
-        label.toUpperCase(),
-        style: TextStyle(
-          fontSize:    11.sp,
-          fontWeight:  FontWeight.w800,
-          color:       AppColorsNew.primary,
-          letterSpacing: 1.5,
+        SizedBox(width: 8.w),
+        Text(
+          label.toUpperCase(),
+          style: TextStyle(
+            fontSize:    11.sp,
+            fontWeight:  FontWeight.w800,
+            color:       theme.primary,
+            letterSpacing: 1.5,
+          ),
         ),
-      ),
-    ],
-  );
+      ],
+    );
+  }
 }
 
 // ──────────────────────────────────────────────────────────
@@ -359,21 +367,24 @@ class _DetailCard extends StatelessWidget {
   const _DetailCard({required this.children});
 
   @override
-  Widget build(BuildContext context) => Container(
-    decoration: BoxDecoration(
-      color:        AppColorsNew.surface,
-      borderRadius: BorderRadius.circular(16.r),
-      border:       Border.all(color: AppColorsNew.border),
-      boxShadow: [
-        BoxShadow(
-          color:      AppColorsNew.primary.withOpacity(0.04),
-          blurRadius: 12,
-          offset:     const Offset(0, 4),
-        ),
-      ],
-    ),
-    child: Column(children: children),
-  );
+  Widget build(BuildContext context) {
+    final theme = context.appTheme;
+    return Container(
+      decoration: BoxDecoration(
+        color:        theme.surface,
+        borderRadius: BorderRadius.circular(16.r),
+        border:       Border.all(color: theme.border),
+        boxShadow: [
+          BoxShadow(
+            color:      theme.primary.withOpacity(0.04),
+            blurRadius: 12,
+            offset:     const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Column(children: children),
+    );
+  }
 }
 
 // ──────────────────────────────────────────────────────────
@@ -387,43 +398,46 @@ class _DetailRow extends StatelessWidget {
       {required this.icon, required this.label, required this.value});
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
-    child: Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Container(
-          width:  36.w,
-          height: 36.w,
-          decoration: BoxDecoration(
-            color:        AppColorsNew.surfaceAlt,
-            borderRadius: BorderRadius.circular(10.r),
+  Widget build(BuildContext context) {
+    final theme = context.appTheme;
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width:  36.w,
+            height: 36.w,
+            decoration: BoxDecoration(
+              color:        theme.surfaceAlt,
+              borderRadius: BorderRadius.circular(10.r),
+            ),
+            child: Icon(icon, color: theme.primaryLight, size: 17.sp),
           ),
-          child: Icon(icon, color: AppColorsNew.secondary, size: 17.sp),
-        ),
-        SizedBox(width: 12.w),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(label,
-                  style: TextStyle(
-                      fontSize:   11.sp,
-                      color:      AppColorsNew.textMuted,
-                      fontWeight: FontWeight.w500)),
-              SizedBox(height: 3.h),
-              Text(value,
-                  style: TextStyle(
-                      fontSize:   13.sp,
-                      color:      AppColorsNew.textDark,
-                      fontWeight: FontWeight.w600,
-                      height:     1.4)),
-            ],
+          SizedBox(width: 12.w),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(label,
+                    style: TextStyle(
+                        fontSize:   11.sp,
+                        color:      theme.textMuted,
+                        fontWeight: FontWeight.w500)),
+                SizedBox(height: 3.h),
+                Text(value,
+                    style: TextStyle(
+                        fontSize:   13.sp,
+                        color:      theme.textMain,
+                        fontWeight: FontWeight.w600,
+                        height:     1.4)),
+              ],
+            ),
           ),
-        ),
-      ],
-    ),
-  );
+        ],
+      ),
+    );
+  }
 }
 
 // ──────────────────────────────────────────────────────────
@@ -434,45 +448,48 @@ class _PhoneRow extends StatelessWidget {
   const _PhoneRow({required this.phone});
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
-    child: Row(
-      children: [
-        Container(
-          width:  36.w,
-          height: 36.w,
-          decoration: BoxDecoration(
-            gradient:     const LinearGradient(colors: [
-              AppColorsNew.primary,
-              AppColorsNew.secondary,
-            ]),
-            borderRadius: BorderRadius.circular(10.r),
+  Widget build(BuildContext context) {
+    final theme = context.appTheme;
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
+      child: Row(
+        children: [
+          Container(
+            width:  36.w,
+            height: 36.w,
+            decoration: BoxDecoration(
+              gradient:     LinearGradient(colors: [
+                theme.primary,
+                theme.primaryLight,
+              ]),
+              borderRadius: BorderRadius.circular(10.r),
+            ),
+            child: Icon(Icons.phone_rounded,
+                color: theme.accentGoldLight, size: 17.sp),
           ),
-          child: Icon(Icons.phone_rounded,
-              color: AppColorsNew.goldLight, size: 17.sp),
-        ),
-        SizedBox(width: 12.w),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text('Phone',
-                  style: TextStyle(
-                      fontSize:   11.sp,
-                      color:      AppColorsNew.textMuted,
-                      fontWeight: FontWeight.w500)),
-              SizedBox(height: 3.h),
-              Text(phone,
-                  style: TextStyle(
-                      fontSize:   13.sp,
-                      color:      AppColorsNew.secondary,
-                      fontWeight: FontWeight.w700)),
-            ],
+          SizedBox(width: 12.w),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('Phone',
+                    style: TextStyle(
+                        fontSize:   11.sp,
+                        color:      theme.textMuted,
+                        fontWeight: FontWeight.w500)),
+                SizedBox(height: 3.h),
+                Text(phone,
+                    style: TextStyle(
+                        fontSize:   13.sp,
+                        color:      theme.primaryLight,
+                        fontWeight: FontWeight.w700)),
+              ],
+            ),
           ),
-        ),
-      ],
-    ),
-  );
+        ],
+      ),
+    );
+  }
 }
 
 // ──────────────────────────────────────────────────────────
@@ -481,7 +498,7 @@ class _PhoneRow extends StatelessWidget {
 class _Divider extends StatelessWidget {
   @override
   Widget build(BuildContext context) =>
-      Divider(height: 1, color: AppColorsNew.border, indent: 64.w);
+      Divider(height: 1, color: context.appTheme.border, indent: 64.w);
 }
 
 // ──────────────────────────────────────────────────────────
@@ -492,65 +509,68 @@ class _ContactButton extends StatelessWidget {
   const _ContactButton({required this.phone});
 
   @override
-  Widget build(BuildContext context) => GestureDetector(
-    onTap: () {
-      // Launch phone dialer
-      // Add url_launcher: url_launcher: ^6.x to pubspec.yaml
-      // then: launchUrl(Uri.parse('tel:$phone'));
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text('Calling $phone...'),
-        backgroundColor: AppColorsNew.secondary,
-        behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10.r)),
-      ));
-    },
-    child: Container(
-      width: double.infinity,
-      padding: EdgeInsets.symmetric(vertical: 16.h),
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(colors: [
-          AppColorsNew.primary,
-          AppColorsNew.secondary,
-        ]),
-        borderRadius: BorderRadius.circular(14.r),
-        boxShadow: [
-          BoxShadow(
-            color:      AppColorsNew.primary.withOpacity(0.35),
-            blurRadius: 12,
-            offset:     const Offset(0, 5),
-          ),
-        ],
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          ShaderMask(
-            shaderCallback: (b) => const LinearGradient(
-              colors: [AppColorsNew.gold, AppColorsNew.goldLight],
-            ).createShader(b),
-            child: Icon(Icons.phone_rounded,
-                color: Colors.white, size: 18.sp),
-          ),
-          SizedBox(width: 10.w),
-          ShaderMask(
-            shaderCallback: (b) => const LinearGradient(
-              colors: [AppColorsNew.gold, AppColorsNew.goldLight],
-            ).createShader(b),
-            child: Text(
-              'Contact Provider',
-              style: TextStyle(
-                fontSize:   15.sp,
-                fontWeight: FontWeight.w700,
-                color:      Colors.white,
-                letterSpacing: 0.4,
+  Widget build(BuildContext context) {
+    final theme = context.appTheme;
+    return GestureDetector(
+      onTap: () {
+        // Launch phone dialer
+        // Add url_launcher: url_launcher: ^6.x to pubspec.yaml
+        // then: launchUrl(Uri.parse('tel:$phone'));
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text('Calling $phone...'),
+          backgroundColor: theme.primaryLight,
+          behavior: SnackBarBehavior.floating,
+          shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(10.r)),
+        ));
+      },
+      child: Container(
+        width: double.infinity,
+        padding: EdgeInsets.symmetric(vertical: 16.h),
+        decoration: BoxDecoration(
+          gradient: LinearGradient(colors: [
+            theme.primary,
+            theme.primaryLight,
+          ]),
+          borderRadius: BorderRadius.circular(14.r),
+          boxShadow: [
+            BoxShadow(
+              color:      theme.primary.withOpacity(0.35),
+              blurRadius: 12,
+              offset:     const Offset(0, 5),
+            ),
+          ],
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            ShaderMask(
+              shaderCallback: (b) => LinearGradient(
+                colors: [theme.accentGold, theme.accentGoldLight],
+              ).createShader(b),
+              child: Icon(Icons.phone_rounded,
+                  color: Colors.white, size: 18.sp),
+            ),
+            SizedBox(width: 10.w),
+            ShaderMask(
+              shaderCallback: (b) => LinearGradient(
+                colors: [theme.accentGold, theme.accentGoldLight],
+              ).createShader(b),
+              child: Text(
+                'Contact Provider',
+                style: TextStyle(
+                  fontSize:   15.sp,
+                  fontWeight: FontWeight.w700,
+                  color:      Colors.white,
+                  letterSpacing: 0.4,
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 // ──────────────────────────────────────────────────────────
@@ -568,7 +588,7 @@ class _ShimmerBox extends StatelessWidget {
     width:  width ?? double.infinity,
     height: height,
     decoration: BoxDecoration(
-      color:        AppColorsNew.surfaceAlt,
+      color:        context.appTheme.surfaceAlt,
       borderRadius: BorderRadius.circular(radius),
     ),
   );

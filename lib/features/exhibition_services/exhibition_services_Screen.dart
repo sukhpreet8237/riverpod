@@ -41,9 +41,10 @@ class _ExhibitionServicesScreenState
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(exhibitionServiceProvider);
+    final theme = context.appTheme;
 
     return Scaffold(
-      backgroundColor: AppColorsNew.background,
+      backgroundColor: theme.bg,
       body: CustomScrollView(
         physics: const BouncingScrollPhysics(),
         slivers: [
@@ -52,7 +53,7 @@ class _ExhibitionServicesScreenState
           SliverAppBar(
             expandedHeight:  130.h,
             pinned:          true,
-            backgroundColor: AppColorsNew.primary,
+            backgroundColor: theme.primary,
             automaticallyImplyLeading: false,
             leading: Padding(
               padding: EdgeInsets.all(8.w),
@@ -100,8 +101,8 @@ class _ExhibitionServicesScreenState
             ],
             flexibleSpace: FlexibleSpaceBar(
               background: Container(
-                decoration: const BoxDecoration(
-                    gradient: AppColorsNew.navyGradient),
+                decoration: BoxDecoration(
+                    gradient: theme.navyGradient),
                 child: Stack(
                   children: [
                     // Decorative gold glow
@@ -112,7 +113,7 @@ class _ExhibitionServicesScreenState
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           gradient: RadialGradient(colors: [
-                            AppColorsNew.gold.withOpacity(0.2),
+                            theme.accentGold.withOpacity(0.2),
                             Colors.transparent,
                           ]),
                         ),
@@ -125,7 +126,7 @@ class _ExhibitionServicesScreenState
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           gradient: RadialGradient(colors: [
-                            AppColorsNew.goldLight.withOpacity(0.1),
+                            theme.accentGoldLight.withOpacity(0.1),
                             Colors.transparent,
                           ]),
                         ),
@@ -149,7 +150,7 @@ class _ExhibitionServicesScreenState
                                         horizontal: 9.w, vertical: 3.h),
                                     decoration: BoxDecoration(
                                       border: Border.all(
-                                          color: AppColorsNew.gold
+                                          color: theme.accentGold
                                               .withOpacity(0.5)),
                                       borderRadius:
                                       BorderRadius.circular(20.r),
@@ -158,12 +159,12 @@ class _ExhibitionServicesScreenState
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
                                         Icon(Icons.layers_outlined,
-                                            color: AppColorsNew.gold,
+                                            color: theme.accentGold,
                                             size:  9.sp),
                                         SizedBox(width: 4.w),
                                         Text('ONEXHIB',
                                             style: TextStyle(
-                                              color:        AppColorsNew.gold,
+                                              color:        theme.accentGold,
                                               fontSize:     8.sp,
                                               fontWeight:   FontWeight.w700,
                                               letterSpacing: 1.8,
@@ -183,7 +184,7 @@ class _ExhibitionServicesScreenState
                                     width:  40.w,
                                     height: 2.h,
                                     decoration: BoxDecoration(
-                                      gradient: AppColorsNew.goldGradient,
+                                      gradient: theme.goldGradient,
                                       borderRadius: BorderRadius.circular(1),
                                     ),
                                   ),
@@ -195,7 +196,7 @@ class _ExhibitionServicesScreenState
                                   padding: EdgeInsets.symmetric(
                                       horizontal: 12.w, vertical: 6.h),
                                   decoration: BoxDecoration(
-                                    color:        AppColorsNew.gold,
+                                    color:        theme.accentGold,
                                     borderRadius: BorderRadius.circular(20.r),
                                   ),
                                   child: Text(
@@ -203,7 +204,7 @@ class _ExhibitionServicesScreenState
                                     style: TextStyle(
                                       fontSize:    10.sp,
                                       fontWeight:  FontWeight.w800,
-                                      color:       AppColorsNew.primary,
+                                      color:       theme.primary,
                                       letterSpacing: 0.3,
                                     ),
                                   ),
@@ -255,12 +256,12 @@ class _ExhibitionServicesScreenState
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Icon(Icons.design_services_outlined,
-                        size: 46, color: AppColorsNew.rule),
+                        size: 46, color: theme.border),
                     SizedBox(height: 12.h),
                     Text('No services found',
                         style: TextStyle(
                             fontSize: 16.sp,
-                            color:    AppColorsNew.textLight)),
+                            color:    theme.textSecondary)),
                   ],
                 ),
               ),
@@ -344,6 +345,7 @@ class _ServiceCardState extends State<_ServiceCard>
   @override
   Widget build(BuildContext context) {
     final s = widget.service;
+    final theme = context.appTheme;
 
     return GestureDetector(
       onTapDown:  (_) => _ctrl.forward(),
@@ -355,12 +357,12 @@ class _ServiceCardState extends State<_ServiceCard>
             Transform.scale(scale: _scale.value, child: child),
         child: Container(
           decoration: BoxDecoration(
-            color:        AppColorsNew.surface,
+            color:        theme.surface,
             borderRadius: BorderRadius.circular(16.r),
-            border:       Border.all(color: AppColorsNew.border),
+            border:       Border.all(color: theme.border),
             boxShadow: [
               BoxShadow(
-                color:      AppColorsNew.primary.withOpacity(0.06),
+                color:      theme.primary.withOpacity(0.06),
                 blurRadius: 14,
                 offset:     const Offset(0, 5),
               ),
@@ -382,9 +384,9 @@ class _ServiceCardState extends State<_ServiceCard>
                       ? Image.network(
                     s.image!.url,
                     fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) => _imageFallback(),
+                    errorBuilder: (_, __, ___) => _imageFallback(theme),
                   )
-                      : _imageFallback(),
+                      : _imageFallback(theme),
                 ),
               ),
 
@@ -401,9 +403,9 @@ class _ServiceCardState extends State<_ServiceCard>
                         padding: EdgeInsets.symmetric(
                             horizontal: 9.w, vertical: 3.h),
                         decoration: BoxDecoration(
-                          gradient: const LinearGradient(colors: [
-                            AppColorsNew.primary,
-                            AppColorsNew.secondary,
+                          gradient: LinearGradient(colors: [
+                            theme.primary,
+                            theme.primaryLight,
                           ]),
                           borderRadius: BorderRadius.circular(6.r),
                         ),
@@ -412,7 +414,7 @@ class _ServiceCardState extends State<_ServiceCard>
                           style: TextStyle(
                             fontSize:    9.sp,
                             fontWeight:  FontWeight.w700,
-                            color:       AppColorsNew.goldLight,
+                            color:       theme.accentGoldLight,
                             letterSpacing: 0.3,
                           ),
                         ),
@@ -426,7 +428,7 @@ class _ServiceCardState extends State<_ServiceCard>
                         style: TextStyle(
                           fontSize:   14.sp,
                           fontWeight: FontWeight.w700,
-                          color:      AppColorsNew.dark,
+                          color:      theme.textMain,
                         ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -437,7 +439,7 @@ class _ServiceCardState extends State<_ServiceCard>
                       // Location
                       _InfoRow(
                         icon:  Icons.location_on_outlined,
-                        color: AppColorsNew.secondary,
+                        color: theme.primaryLight,
                         text:  [s.city, s.state, s.country]
                             .where((e) => e.isNotEmpty)
                             .join(', '),
@@ -448,7 +450,7 @@ class _ServiceCardState extends State<_ServiceCard>
                       // Phone
                       _InfoRow(
                         icon:  Icons.phone_outlined,
-                        color: AppColorsNew.gold,
+                        color: theme.accentGold,
                         text:  s.mobileNumber,
                       ),
 
@@ -463,12 +465,12 @@ class _ServiceCardState extends State<_ServiceCard>
                             style: TextStyle(
                               fontSize:   10.sp,
                               fontWeight: FontWeight.w700,
-                              color:      AppColorsNew.secondary,
+                              color:      theme.primaryLight,
                             ),
                           ),
                           SizedBox(width: 2.w),
                           Icon(Icons.arrow_forward_ios_rounded,
-                              size: 9.sp, color: AppColorsNew.secondary),
+                              size: 9.sp, color: theme.primaryLight),
                         ],
                       ),
                     ],
@@ -482,11 +484,11 @@ class _ServiceCardState extends State<_ServiceCard>
     );
   }
 
-  Widget _imageFallback() => Container(
-    color: AppColorsNew.surfaceAlt,
+  Widget _imageFallback(AppTheme theme) => Container(
+    color: theme.surfaceAlt,
     child: Center(
       child: Icon(Icons.design_services_outlined,
-          color: AppColorsNew.rule, size: 28),
+          color: theme.border, size: 28),
     ),
   );
 }
@@ -509,7 +511,7 @@ class _InfoRow extends StatelessWidget {
       Expanded(
         child: Text(text,
             style: TextStyle(
-                fontSize: 11.sp, color: AppColorsNew.textLight),
+                fontSize: 11.sp, color: context.appTheme.textSecondary),
             maxLines: 1,
             overflow: TextOverflow.ellipsis),
       ),
@@ -549,11 +551,12 @@ class _ShimmerServiceCardState extends State<_ShimmerServiceCard>
   Widget build(BuildContext context) => AnimatedBuilder(
     animation: _ctrl,
     builder: (_, __) {
+      final theme = context.appTheme;
       final g = LinearGradient(
         colors: [
-          AppColorsNew.border,
-          AppColorsNew.surfaceAlt,
-          AppColorsNew.border,
+          theme.border,
+          theme.surfaceAlt,
+          theme.border,
         ],
         stops: [
           (_ctrl.value - 0.3).clamp(0.0, 1.0),
@@ -583,48 +586,51 @@ class _ErrorState extends StatelessWidget {
   const _ErrorState({required this.message, required this.onRetry});
 
   @override
-  Widget build(BuildContext context) => Center(
-    child: Padding(
-      padding: EdgeInsets.symmetric(horizontal: 32.w),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(Icons.wifi_off_rounded,
-              size: 44.sp, color: AppColorsNew.textMuted),
-          SizedBox(height: 16.h),
-          Text(message,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                  fontSize: 13.sp, color: AppColorsNew.textLight)),
-          SizedBox(height: 20.h),
-          GestureDetector(
-            onTap: onRetry,
-            child: Container(
-              padding: EdgeInsets.symmetric(
-                  horizontal: 28.w, vertical: 13.h),
-              decoration: BoxDecoration(
-                gradient: const LinearGradient(colors: [
-                  AppColorsNew.primary,
-                  AppColorsNew.secondary,
-                ]),
-                borderRadius: BorderRadius.circular(12.r),
-                boxShadow: [
-                  BoxShadow(
-                    color:      AppColorsNew.primary.withOpacity(0.3),
-                    blurRadius: 10,
-                    offset:     const Offset(0, 4),
-                  ),
-                ],
+  Widget build(BuildContext context) {
+    final theme = context.appTheme;
+    return Center(
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 32.w),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.wifi_off_rounded,
+                size: 44.sp, color: theme.textMuted),
+            SizedBox(height: 16.h),
+            Text(message,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                    fontSize: 13.sp, color: theme.textSecondary)),
+            SizedBox(height: 20.h),
+            GestureDetector(
+              onTap: onRetry,
+              child: Container(
+                padding: EdgeInsets.symmetric(
+                    horizontal: 28.w, vertical: 13.h),
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(colors: [
+                    theme.primary,
+                    theme.primaryLight,
+                  ]),
+                  borderRadius: BorderRadius.circular(12.r),
+                  boxShadow: [
+                    BoxShadow(
+                      color:      theme.primary.withOpacity(0.3),
+                      blurRadius: 10,
+                      offset:     const Offset(0, 4),
+                    ),
+                  ],
+                ),
+                child: Text('Retry',
+                    style: TextStyle(
+                        fontSize:   13.sp,
+                        color:      Colors.white,
+                        fontWeight: FontWeight.w700)),
               ),
-              child: Text('Retry',
-                  style: TextStyle(
-                      fontSize:   13.sp,
-                      color:      Colors.white,
-                      fontWeight: FontWeight.w700)),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
-    ),
-  );
+    );
+  }
 }

@@ -50,11 +50,12 @@ class _ThisWeekScreenState extends ConsumerState<ThisWeekScreen> {
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(thisWeekProvider);
+    final theme = context.appTheme;
 
     return Scaffold(
-      backgroundColor: AppThemeColors.background,
+      backgroundColor: theme.bg,
       body: RefreshIndicator(
-        color: AppThemeColors.accent,
+        color: theme.accent,
         onRefresh: () => ref.read(thisWeekProvider.notifier).fetch(),
         child: CustomScrollView(
           controller: _scrollController,
@@ -65,16 +66,16 @@ class _ThisWeekScreenState extends ConsumerState<ThisWeekScreen> {
               pinned: true,
               elevation: 0,
               automaticallyImplyLeading: false,
-              backgroundColor: AppThemeColors.primary,
+              backgroundColor: theme.primary,
               flexibleSpace: FlexibleSpaceBar(
                 background: Container(
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     gradient: LinearGradient(
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
                       colors: [
-                        AppThemeColors.primary,
-                        AppThemeColors.primaryLight,
+                        theme.primary,
+                        theme.primaryLight,
                       ],
                     ),
                   ),
@@ -127,9 +128,9 @@ class _ThisWeekScreenState extends ConsumerState<ThisWeekScreen> {
             ),
 
             if (state.isLoading && state.exhibitions.isEmpty)
-              const SliverFillRemaining(
+              SliverFillRemaining(
                 child: Center(
-                  child: CircularProgressIndicator(color: AppThemeColors.accent),
+                  child: CircularProgressIndicator(color: theme.accent),
                 ),
               ),
 
@@ -144,14 +145,14 @@ class _ThisWeekScreenState extends ConsumerState<ThisWeekScreen> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Icon(Icons.wifi_off_rounded,
-                            size: 44.sp, color: AppThemeColors.textSecondary),
+                            size: 44.sp, color: theme.textSecondary),
                         SizedBox(height: 16.h),
                         Text(
                           state.error!,
                           textAlign: TextAlign.center,
                           style: TextStyle(
                               fontSize: 13.sp,
-                              color: AppThemeColors.textSecondary),
+                              color: theme.textSecondary),
                         ),
                         SizedBox(height: 20.h),
                         GestureDetector(
@@ -160,7 +161,7 @@ class _ThisWeekScreenState extends ConsumerState<ThisWeekScreen> {
                             padding: EdgeInsets.symmetric(
                                 horizontal: 28.w, vertical: 13.h),
                             decoration: BoxDecoration(
-                              gradient: AppThemeColors.navyGradient,
+                              gradient: theme.navyGradient,
                               borderRadius: BorderRadius.circular(12.r),
                             ),
                             child: Text(
@@ -187,14 +188,14 @@ class _ThisWeekScreenState extends ConsumerState<ThisWeekScreen> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Icon(Icons.event_busy_outlined,
-                          size: 60.sp, color: AppThemeColors.textSecondary),
+                          size: 60.sp, color: theme.textSecondary),
                       SizedBox(height: 14.h),
                       Text(
                         'No Exhibitions This Week',
                         style: TextStyle(
                           fontSize: 18.sp,
                           fontWeight: FontWeight.w700,
-                          color: AppThemeColors.textPrimary,
+                          color: theme.textMain,
                         ),
                       ),
                       SizedBox(height: 6.h),
@@ -202,7 +203,7 @@ class _ThisWeekScreenState extends ConsumerState<ThisWeekScreen> {
                         'Check back soon for new listings.',
                         style: TextStyle(
                             fontSize: 13.sp,
-                            color: AppThemeColors.textSecondary),
+                            color: theme.textSecondary),
                       ),
                     ],
                   ),
@@ -246,7 +247,7 @@ class _ThisWeekScreenState extends ConsumerState<ThisWeekScreen> {
                   padding: EdgeInsets.symmetric(vertical: 20.h),
                   child: Center(
                     child: CircularProgressIndicator(
-                        color: AppThemeColors.accent, strokeWidth: 2),
+                        color: theme.accent, strokeWidth: 2),
                   ),
                 ),
               ),

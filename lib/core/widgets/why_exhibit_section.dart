@@ -9,6 +9,7 @@ class WhyExhibitSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 16.w),
       child: Stack(
@@ -17,17 +18,17 @@ class WhyExhibitSection extends StatelessWidget {
           Container(
             padding: EdgeInsets.all(16.w),
             decoration: BoxDecoration(
-              color: AppColorsNew.surface,
+              color: theme.surface,
               borderRadius: BorderRadius.circular(14.r),
-              border: Border.all(color: AppColorsNew.border, width: 1),
+              border: Border.all(color: theme.border, width: 1),
               boxShadow: [
                 BoxShadow(
-                  color: AppColorsNew.primary.withOpacity(0.06),
+                  color: theme.primary.withOpacity(0.06),
                   blurRadius: 14,
                   offset: const Offset(0, 4),
                 ),
                 BoxShadow(
-                  color: AppColorsNew.primary.withOpacity(0.03),
+                  color: theme.primary.withOpacity(0.03),
                   blurRadius: 4,
                   offset: const Offset(0, 1),
                 ),
@@ -45,12 +46,12 @@ class WhyExhibitSection extends StatelessWidget {
                       width: 36.w,
                       height: 36.w,
                       decoration: BoxDecoration(
-                        color: AppColorsNew.primary.withOpacity(0.08),
+                        color: theme.primary.withOpacity(0.08),
                         borderRadius: BorderRadius.circular(10.r),
                       ),
                       child: Icon(
                         Icons.lightbulb_circle_outlined,
-                        color: AppColorsNew.primary,
+                        color: theme.primary,
                         size: 20.sp,
                       ),
                     ),
@@ -64,7 +65,7 @@ class WhyExhibitSection extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 16.sp,
                           fontWeight: FontWeight.w700,
-                          color: AppColorsNew.primary,
+                          color: theme.primary,
                           letterSpacing: 0.2,
                         )
 
@@ -80,7 +81,7 @@ class WhyExhibitSection extends StatelessWidget {
                   width: 30.w,
                   height: 2.h,
                   decoration: BoxDecoration(
-                    gradient: AppColorsNew.goldGradient,
+                    gradient: theme.goldGradient,
                     borderRadius: BorderRadius.circular(1),
                   ),
                 ),
@@ -95,7 +96,7 @@ class WhyExhibitSection extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 15.sp,
                     height: 1.65,
-                    color: AppColorsNew.textDark,
+                    color: theme.textMain,
                     fontWeight: FontWeight.w400,
                   ),
                 ),
@@ -128,7 +129,7 @@ class WhyExhibitSection extends StatelessWidget {
                           horizontal: 12.w, vertical: 5.h),
                       decoration: BoxDecoration(
                         border: Border.all(
-                            color: AppColorsNew.secondary, width: 1),
+                            color: theme.primaryLight, width: 1),
                         borderRadius: BorderRadius.circular(20.r),
                       ),
                       child: Row(
@@ -139,7 +140,7 @@ class WhyExhibitSection extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 10.sp,
                               fontWeight: FontWeight.w700,
-                              color: AppColorsNew.secondary,
+                              color: theme.primaryLight,
                               letterSpacing: 0.8,
                             )
 
@@ -149,7 +150,7 @@ class WhyExhibitSection extends StatelessWidget {
                           Icon(
                             Icons.arrow_forward_ios_rounded,
                             size: 9.sp,
-                            color: AppColorsNew.secondary,
+                            color: theme.primaryLight,
                           ),
                         ],
                       ),
@@ -168,7 +169,7 @@ class WhyExhibitSection extends StatelessWidget {
             child: Container(
               width: 3,
               decoration: BoxDecoration(
-                color: AppColorsNew.gold,
+                color: theme.accentGold,
                 borderRadius: BorderRadius.only(
                   topLeft: Radius.circular(14.r),
                   bottomLeft: Radius.circular(14.r),

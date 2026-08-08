@@ -43,6 +43,8 @@ class _RoleSelectionBottomSheetState extends ConsumerState<RoleSelectionBottomSh
 
     final loginState = ref.watch(loginViewModelProvider);
 
+    final theme = context.appTheme;
+
     final currentRole = loginState.user?.role?.toUpperCase() ?? "VISITOR";
 
    // List<String> availableRoles;
@@ -74,11 +76,11 @@ class _RoleSelectionBottomSheetState extends ConsumerState<RoleSelectionBottomSh
             CircleAvatar(
               radius: 36,
               backgroundColor:
-              AppColorsNew.primary.withOpacity(.08),
+              theme.primary.withOpacity(.08),
               child: Icon(
                 Icons.manage_accounts,
                 size: 34,
-                color: AppColorsNew.primary,
+                color: theme.primary,
               ),
             ),
 

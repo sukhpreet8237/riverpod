@@ -451,6 +451,7 @@ class ExhibitionSection extends StatelessWidget {
 
 
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return Padding(
       padding: EdgeInsets.only(bottom: 22.h),
       child: Column(
@@ -475,7 +476,7 @@ class ExhibitionSection extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 17.sp,
                     fontWeight: FontWeight.w700,
-                    color: AppColorsNew.primary,
+                    color: theme.primary,
                   ),
                 ),
                 const Spacer(),
@@ -916,14 +917,14 @@ class EventGridCard extends StatelessWidget {
   });
 
 
-  Widget _placeholder() {
+  Widget _placeholder(AppTheme theme) {
     final firstLetter =
     (event.exhibitionName?.isNotEmpty ?? false)
         ? event.exhibitionName![0].toUpperCase()
         : 'E';
 
     return Container(
-      color: AppThemeColors.primary,
+      color: theme.primary,
       child: Center(
         child: Text(
           firstLetter,
@@ -940,6 +941,7 @@ class EventGridCard extends StatelessWidget {
 
 
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     final imageUrl = event.exhibitionUrl ?? '';
 
     return InkWell(
@@ -947,10 +949,10 @@ class EventGridCard extends StatelessWidget {
       onTap: onTap,
       child: Container(
         decoration: BoxDecoration(
-          color: AppThemeColors.card,
+          color: theme.surface,
           borderRadius: BorderRadius.circular(20.r),
           border: Border.all(
-            color: AppThemeColors.border,
+            color: theme.border,
           ),
           boxShadow: [
             BoxShadow(
@@ -981,9 +983,9 @@ class EventGridCard extends StatelessWidget {
                         imageUrl,
                         fit: BoxFit.contain,
                         width: double.infinity,
-                        errorBuilder: (_, __, ___) => _placeholder(),
+                        errorBuilder: (_, __, ___) => _placeholder(theme),
                       )
-                          : _placeholder(),
+                          : _placeholder(theme),
                     ),
 
                     Positioned(
@@ -1321,7 +1323,7 @@ class EventImageWidget extends StatefulWidget {
 class _EventImageWidgetState
     extends State<EventImageWidget> {
 
-  Color bgColor = AppThemeColors.primary;
+  Color? bgColor;
 
   @override
   void initState() {
@@ -1347,13 +1349,14 @@ class _EventImageWidgetState
                 palette.lightVibrantColor?.color ??
                 palette.darkVibrantColor?.color ??
                 palette.dominantColor?.color ??
-                AppThemeColors.primary;
+                context.appTheme.primary;
       });
     } catch (_) {}
   }
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
 
     return ClipRRect(
       borderRadius: BorderRadius.vertical(
@@ -1362,24 +1365,24 @@ class _EventImageWidgetState
 
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 600),
-        color: bgColor,
+        color: bgColor ?? theme.primary,
         child: widget.imageUrl.isNotEmpty
             ? Image.network(
           widget.imageUrl,
           fit: BoxFit.contain,
           width: double.infinity,
           errorBuilder: (_, __, ___) {
-            return _placeholder();
+            return _placeholder(theme);
           },
         )
-            : _placeholder(),
+            : _placeholder(theme),
       ),
     );
   }
 
-  Widget _placeholder() {
+  Widget _placeholder(AppTheme theme) {
     return Container(
-      color: AppThemeColors.primary,
+      color: theme.primary,
       child: const Center(
         child: Icon(
           Icons.image_outlined,

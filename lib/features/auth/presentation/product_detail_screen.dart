@@ -16,13 +16,14 @@ class ProductDetailScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final productState = ref.watch(productDetailProvider(productId));
+    final theme = context.appTheme;
 
     return Scaffold(
-      backgroundColor: AppThemeColors.background,
+      backgroundColor: theme.bg,
       body: productState.when(
         loading: () => const PremiumLoader(),
         error: (err, _) => Center(
-          child: Text('Error: $err', style: TextStyle(color: AppThemeColors.accent, fontSize: 13.sp)),
+          child: Text('Error: $err', style: TextStyle(color: theme.accent, fontSize: 13.sp)),
         ),
         data: (product) => _ProductDetailBody(product: product),
       ),
@@ -70,6 +71,7 @@ class _ProductDetailBodyState extends State<_ProductDetailBody> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return Stack(
       children: [
         CustomScrollView(
@@ -90,7 +92,7 @@ class _ProductDetailBodyState extends State<_ProductDetailBody> {
                       style: TextStyle(
                         fontSize: 20.sp,
                         fontWeight: FontWeight.w800,
-                        color: AppThemeColors.textPrimary,
+                        color: theme.textMain,
                         height: 1.25,
                       ),
                     ),
@@ -104,7 +106,7 @@ class _ProductDetailBodyState extends State<_ProductDetailBody> {
                           PremiumChip(
                             icon: Icons.sell_outlined,
                             label: product.category,
-                            color: AppThemeColors.accent,
+                            color: theme.accent,
                           ),
                         ],
                       ],
@@ -121,7 +123,7 @@ class _ProductDetailBodyState extends State<_ProductDetailBody> {
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(14.r),
-                          border: Border.all(color: AppThemeColors.border, width: 1),
+                          border: Border.all(color: theme.border, width: 1),
                           boxShadow: [
                             BoxShadow(color: Colors.black.withOpacity(0.04), blurRadius: 10, offset: const Offset(0, 3)),
                           ],
@@ -129,7 +131,7 @@ class _ProductDetailBodyState extends State<_ProductDetailBody> {
                         child: Text(
                           product.details,
                           textAlign: TextAlign.justify,
-                          style: TextStyle(fontSize: 13.5.sp, height: 1.75, color: AppThemeColors.textPrimary),
+                          style: TextStyle(fontSize: 13.5.sp, height: 1.75, color: theme.textMain),
                         ),
                       ),
                     ],
@@ -163,6 +165,7 @@ class _ProductHero extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     final screenHeight = MediaQuery.of(context).size.height;
 
     return SizedBox(
@@ -202,7 +205,7 @@ class _ProductHero extends StatelessWidget {
             right: 0,
             child: Container(
               height: 3,
-              decoration: const BoxDecoration(gradient: AppThemeColors.goldGradient),
+              decoration: BoxDecoration(gradient: theme.goldGradient),
             ),
           ),
 
@@ -210,7 +213,7 @@ class _ProductHero extends StatelessWidget {
             Positioned(
               left: 18,
               bottom: 18,
-              child: SolidBadge(label: product.category, color: AppThemeColors.primary),
+              child: SolidBadge(label: product.category, color: theme.primary),
             ),
 
           Positioned(

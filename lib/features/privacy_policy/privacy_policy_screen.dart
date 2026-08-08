@@ -12,6 +12,7 @@ class PrivacyPolicyScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final policyAsync = ref.watch(privacyPolicyProvider);
+    final theme = context.appTheme;
 
     SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
@@ -19,7 +20,7 @@ class PrivacyPolicyScreen extends ConsumerWidget {
     ));
 
     return Scaffold(
-      backgroundColor: AppColorsNew.background,
+      backgroundColor: theme.bg,
       body: policyAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (err, _) => Center(
@@ -29,18 +30,18 @@ class PrivacyPolicyScreen extends ConsumerWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(Icons.error_outline_rounded,
-                    color: AppColorsNew.gold, size: 48.sp),
+                    color: theme.accentGold, size: 48.sp),
                 SizedBox(height: 16.h),
                 Text(
                   'Could not load privacy policy.\nPlease check your connection.',
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 14.sp, color: AppColorsNew.textDark),
+                  style: TextStyle(fontSize: 14.sp, color: theme.textMain),
                 ),
                 SizedBox(height: 8.h),
                 Text(
                   err.toString(),
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 11.sp, color: AppColorsNew.textMuted),
+                  style: TextStyle(fontSize: 11.sp, color: theme.textMuted),
                 ),
                 SizedBox(height: 16.h),
                 ElevatedButton.icon(
@@ -62,7 +63,7 @@ class PrivacyPolicyScreen extends ConsumerWidget {
             SliverAppBar(
               expandedHeight: 260.h,
               pinned: true,
-              backgroundColor: AppColorsNew.primary,
+              backgroundColor: theme.primary,
               leading: Padding(
                 padding: EdgeInsets.all(8.w),
                 child: GestureDetector(
@@ -109,7 +110,7 @@ class PrivacyPolicyScreen extends ConsumerWidget {
                           width: 3.w,
                           height: 18.h,
                           decoration: BoxDecoration(
-                            gradient: AppColorsNew.goldGradient,
+                            gradient: theme.goldGradient,
                             borderRadius: BorderRadius.circular(2),
                           ),
                         ),
@@ -119,7 +120,7 @@ class PrivacyPolicyScreen extends ConsumerWidget {
                           style: TextStyle(
                             fontSize: 10.sp,
                             fontWeight: FontWeight.w800,
-                            color: AppColorsNew.textMuted,
+                            color: theme.textMuted,
                             letterSpacing: 2.0,
                           ),
                         ),
@@ -159,8 +160,9 @@ class PrivacyPolicyScreen extends ConsumerWidget {
 class _HeroSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return Container(
-      decoration: const BoxDecoration(gradient: AppColorsNew.navyGradient),
+      decoration: BoxDecoration(gradient: theme.navyGradient),
       child: Stack(
         children: [
           Positioned(
@@ -179,7 +181,7 @@ class _HeroSection extends StatelessWidget {
               width: 140.w, height: 140.w,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: AppColorsNew.gold.withOpacity(0.06),
+                color: theme.accentGold.withOpacity(0.06),
               ),
             ),
           ),
@@ -206,11 +208,11 @@ class _HeroSection extends StatelessWidget {
                       shape: BoxShape.circle,
                       color: Colors.white.withOpacity(0.10),
                       border: Border.all(
-                        color: AppColorsNew.gold.withOpacity(0.5), width: 1.5,
+                        color: theme.accentGold.withOpacity(0.5), width: 1.5,
                       ),
                     ),
                     child: Icon(Icons.shield_rounded,
-                        color: AppColorsNew.gold, size: 26.sp),
+                        color: theme.accentGold, size: 26.sp),
                   ),
                   SizedBox(height: 16.h),
                   Text("Privacy",
@@ -221,12 +223,12 @@ class _HeroSection extends StatelessWidget {
                   Text("Policy",
                       style: TextStyle(
                         fontSize: 32.sp, fontWeight: FontWeight.w800,
-                        color: AppColorsNew.gold, height: 1.1, letterSpacing: -0.5,
+                        color: theme.accentGold, height: 1.1, letterSpacing: -0.5,
                       )),
                   SizedBox(height: 10.h),
                   Container(
                     width: 48.w, height: 2,
-                    decoration: const BoxDecoration(gradient: AppColorsNew.goldGradient),
+                    decoration: BoxDecoration(gradient: theme.goldGradient),
                   ),
                   SizedBox(height: 10.h),
                   Text(
@@ -256,15 +258,16 @@ class _IntroCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return Container(
       margin: EdgeInsets.fromLTRB(20.w, 24.h, 20.w, 0),
       padding: EdgeInsets.all(20.w),
       decoration: BoxDecoration(
-        color: AppColorsNew.surface,
+        color: theme.surface,
         borderRadius: BorderRadius.circular(18.r),
         boxShadow: [
           BoxShadow(
-            color: AppColorsNew.gold.withOpacity(0.08),
+            color: theme.accentGold.withOpacity(0.08),
             blurRadius: 20, offset: const Offset(0, 6),
           ),
         ],
@@ -277,7 +280,7 @@ class _IntroCard extends StatelessWidget {
               Container(
                 width: 40.w, height: 40.w,
                 decoration: BoxDecoration(
-                  gradient: AppColorsNew.navyGradient,
+                  gradient: theme.navyGradient,
                   borderRadius: BorderRadius.circular(10.r),
                 ),
                 child: Center(
@@ -286,7 +289,7 @@ class _IntroCard extends StatelessWidget {
                     width: 28.w, height: 28.w, fit: BoxFit.contain,
                     errorBuilder: (_, __, ___) => Icon(
                       Icons.shield_rounded,
-                      color: AppColorsNew.gold, size: 20.sp,
+                      color: theme.accentGold, size: 20.sp,
                     ),
                   ),
                 ),
@@ -300,19 +303,19 @@ class _IntroCard extends StatelessWidget {
                       policy.subTitle.isNotEmpty ? policy.subTitle : policy.title,
                       style: TextStyle(
                         fontSize: 14.sp, fontWeight: FontWeight.w700,
-                        color: AppColorsNew.primary,
+                        color: theme.primary,
                       ),
                     ),
                     SizedBox(height: 2.h),
                     Row(
                       children: [
                         Icon(Icons.calendar_today_rounded,
-                            size: 10.sp, color: AppColorsNew.gold),
+                            size: 10.sp, color: theme.accentGold),
                         SizedBox(width: 4.w),
                         Text(
                           "Effective: ${policy.effectiveDate}",
                           style: TextStyle(
-                              fontSize: 10.sp, color: AppColorsNew.textLight),
+                              fontSize: 10.sp, color: theme.textSecondary),
                         ),
                       ],
                     ),
@@ -324,14 +327,14 @@ class _IntroCard extends StatelessWidget {
           SizedBox(height: 16.h),
           Container(
             height: 1,
-            decoration: const BoxDecoration(gradient: AppColorsNew.goldGradient),
+            decoration: BoxDecoration(gradient: theme.goldGradient),
           ),
           SizedBox(height: 14.h),
           Text(
             "Welcome to Onexhib. Your privacy is very important to us. "
                 "This Privacy Policy explains how we collect, use, store, "
                 "and protect your information when you use our mobile application.",
-            style: TextStyle(fontSize: 12.sp, height: 1.7, color: AppColorsNew.textDark),
+            style: TextStyle(fontSize: 12.sp, height: 1.7, color: theme.textMain),
           ),
         ],
       ),
@@ -345,13 +348,14 @@ class _IntroCard extends StatelessWidget {
 class _QuickInfoStrip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return Container(
       margin: EdgeInsets.fromLTRB(20.w, 16.h, 20.w, 0),
       padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 8.w),
       decoration: BoxDecoration(
-        color: AppColorsNew.primary.withOpacity(0.04),
+        color: theme.primary.withOpacity(0.04),
         borderRadius: BorderRadius.circular(14.r),
-        border: Border.all(color: AppColorsNew.border, width: 1),
+        border: Border.all(color: theme.border, width: 1),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -377,23 +381,24 @@ class _QuickInfoItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return Column(
       children: [
         Container(
           width: 36.w, height: 36.w,
           decoration: BoxDecoration(
-            color: AppColorsNew.gold.withOpacity(0.10),
+            color: theme.accentGold.withOpacity(0.10),
             shape: BoxShape.circle,
           ),
-          child: Icon(icon, size: 16.sp, color: AppColorsNew.gold),
+          child: Icon(icon, size: 16.sp, color: theme.accentGold),
         ),
         SizedBox(height: 5.h),
         Text(label,
             style: TextStyle(
                 fontSize: 10.sp, fontWeight: FontWeight.w700,
-                color: AppColorsNew.primary)),
+                color: theme.primary)),
         Text(sub,
-            style: TextStyle(fontSize: 8.5.sp, color: AppColorsNew.textMuted)),
+            style: TextStyle(fontSize: 8.5.sp, color: theme.textMuted)),
       ],
     );
   }
@@ -402,7 +407,7 @@ class _QuickInfoItem extends StatelessWidget {
 class _Divider extends StatelessWidget {
   @override
   Widget build(BuildContext context) =>
-      Container(width: 1, height: 40.h, color: AppColorsNew.border);
+      Container(width: 1, height: 40.h, color: context.appTheme.border);
 }
 
 // ═══════════════════════════════════════════════════════════
@@ -455,19 +460,20 @@ class _PolicySectionState extends State<_PolicySection>
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return Container(
       margin: EdgeInsets.fromLTRB(20.w, 0, 20.w, 12.h),
       decoration: BoxDecoration(
-        color: AppColorsNew.surface,
+        color: theme.surface,
         borderRadius: BorderRadius.circular(16.r),
         border: Border.all(
-          color: _expanded ? AppColorsNew.gold.withOpacity(0.4) : AppColorsNew.border,
+          color: _expanded ? theme.accentGold.withOpacity(0.4) : theme.border,
           width: _expanded ? 1.5 : 1,
         ),
         boxShadow: [
           BoxShadow(
             color: _expanded
-                ? AppColorsNew.gold.withOpacity(0.08)
+                ? theme.accentGold.withOpacity(0.08)
                 : Colors.black.withOpacity(0.04),
             blurRadius: _expanded ? 16 : 8,
             offset: const Offset(0, 4),
@@ -487,15 +493,15 @@ class _PolicySectionState extends State<_PolicySection>
                     width: 38.w, height: 38.w,
                     decoration: BoxDecoration(
                       gradient: _expanded
-                          ? AppColorsNew.navyGradient
-                          : const LinearGradient(colors: [
-                        AppColorsNew.surfaceAlt,
-                        AppColorsNew.surfaceAlt
+                          ? theme.navyGradient
+                          : LinearGradient(colors: [
+                        theme.surfaceAlt,
+                        theme.surfaceAlt
                       ]),
                       borderRadius: BorderRadius.circular(10.r),
                     ),
                     child: Icon(_sectionIcon, size: 17.sp,
-                        color: _expanded ? AppColorsNew.gold : AppColorsNew.textLight),
+                        color: _expanded ? theme.accentGold : theme.textSecondary),
                   ),
                   SizedBox(width: 12.w),
                   Expanded(
@@ -503,7 +509,7 @@ class _PolicySectionState extends State<_PolicySection>
                       widget.section.heading,
                       style: TextStyle(
                         fontSize: 12.5.sp, fontWeight: FontWeight.w700,
-                        color: _expanded ? AppColorsNew.primary : AppColorsNew.dark,
+                        color: _expanded ? theme.primary : theme.textMain,
                         height: 1.3,
                       ),
                     ),
@@ -515,13 +521,13 @@ class _PolicySectionState extends State<_PolicySection>
                       width: 28.w, height: 28.w,
                       decoration: BoxDecoration(
                         color: _expanded
-                            ? AppColorsNew.gold.withOpacity(0.12)
-                            : AppColorsNew.surfaceAlt,
+                            ? theme.accentGold.withOpacity(0.12)
+                            : theme.surfaceAlt,
                         shape: BoxShape.circle,
                       ),
                       child: Icon(Icons.keyboard_arrow_down_rounded,
                           size: 18.sp,
-                          color: _expanded ? AppColorsNew.gold : AppColorsNew.textMuted),
+                          color: _expanded ? theme.accentGold : theme.textMuted),
                     ),
                   ),
                 ],
@@ -537,7 +543,7 @@ class _PolicySectionState extends State<_PolicySection>
                   Container(
                     margin: EdgeInsets.symmetric(horizontal: 16.w),
                     height: 1,
-                    decoration: const BoxDecoration(gradient: AppColorsNew.goldGradient),
+                    decoration: BoxDecoration(gradient: theme.goldGradient),
                   ),
                   Padding(
                     padding: EdgeInsets.fromLTRB(16.w, 14.h, 16.w, 16.h),
@@ -545,7 +551,7 @@ class _PolicySectionState extends State<_PolicySection>
                       widget.section.content,
                       style: TextStyle(
                           fontSize: 12.sp, height: 1.75,
-                          color: AppColorsNew.textDark),
+                          color: theme.textMain),
                     ),
                   ),
                 ],
@@ -564,15 +570,16 @@ class _PolicySectionState extends State<_PolicySection>
 class _ContactCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return Container(
       margin: EdgeInsets.symmetric(horizontal: 20.w),
       padding: EdgeInsets.all(20.w),
       decoration: BoxDecoration(
-        gradient: AppColorsNew.navyGradient,
+        gradient: theme.navyGradient,
         borderRadius: BorderRadius.circular(20.r),
         boxShadow: [
           BoxShadow(
-            color: AppColorsNew.primary.withOpacity(0.30),
+            color: theme.primary.withOpacity(0.30),
             blurRadius: 20, offset: const Offset(0, 8),
           ),
         ],
@@ -597,11 +604,11 @@ class _ContactCard extends StatelessWidget {
                   Container(
                     padding: EdgeInsets.all(8.w),
                     decoration: BoxDecoration(
-                      color: AppColorsNew.gold.withOpacity(0.15),
+                      color: theme.accentGold.withOpacity(0.15),
                       borderRadius: BorderRadius.circular(10.r),
                     ),
                     child: Icon(Icons.contact_support_rounded,
-                        color: AppColorsNew.gold, size: 20.sp),
+                        color: theme.accentGold, size: 20.sp),
                   ),
                   SizedBox(width: 12.w),
                   Text("Contact Us",
@@ -615,7 +622,7 @@ class _ContactCard extends StatelessWidget {
                 height: 1,
                 decoration: BoxDecoration(
                   gradient: LinearGradient(colors: [
-                    AppColorsNew.gold.withOpacity(0.6),
+                    theme.accentGold.withOpacity(0.6),
                     Colors.transparent,
                   ]),
                 ),
@@ -651,7 +658,7 @@ class _ContactRow extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icon, size: 14.sp, color: AppColorsNew.gold),
+        Icon(icon, size: 14.sp, color: context.appTheme.accentGold),
         SizedBox(width: 10.w),
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -681,20 +688,21 @@ class _Footer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return Column(
       children: [
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 40.w),
           child: Container(
             height: 1,
-            decoration: const BoxDecoration(gradient: AppColorsNew.goldGradient),
+            decoration: BoxDecoration(gradient: theme.goldGradient),
           ),
         ),
         SizedBox(height: 16.h),
         Container(
           width: 40.w, height: 40.w,
           decoration: BoxDecoration(
-            gradient: AppColorsNew.navyGradient,
+            gradient: theme.navyGradient,
             shape: BoxShape.circle,
           ),
           child: Center(
@@ -702,7 +710,7 @@ class _Footer extends StatelessWidget {
               "assets/images/AppIcon.png",
               width: 26.w, height: 26.w, fit: BoxFit.contain,
               errorBuilder: (_, __, ___) => Icon(
-                Icons.shield_rounded, color: AppColorsNew.gold, size: 18.sp,
+                Icons.shield_rounded, color: theme.accentGold, size: 18.sp,
               ),
             ),
           ),
@@ -711,13 +719,13 @@ class _Footer extends StatelessWidget {
         Text("ONEXHIB",
             style: TextStyle(
                 fontSize: 11.sp, fontWeight: FontWeight.w800,
-                color: AppColorsNew.primary, letterSpacing: 3.0)),
+                color: theme.primary, letterSpacing: 3.0)),
         SizedBox(height: 4.h),
         Text("© 2026 Sem Group. All rights reserved.",
-            style: TextStyle(fontSize: 10.sp, color: AppColorsNew.textMuted)),
+            style: TextStyle(fontSize: 10.sp, color: theme.textMuted)),
         SizedBox(height: 4.h),
         Text("Last updated: ${policy.effectiveDate}",
-            style: TextStyle(fontSize: 9.sp, color: AppColorsNew.textMuted)),
+            style: TextStyle(fontSize: 9.sp, color: theme.textMuted)),
       ],
     );
   }

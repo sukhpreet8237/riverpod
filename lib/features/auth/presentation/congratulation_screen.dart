@@ -203,12 +203,13 @@ class _CongratulationsScreenState
     with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     final viewModel =
     ref.watch(congratulationsProvider(this).notifier);
     final state = ref.watch(congratulationsProvider(this));
 
     return Scaffold(
-      backgroundColor: AppThemeColors.background,
+      backgroundColor: theme.bg,
       body: Stack(
         children: [
           /// Confetti particles
@@ -293,6 +294,7 @@ class _HeroHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return Container(
       width: double.infinity,
       alignment: Alignment.center,
@@ -303,7 +305,7 @@ class _HeroHeader extends StatelessWidget {
         36.h,
       ),
       decoration: BoxDecoration(
-        color: AppThemeColors.primary,
+        color: theme.primary,
         borderRadius: const BorderRadius.only(
           bottomLeft: Radius.circular(32),
           bottomRight: Radius.circular(32),
@@ -321,7 +323,7 @@ class _HeroHeader extends StatelessWidget {
               height: 90,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: AppThemeColors.gold.withOpacity(.1),
+                color: theme.accentGold.withOpacity(.1),
               ),
             ),
           ),
@@ -335,7 +337,7 @@ class _HeroHeader extends StatelessWidget {
               height: 60,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: AppThemeColors.sage.withOpacity(.1),
+                color: theme.sage.withOpacity(.1),
               ),
             ),
           ),
@@ -362,10 +364,10 @@ class _HeroHeader extends StatelessWidget {
                     vertical: 5,
                   ),
                   decoration: BoxDecoration(
-                    color: AppThemeColors.gold.withOpacity(.12),
+                    color: theme.accentGold.withOpacity(.12),
                     borderRadius: BorderRadius.circular(20),
                     border: Border.all(
-                      color: AppThemeColors.gold.withOpacity(.35),
+                      color: theme.accentGold.withOpacity(.35),
                     ),
                   ),
                   child: Text(
@@ -373,7 +375,7 @@ class _HeroHeader extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 10.sp,
                       fontWeight: FontWeight.w700,
-                      color: AppThemeColors.goldLight,
+                      color: theme.accentGoldLight,
                       letterSpacing: .9,
                     ),
                   ),
@@ -415,7 +417,7 @@ class _HeroHeader extends StatelessWidget {
                       TextSpan(
                         text: 'Onexhib',
                         style: TextStyle(
-                          color: AppThemeColors.goldLight,
+                          color: theme.accentGoldLight,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -444,6 +446,7 @@ class _TrophyBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return TweenAnimationBuilder<double>(
       duration: const Duration(seconds: 3),
       tween: Tween(begin: -6.0, end: 6.0),
@@ -455,22 +458,22 @@ class _TrophyBadge extends StatelessWidget {
         height: 110,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          gradient: const LinearGradient(
+          gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              AppThemeColors.gold,
-              AppThemeColors.goldLight,
+              theme.accentGold,
+              theme.accentGoldLight,
             ],
           ),
           boxShadow: [
             BoxShadow(
-              color: AppThemeColors.gold.withOpacity(.22),
+              color: theme.accentGold.withOpacity(.22),
               blurRadius: 0,
               spreadRadius: 8,
             ),
             BoxShadow(
-              color: AppThemeColors.gold.withOpacity(.3),
+              color: theme.accentGold.withOpacity(.3),
               blurRadius: 28,
               offset: const Offset(0, 10),
             ),
@@ -478,7 +481,7 @@ class _TrophyBadge extends StatelessWidget {
         ),
         child: Icon(
           Icons.emoji_events_rounded,
-          color: AppThemeColors.primary,
+          color: theme.primary,
           size: 52.sp,
         ),
       ),
@@ -495,14 +498,15 @@ class _FeatureGridCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return Container(
       decoration: BoxDecoration(
-        color: AppThemeColors.card,
+        color: theme.surface,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppThemeColors.border),
+        border: Border.all(color: theme.border),
         boxShadow: [
           BoxShadow(
-            color: AppThemeColors.primary.withOpacity(.04),
+            color: theme.primary.withOpacity(.04),
             blurRadius: 16,
             offset: const Offset(0, 4),
           ),
@@ -524,12 +528,12 @@ class _FeatureGridCard extends StatelessWidget {
                   width: 32,
                   height: 32,
                   decoration: BoxDecoration(
-                    color: AppThemeColors.gold.withOpacity(.12),
+                    color: theme.accentGold.withOpacity(.12),
                     borderRadius: BorderRadius.circular(9),
                   ),
                   child: Icon(
                     Icons.workspace_premium_rounded,
-                    color: AppThemeColors.gold,
+                    color: theme.accentGold,
                     size: 18,
                   ),
                 ),
@@ -542,14 +546,14 @@ class _FeatureGridCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 12.sp,
                         fontWeight: FontWeight.w700,
-                        color: AppThemeColors.textPrimary,
+                        color: theme.textMain,
                       ),
                     ),
                     Text(
                       'Full access — no restrictions',
                       style: TextStyle(
                         fontSize: 11.sp,
-                        color: AppThemeColors.textSecondary,
+                        color: theme.textSecondary,
                       ),
                     ),
                   ],
@@ -558,7 +562,7 @@ class _FeatureGridCard extends StatelessWidget {
             ),
           ),
 
-          Divider(height: 1, color: AppThemeColors.border),
+          Divider(height: 1, color: theme.border),
 
           /// 2 × 2 feature cells
           Row(
@@ -568,8 +572,8 @@ class _FeatureGridCard extends StatelessWidget {
                   icon: Icons.calendar_month_outlined,
                   title: 'Discover',
                   subtitle: 'Browse live exhibitions',
-                  iconColor: AppThemeColors.primaryLight,
-                  bgColor: AppThemeColors.primary.withOpacity(.06),
+                  iconColor: theme.primaryLight,
+                  bgColor: theme.primary.withOpacity(.06),
                   rightBorder: true,
                   bottomBorder: true,
                 ),
@@ -579,8 +583,8 @@ class _FeatureGridCard extends StatelessWidget {
                   icon: Icons.people_alt_outlined,
                   title: 'Network',
                   subtitle: 'Connect with peers',
-                  iconColor: AppThemeColors.sage,
-                  bgColor: AppThemeColors.sage.withOpacity(.09),
+                  iconColor: theme.sage,
+                  bgColor: theme.sage.withOpacity(.09),
                   rightBorder: false,
                   bottomBorder: true,
                 ),
@@ -595,8 +599,8 @@ class _FeatureGridCard extends StatelessWidget {
                   icon: Icons.star_outline_rounded,
                   title: 'Showcase',
                   subtitle: 'Your featured booth',
-                  iconColor: AppThemeColors.gold,
-                  bgColor: AppThemeColors.gold.withOpacity(.1),
+                  iconColor: theme.accentGold,
+                  bgColor: theme.accentGold.withOpacity(.1),
                   rightBorder: false,
                   bottomBorder: false,
                 ),
@@ -606,8 +610,8 @@ class _FeatureGridCard extends StatelessWidget {
                   icon: Icons.trending_up_rounded,
                   title: 'Grow',
                   subtitle: 'Track your reach',
-                  iconColor: AppThemeColors.accent,
-                  bgColor: AppThemeColors.accent.withOpacity(.09),
+                  iconColor: theme.accent,
+                  bgColor: theme.accent.withOpacity(.09),
                   rightBorder: true,
                   bottomBorder: false,
                 ),
@@ -641,15 +645,16 @@ class _FeatureCell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return Container(
       padding: EdgeInsets.all(14.w),
       decoration: BoxDecoration(
         border: Border(
           right: rightBorder
-              ? BorderSide(color: AppThemeColors.border)
+              ? BorderSide(color: theme.border)
               : BorderSide.none,
           bottom: bottomBorder
-              ? BorderSide(color: AppThemeColors.border)
+              ? BorderSide(color: theme.border)
               : BorderSide.none,
         ),
       ),
@@ -671,7 +676,7 @@ class _FeatureCell extends StatelessWidget {
             style: TextStyle(
               fontSize: 12.sp,
               fontWeight: FontWeight.w700,
-              color: AppThemeColors.textPrimary,
+              color: theme.textMain,
             ),
           ),
           SizedBox(height: 2.h),
@@ -679,7 +684,7 @@ class _FeatureCell extends StatelessWidget {
             subtitle,
             style: TextStyle(
               fontSize: 11.sp,
-              color: AppThemeColors.textSecondary,
+              color: theme.textSecondary,
               height: 1.4,
             ),
           ),
@@ -698,13 +703,14 @@ class _VerificationStrip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
       decoration: BoxDecoration(
-        color: AppThemeColors.sage.withOpacity(.07),
+        color: theme.sage.withOpacity(.07),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
-          color: AppThemeColors.sage.withOpacity(.22),
+          color: theme.sage.withOpacity(.22),
         ),
       ),
       child: Row(
@@ -713,12 +719,12 @@ class _VerificationStrip extends StatelessWidget {
             width: 36,
             height: 36,
             decoration: BoxDecoration(
-              color: AppThemeColors.sage.withOpacity(.14),
+              color: theme.sage.withOpacity(.14),
               shape: BoxShape.circle,
             ),
             child: Icon(
               Icons.check_circle_outline_rounded,
-              color: AppThemeColors.sage,
+              color: theme.sage,
               size: 20,
             ),
           ),
@@ -732,7 +738,7 @@ class _VerificationStrip extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 12.sp,
                     fontWeight: FontWeight.w700,
-                    color: AppThemeColors.textPrimary,
+                    color: theme.textMain,
                   ),
                 ),
                 SizedBox(height: 2.h),
@@ -740,7 +746,7 @@ class _VerificationStrip extends StatelessWidget {
                   'Your account is active and ready to use',
                   style: TextStyle(
                     fontSize: 11.sp,
-                    color: AppThemeColors.textSecondary,
+                    color: theme.textSecondary,
                   ),
                 ),
               ],
@@ -762,17 +768,18 @@ class _PrimaryCTA extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return GestureDetector(
       onTap: onTap,
       child: Container(
         width: double.infinity,
         padding: EdgeInsets.symmetric(vertical: 16.h),
         decoration: BoxDecoration(
-          color: AppThemeColors.primary,
+          color: theme.primary,
           borderRadius: BorderRadius.circular(16),
           boxShadow: [
             BoxShadow(
-              color: AppThemeColors.primary.withOpacity(.28),
+              color: theme.primary.withOpacity(.28),
               blurRadius: 18,
               offset: const Offset(0, 6),
             ),

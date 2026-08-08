@@ -16,6 +16,7 @@ class PremiumScreenHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return Container(
       padding: EdgeInsets.fromLTRB(
         20.w,
@@ -26,8 +27,8 @@ class PremiumScreenHeader extends StatelessWidget {
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
-            AppThemeColors.primary,
-            AppThemeColors.primaryLight,
+            theme.primary,
+            theme.primaryLight,
           ],
         ),
       ),

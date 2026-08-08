@@ -124,6 +124,7 @@ class _Field extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return TextFormField(
       controller: controller,
       keyboardType: keyboardType,
@@ -133,7 +134,7 @@ class _Field extends StatelessWidget {
         labelText: label,
 
         labelStyle: TextStyle(
-          color: AppThemeColors.textSecondary,
+          color: theme.textSecondary,
           fontSize: 14.sp,
         ),
 
@@ -148,14 +149,14 @@ class _Field extends StatelessWidget {
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16.r),
           borderSide: BorderSide(
-            color: AppThemeColors.border,
+            color: theme.border,
           ),
         ),
 
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16.r),
-          borderSide: const BorderSide(
-            color: AppThemeColors.primary,
+          borderSide: BorderSide(
+            color: theme.primary,
             width: 1.5,
           ),
         ),

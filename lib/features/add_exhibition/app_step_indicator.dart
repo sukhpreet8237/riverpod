@@ -28,6 +28,8 @@ class AppStepIndicator extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
 
+    final theme = context.appTheme;
+
     return Row(
 
       children: List.generate(
@@ -66,11 +68,11 @@ class AppStepIndicator extends StatelessWidget {
                           shape:BoxShape.circle,
 
                           gradient:active
-                              ?AppThemeColors.goldGradient
+                              ?theme.goldGradient
                               :null,
 
                           color:completed
-                              ?AppThemeColors.sage
+                              ?theme.sage
                               :Colors.white,
 
                           border:Border.all(
@@ -78,8 +80,8 @@ class AppStepIndicator extends StatelessWidget {
                             color:active
                                 ?Colors.transparent
                                 :completed
-                                ?AppThemeColors.sage
-                                :AppThemeColors.border,
+                                ?theme.sage
+                                :theme.border,
 
                           ),
 
@@ -87,7 +89,7 @@ class AppStepIndicator extends StatelessWidget {
                               ?[
                             BoxShadow(
 
-                              color:AppThemeColors.gold
+                              color:theme.accentGold
                                   .withOpacity(.30),
 
                               blurRadius:18,
@@ -119,8 +121,8 @@ class AppStepIndicator extends StatelessWidget {
                             style:TextStyle(
 
                               color:active
-                                  ?AppThemeColors.primary
-                                  :AppThemeColors.textSecondary,
+                                  ?theme.primary
+                                  :theme.textSecondary,
 
                               fontWeight:FontWeight.bold,
 
@@ -149,8 +151,8 @@ class AppStepIndicator extends StatelessWidget {
                               :FontWeight.w500,
 
                           color:active
-                              ?AppThemeColors.primary
-                              :AppThemeColors.textSecondary,
+                              ?theme.primary
+                              :theme.textSecondary,
 
                         ),
 
@@ -173,8 +175,8 @@ class AppStepIndicator extends StatelessWidget {
                       height:3,
 
                       color:index<currentStep
-                          ?AppThemeColors.sage
-                          :AppThemeColors.border,
+                          ?theme.sage
+                          :theme.border,
 
                     ),
 

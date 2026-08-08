@@ -273,6 +273,7 @@ class WelcomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     final isTablet = MediaQuery.of(context).size.width > 600;
 
     return Scaffold(
@@ -286,9 +287,9 @@ class WelcomeScreen extends StatelessWidget {
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: [
-                  AppThemeColors.background,
-                  AppThemeColors.gold.withOpacity(.06),
-                  AppThemeColors.background,
+                  theme.bg,
+                  theme.accentGold.withOpacity(.06),
+                  theme.bg,
                 ],
               ),
             ),
@@ -313,7 +314,7 @@ class WelcomeScreen extends StatelessWidget {
                 height: 240,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: AppThemeColors.gold.withOpacity(.10),
+                  color: theme.accentGold.withOpacity(.10),
                 ),
               ),
             ),
@@ -338,7 +339,7 @@ class WelcomeScreen extends StatelessWidget {
                 height: 220,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: AppThemeColors.sage.withOpacity(.08),
+                  color: theme.sage.withOpacity(.08),
                 ),
               ),
             ),
@@ -375,7 +376,7 @@ class WelcomeScreen extends StatelessWidget {
                           shape: BoxShape.circle,
                           gradient: RadialGradient(
                             colors: [
-                              AppThemeColors.gold.withOpacity(.18),
+                              theme.accentGold.withOpacity(.18),
                               Colors.transparent,
                             ],
                           ),
@@ -407,7 +408,7 @@ class WelcomeScreen extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 16.sp,
                           letterSpacing: 1.2,
-                          color: AppThemeColors.textSecondary,
+                          color: theme.textSecondary,
                         ),
                       ),
                     ],
@@ -440,7 +441,7 @@ class WelcomeScreen extends StatelessWidget {
                       ),
                       boxShadow: [
                         BoxShadow(
-                          color: AppThemeColors.primary.withOpacity(.08),
+                          color: theme.primary.withOpacity(.08),
                           blurRadius: 30,
                           offset: const Offset(0, -10),
                         ),
@@ -454,7 +455,7 @@ class WelcomeScreen extends StatelessWidget {
                           width: 60,
                           height: 8,
                           decoration: BoxDecoration(
-                            color: AppThemeColors.gold,
+                            color: theme.accentGold,
                             borderRadius: BorderRadius.circular(20),
                           ),
                         ),
@@ -466,7 +467,7 @@ class WelcomeScreen extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 28.sp,
                             fontWeight: FontWeight.w700,
-                            color: AppThemeColors.primary,
+                            color: theme.primary,
                           ),
                         ),
 
@@ -478,7 +479,7 @@ class WelcomeScreen extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 14.sp,
                             height: 1.6,
-                            color: AppThemeColors.textSecondary,
+                            color: theme.textSecondary,
                           ),
                         ),
 
@@ -491,10 +492,10 @@ class WelcomeScreen extends StatelessWidget {
                           child: DecoratedBox(
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(18),
-                              gradient: const LinearGradient(
+                              gradient: LinearGradient(
                                 colors: [
-                                  AppThemeColors.primary,
-                                  AppThemeColors.primaryLight,
+                                  theme.primary,
+                                  theme.primaryLight,
                                 ],
                               ),
                             ),
@@ -527,17 +528,17 @@ class WelcomeScreen extends StatelessWidget {
                               context.push('/login');
                             },
                             style: OutlinedButton.styleFrom(
-                              side: const BorderSide(
-                                color: AppThemeColors.primary,
+                              side: BorderSide(
+                                color: theme.primary,
                               ),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(18),
                               ),
                             ),
-                            child: const Text(
+                            child: Text(
                               "Log In",
                               style: TextStyle(
-                                color: AppThemeColors.primary,
+                                color: theme.primary,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
@@ -551,7 +552,7 @@ class WelcomeScreen extends StatelessWidget {
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 11.sp,
-                            color: AppThemeColors.textSecondary,
+                            color: theme.textSecondary,
                           ),
                         ),
                       ],

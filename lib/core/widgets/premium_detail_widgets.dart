@@ -59,18 +59,19 @@ class PremiumChip extends StatelessWidget {
 /// Small gold-on-navy solid badge — e.g. "MANUFACTURER", "LIVE"
 class SolidBadge extends StatelessWidget {
   final String label;
-  final Color color;
-  const SolidBadge({super.key, required this.label, this.color = AppThemeColors.primary});
+  final Color? color;
+  const SolidBadge({super.key, required this.label, this.color});
 
   @override
   Widget build(BuildContext context) {
+    final resolvedColor = color ?? context.appTheme.primary;
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
       decoration: BoxDecoration(
-        color: color,
+        color: resolvedColor,
         borderRadius: BorderRadius.circular(20.r),
         boxShadow: [
-          BoxShadow(color: color.withOpacity(0.35), blurRadius: 8, offset: const Offset(0, 3)),
+          BoxShadow(color: resolvedColor.withOpacity(0.35), blurRadius: 8, offset: const Offset(0, 3)),
         ],
       ),
       child: Text(
@@ -93,19 +94,20 @@ class PriceTag extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
       decoration: BoxDecoration(
-        gradient: AppThemeColors.goldGradient,
+        gradient: theme.goldGradient,
         borderRadius: BorderRadius.circular(20.r),
         boxShadow: [
-          BoxShadow(color: AppThemeColors.gold.withOpacity(0.45), blurRadius: 10, offset: const Offset(0, 3)),
+          BoxShadow(color: theme.accentGold.withOpacity(0.45), blurRadius: 10, offset: const Offset(0, 3)),
         ],
       ),
       child: Text(
         amount,
         style: TextStyle(
-          color: AppThemeColors.textPrimary,
+          color: theme.textMain,
           fontWeight: FontWeight.w800,
           fontSize: 11.sp,
           letterSpacing: 0.2,
@@ -173,13 +175,14 @@ class PremiumSectionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return Row(
       children: [
         Container(
           width: 32,
           height: 32,
           decoration: BoxDecoration(
-            gradient: AppThemeColors.navyGradient,
+            gradient: theme.navyGradient,
             borderRadius: BorderRadius.circular(9.r),
           ),
           child: Icon(icon, color: Colors.white, size: 15),
@@ -190,7 +193,7 @@ class PremiumSectionHeader extends StatelessWidget {
           style: TextStyle(
             fontSize: 16.sp,
             fontWeight: FontWeight.w700,
-            color: AppThemeColors.primary,
+            color: theme.primary,
           ),
         ),
         SizedBox(width: 10.w),
@@ -200,7 +203,7 @@ class PremiumSectionHeader extends StatelessWidget {
           Expanded(
             child: Container(
               height: 1,
-              decoration: const BoxDecoration(gradient: AppThemeColors.goldGradient),
+              decoration: BoxDecoration(gradient: theme.goldGradient),
             ),
           ),
       ],
@@ -220,7 +223,7 @@ class ViewAllPill extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 11.w, vertical: 7.h),
         decoration: BoxDecoration(
-          color: AppThemeColors.primary,
+          color: context.appTheme.primary,
           borderRadius: BorderRadius.circular(9.r),
         ),
         child: Row(
@@ -261,6 +264,7 @@ class PremiumFloatingTopBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return Positioned(
       top: 0,
       left: 0,
@@ -271,8 +275,8 @@ class PremiumFloatingTopBar extends StatelessWidget {
           gradient: scrollOpacity > 0.05
               ? LinearGradient(
                   colors: [
-                    AppThemeColors.primary.withOpacity(scrollOpacity),
-                    AppThemeColors.accent.withOpacity(scrollOpacity),
+                    theme.primary.withOpacity(scrollOpacity),
+                    theme.accent.withOpacity(scrollOpacity),
                   ],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
@@ -281,7 +285,7 @@ class PremiumFloatingTopBar extends StatelessWidget {
           boxShadow: scrollOpacity > 0.6
               ? [
                   BoxShadow(
-                    color: AppThemeColors.primary.withOpacity(0.25),
+                    color: theme.primary.withOpacity(0.25),
                     blurRadius: 12,
                     offset: const Offset(0, 4),
                   )
@@ -382,12 +386,13 @@ class PremiumInfoCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return Container(
       margin: EdgeInsets.only(bottom: 10.h),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(14.r),
-        border: Border.all(color: AppThemeColors.border, width: 1),
+        border: Border.all(color: theme.border, width: 1),
         boxShadow: [
           BoxShadow(color: Colors.black.withOpacity(0.04), blurRadius: 10, offset: const Offset(0, 3)),
         ],
@@ -427,7 +432,7 @@ class PremiumInfoCard extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 10.sp,
                       fontWeight: FontWeight.w600,
-                      color: AppThemeColors.textSecondary,
+                      color: theme.textSecondary,
                       letterSpacing: 0.5,
                     ),
                   ),
@@ -437,7 +442,7 @@ class PremiumInfoCard extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 12.5.sp,
                       fontWeight: FontWeight.w600,
-                      color: AppThemeColors.textPrimary,
+                      color: theme.textMain,
                       height: 1.4,
                     ),
                   ),
@@ -471,6 +476,7 @@ class PremiumActionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(14.r),
@@ -479,7 +485,7 @@ class PremiumActionCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(14.r),
-          border: Border.all(color: AppThemeColors.border, width: 1),
+          border: Border.all(color: theme.border, width: 1),
           boxShadow: [
             BoxShadow(color: Colors.black.withOpacity(0.04), blurRadius: 10, offset: const Offset(0, 3)),
           ],
@@ -519,7 +525,7 @@ class PremiumActionCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 10.sp,
                         fontWeight: FontWeight.w600,
-                        color: AppThemeColors.textSecondary,
+                        color: theme.textSecondary,
                         letterSpacing: 0.5,
                       ),
                     ),
@@ -531,14 +537,14 @@ class PremiumActionCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 12.5.sp,
                         fontWeight: FontWeight.w600,
-                        color: AppThemeColors.primary,
+                        color: theme.primary,
                       ),
                     ),
                   ],
                 ),
               ),
             ),
-            Icon(Icons.arrow_forward_ios_rounded, size: 12, color: AppThemeColors.textSecondary),
+            Icon(Icons.arrow_forward_ios_rounded, size: 12, color: theme.textSecondary),
             SizedBox(width: 14.w),
           ],
         ),
@@ -556,7 +562,7 @@ class PremiumLoader extends StatelessWidget {
       child: SizedBox(
         width: 32,
         height: 32,
-        child: CircularProgressIndicator(strokeWidth: 2.5, color: AppThemeColors.gold),
+        child: CircularProgressIndicator(strokeWidth: 2.5, color: context.appTheme.accentGold),
       ),
     );
   }
@@ -569,16 +575,17 @@ class PremiumEmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 40.h),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 40, color: AppThemeColors.textSecondary),
+          Icon(icon, size: 40, color: theme.textSecondary),
           SizedBox(height: 10.h),
           Text(
             message,
-            style: TextStyle(fontSize: 12.5.sp, color: AppThemeColors.textSecondary),
+            style: TextStyle(fontSize: 12.5.sp, color: theme.textSecondary),
           ),
         ],
       ),

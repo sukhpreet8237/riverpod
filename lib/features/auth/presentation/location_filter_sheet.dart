@@ -12,6 +12,7 @@ class LocationFilterSheet extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final locationState = ref.watch(locationProvider);
+    final theme = context.appTheme;
 
     return Container(
       constraints: BoxConstraints(
@@ -19,7 +20,7 @@ class LocationFilterSheet extends ConsumerWidget {
       ),
       padding: EdgeInsets.fromLTRB(20.w, 16.h, 20.w, 0),
       decoration: BoxDecoration(
-        color: AppColorsNew.surface,
+        color: theme.surface,
         borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
       ),
       child: Column(
@@ -31,7 +32,7 @@ class LocationFilterSheet extends ConsumerWidget {
             width: 42.w,
             height: 4.h,
             decoration: BoxDecoration(
-              color: AppColorsNew.border,
+              color: theme.border,
               borderRadius: BorderRadius.circular(20),
             ),
           ),
@@ -44,7 +45,7 @@ class LocationFilterSheet extends ConsumerWidget {
             style: TextStyle(
               fontSize: 20.sp,
               fontWeight: FontWeight.w700,
-              color: AppColorsNew.primary,
+              color: theme.primary,
             ),
           ),
 
@@ -54,7 +55,7 @@ class LocationFilterSheet extends ConsumerWidget {
             "Select your destination for a tailored experience",
             style: TextStyle(
               fontSize: 11.sp,
-              color: AppColorsNew.textMuted,
+              color: theme.textMuted,
             ),
           ),
 
@@ -132,7 +133,7 @@ class LocationFilterSheet extends ConsumerWidget {
                           SnackBar(
                             content:
                             const Text("Please select all location fields"),
-                            backgroundColor: AppColorsNew.primary,
+                            backgroundColor: theme.primary,
                             behavior: SnackBarBehavior.floating,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(10.r),
@@ -155,11 +156,11 @@ class LocationFilterSheet extends ConsumerWidget {
                       width: double.infinity,
                       padding: EdgeInsets.symmetric(vertical: 15.h),
                       decoration: BoxDecoration(
-                        gradient: AppColorsNew.navyGradient,
+                        gradient: theme.navyGradient,
                         borderRadius: BorderRadius.circular(12.r),
                         boxShadow: [
                           BoxShadow(
-                            color: AppColorsNew.primary.withOpacity(0.28),
+                            color: theme.primary.withOpacity(0.28),
                             blurRadius: 12,
                             offset: const Offset(0, 4),
                           ),
@@ -192,7 +193,7 @@ class LocationFilterSheet extends ConsumerWidget {
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(12.r),
                         border: Border.all(
-                          color: AppColorsNew.rule,
+                          color: theme.border,
                           width: 1.2,
                         ),
                       ),
@@ -201,7 +202,7 @@ class LocationFilterSheet extends ConsumerWidget {
                         "Cancel",
                         style: TextStyle(
                           fontSize: 12.sp,
-                          color: AppColorsNew.textLight,
+                          color: theme.textSecondary,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -261,6 +262,7 @@ class _SearchableDropdown<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     final label = value != null ? labelBuilder(value as T) : null;
 
     return GestureDetector(
@@ -269,9 +271,9 @@ class _SearchableDropdown<T> extends StatelessWidget {
         width: double.infinity,
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
         decoration: BoxDecoration(
-          color: AppColorsNew.surfaceAlt,
+          color: theme.surfaceAlt,
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: AppColorsNew.border, width: 1.2),
+          border: Border.all(color: theme.border, width: 1.2),
         ),
         child: Row(
           children: [
@@ -281,14 +283,14 @@ class _SearchableDropdown<T> extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 13.sp,
                   color: label != null
-                      ? AppColorsNew.textDark
-                      : AppColorsNew.textLight,
+                      ? theme.textMain
+                      : theme.textSecondary,
                 ),
                 overflow: TextOverflow.ellipsis,
               ),
             ),
             Icon(Icons.keyboard_arrow_down_rounded,
-                color: AppColorsNew.gold, size: 20.sp),
+                color: theme.accentGold, size: 20.sp),
           ],
         ),
       ),
@@ -341,12 +343,13 @@ class _SearchModalState<T> extends State<_SearchModal<T>> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return Container(
       constraints: BoxConstraints(
         maxHeight: MediaQuery.of(context).size.height * 0.70,
       ),
       decoration: BoxDecoration(
-        color: AppColorsNew.surface,
+        color: theme.surface,
         borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
       ),
       child: Column(
@@ -359,7 +362,7 @@ class _SearchModalState<T> extends State<_SearchModal<T>> {
             width: 36.w,
             height: 4.h,
             decoration: BoxDecoration(
-              color: AppColorsNew.border,
+              color: theme.border,
               borderRadius: BorderRadius.circular(20),
             ),
           ),
@@ -372,47 +375,47 @@ class _SearchModalState<T> extends State<_SearchModal<T>> {
             child: TextField(
               autofocus: true,
               onChanged: _onSearch,
-              style: TextStyle(fontSize: 13.sp, color: AppColorsNew.textDark),
+              style: TextStyle(fontSize: 13.sp, color: theme.textMain),
               decoration: InputDecoration(
                 hintText: widget.searchHint,
                 hintStyle: TextStyle(
-                    fontSize: 13.sp, color: AppColorsNew.textMuted),
+                    fontSize: 13.sp, color: theme.textMuted),
                 prefixIcon: Icon(Icons.search_rounded,
-                    color: AppColorsNew.gold, size: 18.sp),
+                    color: theme.accentGold, size: 18.sp),
                 suffixIcon: _query.isNotEmpty
                     ? GestureDetector(
                   onTap: () {
                     _onSearch('');
                   },
                   child: Icon(Icons.close_rounded,
-                      color: AppColorsNew.textLight, size: 16.sp),
+                      color: theme.textSecondary, size: 16.sp),
                 )
                     : null,
                 filled: true,
-                fillColor: AppColorsNew.surfaceAlt,
+                fillColor: theme.surfaceAlt,
                 contentPadding: const EdgeInsets.symmetric(
                     horizontal: 14, vertical: 11),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(10),
                   borderSide:
-                  BorderSide(color: AppColorsNew.border, width: 1.2),
+                  BorderSide(color: theme.border, width: 1.2),
                 ),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(10),
                   borderSide:
-                  BorderSide(color: AppColorsNew.border, width: 1.2),
+                  BorderSide(color: theme.border, width: 1.2),
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(10),
                   borderSide:
-                  BorderSide(color: AppColorsNew.gold, width: 1.5),
+                  BorderSide(color: theme.accentGold, width: 1.5),
                 ),
               ),
             ),
           ),
 
           SizedBox(height: 8.h),
-          Divider(height: 1, color: AppColorsNew.border),
+          Divider(height: 1, color: theme.border),
 
           /// ── Compact List ─────────────────────────────────
           Flexible(
@@ -422,7 +425,7 @@ class _SearchModalState<T> extends State<_SearchModal<T>> {
               child: Text(
                 'No results for "$_query"',
                 style: TextStyle(
-                    fontSize: 12.sp, color: AppColorsNew.textMuted),
+                    fontSize: 12.sp, color: theme.textMuted),
               ),
             )
                 : ListView.builder(
@@ -436,12 +439,12 @@ class _SearchModalState<T> extends State<_SearchModal<T>> {
 
                 return InkWell(
                   onTap: () => widget.onSelected(item),
-                  splashColor: AppColorsNew.gold.withOpacity(0.08),
-                  highlightColor: AppColorsNew.gold.withOpacity(0.05),
+                  splashColor: theme.accentGold.withOpacity(0.08),
+                  highlightColor: theme.accentGold.withOpacity(0.05),
                   child: Container(
                     padding: EdgeInsets.symmetric(horizontal: 20.w),
                     color: isSelected
-                        ? AppColorsNew.gold.withOpacity(0.07)
+                        ? theme.accentGold.withOpacity(0.07)
                         : Colors.transparent,
                     child: Row(
                       children: [
@@ -451,8 +454,8 @@ class _SearchModalState<T> extends State<_SearchModal<T>> {
                             style: TextStyle(
                               fontSize: 12.sp,
                               color: isSelected
-                                  ? AppColorsNew.gold
-                                  : AppColorsNew.textDark,
+                                  ? theme.accentGold
+                                  : theme.textMain,
                               fontWeight: isSelected
                                   ? FontWeight.w600
                                   : FontWeight.w400,
@@ -462,7 +465,7 @@ class _SearchModalState<T> extends State<_SearchModal<T>> {
                         ),
                         if (isSelected)
                           Icon(Icons.check_rounded,
-                              color: AppColorsNew.gold,
+                              color: theme.accentGold,
                               size: 15.sp),
                       ],
                     ),
@@ -487,6 +490,7 @@ class _FieldLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return Padding(
       padding: EdgeInsets.only(bottom: 7.h),
       child: Align(
@@ -497,7 +501,7 @@ class _FieldLabel extends StatelessWidget {
             fontSize: 9.sp,
             letterSpacing: 1.4,
             fontWeight: FontWeight.w700,
-            color: AppColorsNew.gold,
+            color: theme.accentGold,
           ),
         ),
       ),

@@ -14,6 +14,8 @@ class ProgressHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
 
+    final theme = context.appTheme;
+
     return Column(
 
       crossAxisAlignment:
@@ -26,7 +28,7 @@ class ProgressHeader extends StatelessWidget {
           style: TextStyle(
             fontSize: 28.sp,
             fontWeight: FontWeight.w800,
-            color: AppThemeColors.primary,
+            color: theme.primary,
           ),
         ),
 
@@ -35,7 +37,7 @@ class ProgressHeader extends StatelessWidget {
         Text(
           "Step ${currentStep+1} of 5",
           style: TextStyle(
-            color: AppThemeColors.textSecondary,
+            color: theme.textSecondary,
             fontSize: 13.sp,
           ),
         ),
@@ -54,11 +56,11 @@ class ProgressHeader extends StatelessWidget {
             minHeight: 7.h,
 
             backgroundColor:
-            AppThemeColors.border,
+            theme.border,
 
             valueColor:
-            const AlwaysStoppedAnimation(
-              AppThemeColors.gold,
+            AlwaysStoppedAnimation(
+              theme.accentGold,
             ),
 
           ),

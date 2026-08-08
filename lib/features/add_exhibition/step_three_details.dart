@@ -12,6 +12,7 @@ class StepThreeDetails extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final vm = ref.read(addExhibitionViewModelProvider.notifier);
+    final theme = context.appTheme;
 
     return SingleChildScrollView(
       child: Column(
@@ -23,7 +24,7 @@ class StepThreeDetails extends ConsumerWidget {
             style: TextStyle(
               fontSize: 24.sp,
               fontWeight: FontWeight.bold,
-              color: AppThemeColors.primary,
+              color: theme.primary,
             ),
           ),
 
@@ -32,7 +33,7 @@ class StepThreeDetails extends ConsumerWidget {
           Text(
             "Provide detailed information about your exhibition.",
             style: TextStyle(
-              color: AppThemeColors.textSecondary,
+              color: theme.textSecondary,
             ),
           ),
 

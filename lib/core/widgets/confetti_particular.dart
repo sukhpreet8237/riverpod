@@ -70,13 +70,14 @@ class ConfettiParticle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     /// Brand-matched particle colours
-    const colors = [
-      AppThemeColors.gold,       // warm gold
-      AppThemeColors.goldLight,  // soft gold
-      AppThemeColors.accent,     // terracotta
-      AppThemeColors.sage,       // forest green
-      AppThemeColors.primaryLight, // navy tint
+    final colors = [
+      theme.accentGold,       // warm gold
+      theme.accentGoldLight,  // soft gold
+      theme.accent,     // terracotta
+      theme.sage,       // forest green
+      theme.primaryLight, // navy tint
     ];
 
     final isSquare = index % 3 == 0;

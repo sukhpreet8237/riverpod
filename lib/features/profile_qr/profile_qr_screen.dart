@@ -103,7 +103,7 @@ class _ProfileQRScreenState extends ConsumerState<ProfileQRScreen> {
     if (success) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: const Text('Profile updated successfully ✓'),
-        backgroundColor: AppColorsNew.secondary,
+        backgroundColor: context.appTheme.primaryLight,
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.r)),
       ));
@@ -123,9 +123,10 @@ class _ProfileQRScreenState extends ConsumerState<ProfileQRScreen> {
     // Watch login state — QR and completion auto-update after save
     final user       = ref.watch(loginViewModelProvider).user;
     final vmState    = ref.watch(updateProfileViewModelProvider);
+    final theme      = context.appTheme;
 
     return Scaffold(
-      backgroundColor: AppColorsNew.background,
+      backgroundColor: theme.bg,
       body: CustomScrollView(
         physics: const BouncingScrollPhysics(),
         slivers: [
@@ -134,7 +135,7 @@ class _ProfileQRScreenState extends ConsumerState<ProfileQRScreen> {
           SliverAppBar(
             expandedHeight:  130.h,
             pinned:          true,
-            backgroundColor: AppColorsNew.primary,
+            backgroundColor: theme.primary,
             automaticallyImplyLeading: false,
             leading: Padding(
               padding: EdgeInsets.all(8.w),
@@ -160,8 +161,8 @@ class _ProfileQRScreenState extends ConsumerState<ProfileQRScreen> {
             ),
             flexibleSpace: FlexibleSpaceBar(
               background: Container(
-                decoration: const BoxDecoration(
-                    gradient: AppColorsNew.navyGradient),
+                decoration: BoxDecoration(
+                    gradient: theme.navyGradient),
                 child: Stack(
                   children: [
                     Positioned(
@@ -171,7 +172,7 @@ class _ProfileQRScreenState extends ConsumerState<ProfileQRScreen> {
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           gradient: RadialGradient(colors: [
-                            AppColorsNew.gold.withOpacity(0.2),
+                            theme.accentGold.withOpacity(0.2),
                             Colors.transparent,
                           ]),
                         ),
@@ -195,7 +196,7 @@ class _ProfileQRScreenState extends ConsumerState<ProfileQRScreen> {
                                         horizontal: 9.w, vertical: 3.h),
                                     decoration: BoxDecoration(
                                       border: Border.all(
-                                          color: AppColorsNew.gold
+                                          color: theme.accentGold
                                               .withOpacity(0.5)),
                                       borderRadius: BorderRadius.circular(20.r),
                                     ),
@@ -203,11 +204,11 @@ class _ProfileQRScreenState extends ConsumerState<ProfileQRScreen> {
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
                                         Icon(Icons.layers_outlined,
-                                            color: AppColorsNew.gold, size: 9.sp),
+                                            color: theme.accentGold, size: 9.sp),
                                         SizedBox(width: 4.w),
                                         Text('ONEXHIB',
                                             style: TextStyle(
-                                              color:        AppColorsNew.gold,
+                                              color:        theme.accentGold,
                                               fontSize:     8.sp,
                                               fontWeight:   FontWeight.w700,
                                               letterSpacing: 1.8,
@@ -226,7 +227,7 @@ class _ProfileQRScreenState extends ConsumerState<ProfileQRScreen> {
                                   Container(
                                     width: 34.w, height: 2.h,
                                     decoration: BoxDecoration(
-                                      gradient:     AppColorsNew.goldGradient,
+                                      gradient:     theme.goldGradient,
                                       borderRadius: BorderRadius.circular(1),
                                     ),
                                   ),
@@ -240,7 +241,7 @@ class _ProfileQRScreenState extends ConsumerState<ProfileQRScreen> {
                                       horizontal: 12.w, vertical: 6.h),
                                   decoration: BoxDecoration(
                                     color: user.isProfileComplete
-                                        ? AppColorsNew.gold
+                                        ? theme.accentGold
                                         : const Color(0xFFD94F4F),
                                     borderRadius: BorderRadius.circular(20.r),
                                   ),
@@ -252,7 +253,7 @@ class _ProfileQRScreenState extends ConsumerState<ProfileQRScreen> {
                                       fontSize:   10.sp,
                                       fontWeight: FontWeight.w800,
                                       color:      user.isProfileComplete
-                                          ? AppColorsNew.primary
+                                          ? theme.primary
                                           : Colors.white,
                                       letterSpacing: 0.3,
                                     ),
@@ -356,14 +357,15 @@ class _BigQRSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final qr = user?.qrCode;
     final hasQr = qr != null && qr.isNotEmpty;
+    final theme = context.appTheme;
 
     return Container(
       width: double.infinity,
       padding: EdgeInsets.all(20.w),
       decoration: BoxDecoration(
-        color: AppColorsNew.surface,
+        color: theme.surface,
         borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(color: AppColorsNew.border),
+        border: Border.all(color: theme.border),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.05),
@@ -381,7 +383,7 @@ class _BigQRSection extends StatelessWidget {
             style: TextStyle(
               fontSize: 16.sp,
               fontWeight: FontWeight.w700,
-              color: AppColorsNew.primary,
+              color: theme.primary,
             ),
           ),
 
@@ -396,7 +398,7 @@ class _BigQRSection extends StatelessWidget {
               color: Colors.white,
               borderRadius: BorderRadius.circular(16.r),
               border: Border.all(
-                color: AppColorsNew.primary.withOpacity(0.2),
+                color: theme.primary.withOpacity(0.2),
                 width: 2,
               ),
             ),
@@ -436,13 +438,13 @@ class _BigQRSection extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Icon(Icons.qr_code_2_rounded,
-                    size: 60.sp, color: AppColorsNew.rule),
+                    size: 60.sp, color: theme.border),
                 SizedBox(height: 8.h),
                 Text(
                   "No QR Available",
                   style: TextStyle(
                     fontSize: 11.sp,
-                    color: AppColorsNew.textMuted,
+                    color: theme.textMuted,
                   ),
                 )
               ],
@@ -514,20 +516,21 @@ class _CompletionBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme   = context.appTheme;
     final pct     = user.completionRatio;
     final isComplete = user.isProfileComplete;
     final color   = isComplete
-        ? AppColorsNew.gold
+        ? theme.accentGold
         : pct > 0.6
-        ? AppColorsNew.secondary
+        ? theme.primaryLight
         : const Color(0xFFD94F4F);
 
     return Container(
       padding: EdgeInsets.all(16.w),
       decoration: BoxDecoration(
-        color:        AppColorsNew.surface,
+        color:        theme.surface,
         borderRadius: BorderRadius.circular(14.r),
-        border:       Border.all(color: AppColorsNew.border),
+        border:       Border.all(color: theme.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -550,7 +553,7 @@ class _CompletionBar extends StatelessWidget {
                   style: TextStyle(
                     fontSize:   12.sp,
                     fontWeight: FontWeight.w600,
-                    color:      isComplete ? AppColorsNew.dark : color,
+                    color:      isComplete ? theme.textMain : color,
                   ),
                 ),
               ),
@@ -570,7 +573,7 @@ class _CompletionBar extends StatelessWidget {
             child: LinearProgressIndicator(
               value:           pct,
               minHeight:       7.h,
-              backgroundColor: AppColorsNew.surfaceAlt,
+              backgroundColor: theme.surfaceAlt,
               valueColor:      AlwaysStoppedAnimation<Color>(color),
             ),
           ),
@@ -588,27 +591,30 @@ class _SectionLabel extends StatelessWidget {
   const _SectionLabel({required this.label});
 
   @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      Container(
-        width: 3.w, height: 16.h,
-        decoration: BoxDecoration(
-          gradient:     AppColorsNew.goldGradient,
-          borderRadius: BorderRadius.circular(2),
+  Widget build(BuildContext context) {
+    final theme = context.appTheme;
+    return Row(
+      children: [
+        Container(
+          width: 3.w, height: 16.h,
+          decoration: BoxDecoration(
+            gradient:     theme.goldGradient,
+            borderRadius: BorderRadius.circular(2),
+          ),
         ),
-      ),
-      SizedBox(width: 8.w),
-      Text(
-        label.toUpperCase(),
-        style: TextStyle(
-          fontSize:    11.sp,
-          fontWeight:  FontWeight.w800,
-          color:       AppColorsNew.primary,
-          letterSpacing: 1.5,
+        SizedBox(width: 8.w),
+        Text(
+          label.toUpperCase(),
+          style: TextStyle(
+            fontSize:    11.sp,
+            fontWeight:  FontWeight.w800,
+            color:       theme.primary,
+            letterSpacing: 1.5,
+          ),
         ),
-      ),
-    ],
-  );
+      ],
+    );
+  }
 }
 
 // ──────────────────────────────────────────────────────────
@@ -619,27 +625,30 @@ class _FormCard extends StatelessWidget {
   const _FormCard({required this.children});
 
   @override
-  Widget build(BuildContext context) => Container(
-    decoration: BoxDecoration(
-      color:        AppColorsNew.surface,
-      borderRadius: BorderRadius.circular(16.r),
-      border:       Border.all(color: AppColorsNew.border),
-      boxShadow: [
-        BoxShadow(
-          color:      AppColorsNew.primary.withOpacity(0.04),
-          blurRadius: 12,
-          offset:     const Offset(0, 4),
-        ),
-      ],
-    ),
-    child: Column(children: children),
-  );
+  Widget build(BuildContext context) {
+    final theme = context.appTheme;
+    return Container(
+      decoration: BoxDecoration(
+        color:        theme.surface,
+        borderRadius: BorderRadius.circular(16.r),
+        border:       Border.all(color: theme.border),
+        boxShadow: [
+          BoxShadow(
+            color:      theme.primary.withOpacity(0.04),
+            blurRadius: 12,
+            offset:     const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Column(children: children),
+    );
+  }
 }
 
 class _FormDivider extends StatelessWidget {
   @override
   Widget build(BuildContext context) =>
-      Divider(height: 1, color: AppColorsNew.border, indent: 52.w);
+      Divider(height: 1, color: context.appTheme.border, indent: 52.w);
 }
 
 // ──────────────────────────────────────────────────────────
@@ -673,6 +682,7 @@ class _ProfileFieldState extends State<_ProfileField> {
   Widget build(BuildContext context) {
     final isEmpty = widget.ctrl.text.trim().isEmpty;
     final showWarning = widget.required && isEmpty;
+    final theme = context.appTheme;
 
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 4.h),
@@ -686,8 +696,8 @@ class _ProfileFieldState extends State<_ProfileField> {
               color: showWarning
                   ? const Color(0xFFFFEEEE)
                   : _focused
-                  ? AppColorsNew.primary.withOpacity(0.1)
-                  : AppColorsNew.surfaceAlt,
+                  ? theme.primary.withOpacity(0.1)
+                  : theme.surfaceAlt,
               borderRadius: BorderRadius.circular(10.r),
             ),
             child: Icon(
@@ -695,8 +705,8 @@ class _ProfileFieldState extends State<_ProfileField> {
               color: showWarning
                   ? const Color(0xFFD94F4F)
                   : _focused
-                  ? AppColorsNew.secondary
-                  : AppColorsNew.textMuted,
+                  ? theme.primaryLight
+                  : theme.textMuted,
               size: 17.sp,
             ),
           ),
@@ -710,7 +720,7 @@ class _ProfileFieldState extends State<_ProfileField> {
                 maxLines:     widget.maxLines,
                 style: TextStyle(
                   fontSize:   13.sp,
-                  color:      AppColorsNew.dark,
+                  color:      theme.textMain,
                   fontWeight: FontWeight.w500,
                 ),
                 decoration: InputDecoration(
@@ -721,7 +731,7 @@ class _ProfileFieldState extends State<_ProfileField> {
                     fontSize:  11.sp,
                     color:     showWarning
                         ? const Color(0xFFD94F4F)
-                        : AppColorsNew.textMuted,
+                        : theme.textMuted,
                     fontWeight: FontWeight.w500,
                   ),
                   border:         InputBorder.none,
@@ -747,55 +757,58 @@ class _SaveButton extends StatelessWidget {
   const _SaveButton({required this.isLoading, required this.onPressed});
 
   @override
-  Widget build(BuildContext context) => GestureDetector(
-    onTap: isLoading ? null : onPressed,
-    child: AnimatedContainer(
-      duration: const Duration(milliseconds: 200),
-      width:  double.infinity,
-      height: 54.h,
-      decoration: BoxDecoration(
-        gradient: isLoading
-            ? LinearGradient(colors: [
-          AppColorsNew.primary.withOpacity(0.5),
-          AppColorsNew.secondary.withOpacity(0.5),
-        ])
-            : const LinearGradient(colors: [
-          AppColorsNew.primary,
-          AppColorsNew.secondary,
-        ]),
-        borderRadius: BorderRadius.circular(14.r),
-        boxShadow: isLoading
-            ? []
-            : [
-          BoxShadow(
-            color:      AppColorsNew.primary.withOpacity(0.35),
-            blurRadius: 14,
-            offset:     const Offset(0, 5),
-          ),
-        ],
-      ),
-      child: Center(
-        child: isLoading
-            ? SizedBox(
-          width: 22.w, height: 22.w,
-          child: const CircularProgressIndicator(
-              strokeWidth: 2, color: Colors.white),
-        )
-            : ShaderMask(
-          shaderCallback: (b) => const LinearGradient(
-            colors: [AppColorsNew.gold, AppColorsNew.goldLight],
-          ).createShader(b),
-          child: Text(
-            'Save Profile',
-            style: TextStyle(
-              fontSize:    15.sp,
-              fontWeight:  FontWeight.w700,
-              color:       Colors.white,
-              letterSpacing: 0.5,
+  Widget build(BuildContext context) {
+    final theme = context.appTheme;
+    return GestureDetector(
+      onTap: isLoading ? null : onPressed,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        width:  double.infinity,
+        height: 54.h,
+        decoration: BoxDecoration(
+          gradient: isLoading
+              ? LinearGradient(colors: [
+            theme.primary.withOpacity(0.5),
+            theme.primaryLight.withOpacity(0.5),
+          ])
+              : LinearGradient(colors: [
+            theme.primary,
+            theme.primaryLight,
+          ]),
+          borderRadius: BorderRadius.circular(14.r),
+          boxShadow: isLoading
+              ? []
+              : [
+            BoxShadow(
+              color:      theme.primary.withOpacity(0.35),
+              blurRadius: 14,
+              offset:     const Offset(0, 5),
+            ),
+          ],
+        ),
+        child: Center(
+          child: isLoading
+              ? SizedBox(
+            width: 22.w, height: 22.w,
+            child: const CircularProgressIndicator(
+                strokeWidth: 2, color: Colors.white),
+          )
+              : ShaderMask(
+            shaderCallback: (b) => LinearGradient(
+              colors: [theme.accentGold, theme.accentGoldLight],
+            ).createShader(b),
+            child: Text(
+              'Save Profile',
+              style: TextStyle(
+                fontSize:    15.sp,
+                fontWeight:  FontWeight.w700,
+                color:       Colors.white,
+                letterSpacing: 0.5,
+              ),
             ),
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }

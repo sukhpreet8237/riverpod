@@ -23,16 +23,17 @@ class _AllCompaniesScreenState extends ConsumerState<AllCompaniesScreen> {
   @override
   Widget build(BuildContext context) {
     final companiesState = ref.watch(companyListProvider(widget.exhibitionId));
+    final theme = context.appTheme;
 
     return Scaffold(
-      backgroundColor: AppThemeColors.background,
+      backgroundColor: theme.bg,
       body: CustomScrollView(
         physics: const BouncingScrollPhysics(),
         slivers: [
           SliverAppBar(
             pinned: true,
             elevation: 0,
-            backgroundColor: AppThemeColors.primary,
+            backgroundColor: theme.primary,
             expandedHeight: 118.h,
             leading: Padding(
               padding: EdgeInsets.only(left: 8.w, top: 6.h, bottom: 6.h),
@@ -66,14 +67,14 @@ class _AllCompaniesScreenState extends ConsumerState<AllCompaniesScreen> {
               background: Stack(
                 fit: StackFit.expand,
                 children: [
-                  DecoratedBox(decoration: BoxDecoration(gradient: AppThemeColors.navyGradient)),
+                  DecoratedBox(decoration: BoxDecoration(gradient: theme.navyGradient)),
                   Positioned(
                     bottom: 0,
                     left: 0,
                     right: 0,
                     child: Container(
                       height: 3,
-                      decoration: const BoxDecoration(gradient: AppThemeColors.goldGradient),
+                      decoration: BoxDecoration(gradient: theme.goldGradient),
                     ),
                   ),
                 ],
@@ -101,12 +102,12 @@ class _AllCompaniesScreenState extends ConsumerState<AllCompaniesScreen> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(Icons.error_outline, size: 44, color: AppThemeColors.accent),
+                    Icon(Icons.error_outline, size: 44, color: theme.accent),
                     SizedBox(height: 12.h),
                     Text(
                       'Error: $err',
                       textAlign: TextAlign.center,
-                      style: TextStyle(color: AppThemeColors.accent, fontSize: 12.sp),
+                      style: TextStyle(color: theme.accent, fontSize: 12.sp),
                     ),
                   ],
                 ),
@@ -158,6 +159,7 @@ class _GridCompanyCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final imageUrl = company.imageUrl;
+    final theme = context.appTheme;
 
     return GestureDetector(
       onTap: () => Navigator.push(
@@ -168,10 +170,10 @@ class _GridCompanyCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(18.r),
-          border: Border.all(color: AppThemeColors.border, width: 1),
+          border: Border.all(color: theme.border, width: 1),
           boxShadow: [
             BoxShadow(
-              color: AppThemeColors.primary.withOpacity(0.10),
+              color: theme.primary.withOpacity(0.10),
               blurRadius: 16,
               offset: const Offset(0, 6),
             ),
@@ -206,7 +208,7 @@ class _GridCompanyCard extends StatelessWidget {
                     Positioned(
                       left: 8.w,
                       bottom: 8.h,
-                      child: SolidBadge(label: 'Stall ${company.stallNo}', color: AppThemeColors.gold),
+                      child: SolidBadge(label: 'Stall ${company.stallNo}', color: theme.accentGold),
                     ),
                 ],
               ),
@@ -224,14 +226,14 @@ class _GridCompanyCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 13.sp,
                         fontWeight: FontWeight.w800,
-                        color: AppThemeColors.textPrimary,
+                        color: theme.textMain,
                         height: 1.25,
                       ),
                     ),
                     const Spacer(),
                     Row(
                       children: [
-                        Icon(Icons.storefront_outlined, size: 11, color: AppThemeColors.accent),
+                        Icon(Icons.storefront_outlined, size: 11, color: theme.accent),
                         SizedBox(width: 4.w),
                         Expanded(
                           child: Text(
@@ -241,7 +243,7 @@ class _GridCompanyCard extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 10.sp,
                               fontWeight: FontWeight.w600,
-                              color: AppThemeColors.textSecondary,
+                              color: theme.textSecondary,
                             ),
                           ),
                         ),
@@ -265,6 +267,7 @@ class _ListCompanyCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final imageUrl = company.imageUrl;
+    final theme = context.appTheme;
 
     return GestureDetector(
       onTap: () => Navigator.push(
@@ -276,10 +279,10 @@ class _ListCompanyCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(18.r),
-          border: Border.all(color: AppThemeColors.border, width: 1),
+          border: Border.all(color: theme.border, width: 1),
           boxShadow: [
             BoxShadow(
-              color: AppThemeColors.primary.withOpacity(0.08),
+              color: theme.primary.withOpacity(0.08),
               blurRadius: 14,
               offset: const Offset(0, 5),
             ),
@@ -310,7 +313,7 @@ class _ListCompanyCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 14.sp,
                         fontWeight: FontWeight.w800,
-                        color: AppThemeColors.textPrimary,
+                        color: theme.textMain,
                       ),
                     ),
                     Wrap(
@@ -320,14 +323,14 @@ class _ListCompanyCard extends StatelessWidget {
                         PremiumChip(
                           icon: Icons.storefront_outlined,
                           label: company.nature,
-                          color: AppThemeColors.accent,
+                          color: theme.accent,
                           maxWidth: 140.w,
                         ),
                         if (company.stallNo != null && company.stallNo!.isNotEmpty)
                           PremiumChip(
                             icon: Icons.pin_drop_outlined,
                             label: 'Stall ${company.stallNo}',
-                            color: AppThemeColors.gold,
+                            color: theme.accentGold,
                           ),
                       ],
                     ),
@@ -337,7 +340,7 @@ class _ListCompanyCard extends StatelessWidget {
             ),
             Padding(
               padding: EdgeInsets.only(right: 12.w),
-              child: Icon(Icons.arrow_forward_ios_rounded, size: 13, color: AppThemeColors.textSecondary),
+              child: Icon(Icons.arrow_forward_ios_rounded, size: 13, color: theme.textSecondary),
             ),
           ],
         ),

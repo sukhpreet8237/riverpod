@@ -51,6 +51,7 @@ class UploadBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return GestureDetector(
       onTap: () {
         print("Upload Box Clicked");
@@ -62,10 +63,10 @@ class UploadBox extends StatelessWidget {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(20.r),
-          border: Border.all(color: AppThemeColors.border),
+          border: Border.all(color: theme.border),
           boxShadow: [
             BoxShadow(
-              color: AppThemeColors.primary.withOpacity(.05),
+              color: theme.primary.withOpacity(.05),
               blurRadius: 12,
             ),
           ],
@@ -137,10 +138,10 @@ class UploadBox extends StatelessWidget {
 
               CircleAvatar(
                 radius: 30.r,
-                backgroundColor: AppThemeColors.gold.withOpacity(.15),
+                backgroundColor: theme.accentGold.withOpacity(.15),
                 child: Icon(
                   icon,
-                  color: AppThemeColors.primary,
+                  color: theme.primary,
                   size: 30.sp,
                 ),
               ),
@@ -161,7 +162,7 @@ class UploadBox extends StatelessWidget {
                 subtitle,
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: AppThemeColors.textSecondary,
+                  color: theme.textSecondary,
                 ),
               ),
             ]

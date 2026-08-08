@@ -20,24 +20,25 @@ class ProfileHeroHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     // Build initials: "John Doe" → "JD",  "Alice" → "A"
     final initials = user.name.trim().isNotEmpty
         ? user.name.trim().split(' ').map((e) => e[0].toUpperCase()).take(2).join()
         : '?';
 
     return Container(
-      decoration: const BoxDecoration(gradient: AppColorsNew.navyGradient),
+      decoration: BoxDecoration(gradient: theme.navyGradient),
       child: Stack(
         children: [
           // Decorative gold glow — top right
           Positioned(
             top: -40.h, right: -40.w,
-            child: _glowCircle(180.w, AppColorsNew.gold, 0.15),
+            child: _glowCircle(180.w, theme.accentGold, 0.15),
           ),
           // Decorative gold glow — bottom left
           Positioned(
             bottom: 30.h, left: -20.w,
-            child: _glowCircle(100.w, AppColorsNew.goldLight, 0.08),
+            child: _glowCircle(100.w, theme.accentGoldLight, 0.08),
           ),
 
           // Main content
@@ -53,19 +54,19 @@ class ProfileHeroHeader extends StatelessWidget {
                   EdgeInsets.symmetric(horizontal: 14.w, vertical: 5.h),
                   decoration: BoxDecoration(
                     border: Border.all(
-                        color: AppColorsNew.gold.withOpacity(0.5), width: 1),
+                        color: theme.accentGold.withOpacity(0.5), width: 1),
                     borderRadius: BorderRadius.circular(20.r),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Icon(Icons.layers_outlined,
-                          color: AppColorsNew.gold, size: 14.sp),
+                          color: theme.accentGold, size: 14.sp),
                       SizedBox(width: 6.w),
                       Text(
                         'ONEXHIB',
                         style: TextStyle(
-                          color: AppColorsNew.gold,
+                          color: theme.accentGold,
                           fontSize: 11.sp,
                           fontWeight: FontWeight.w700,
                           letterSpacing: 2.5,
@@ -82,12 +83,12 @@ class ProfileHeroHeader extends StatelessWidget {
                   padding: const EdgeInsets.all(3),
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    gradient: const LinearGradient(
-                      colors: [AppColorsNew.gold, AppColorsNew.goldLight],
+                    gradient: LinearGradient(
+                      colors: [theme.accentGold, theme.accentGoldLight],
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: AppColorsNew.gold.withOpacity(0.35),
+                        color: theme.accentGold.withOpacity(0.35),
                         blurRadius: 20,
                         spreadRadius: 2,
                       )
@@ -95,13 +96,13 @@ class ProfileHeroHeader extends StatelessWidget {
                   ),
                   child: CircleAvatar(
                     radius: 40.r,
-                    backgroundColor: AppColorsNew.primary,
+                    backgroundColor: theme.primary,
                     child: Text(
                       initials,
                       style: TextStyle(
                         fontSize: 28.sp,
                         fontWeight: FontWeight.w700,
-                        color: AppColorsNew.goldLight,
+                        color: theme.accentGoldLight,
                         letterSpacing: 1,
                       ),
                     ),
@@ -150,20 +151,23 @@ class ProfileSectionCard extends StatelessWidget {
   const ProfileSectionCard({super.key, required this.children});
 
   @override
-  Widget build(BuildContext context) => Container(
-    decoration: BoxDecoration(
-      color: AppColorsNew.surface,
-      borderRadius: BorderRadius.circular(16.r),
-      border: Border.all(color: AppColorsNew.border),
-      boxShadow: [
-        BoxShadow(
-            color: AppColorsNew.primary.withOpacity(0.04),
-            blurRadius: 12,
-            offset: const Offset(0, 4))
-      ],
-    ),
-    child: Column(children: children),
-  );
+  Widget build(BuildContext context) {
+    final theme = context.appTheme;
+    return Container(
+      decoration: BoxDecoration(
+        color: theme.surface,
+        borderRadius: BorderRadius.circular(16.r),
+        border: Border.all(color: theme.border),
+        boxShadow: [
+          BoxShadow(
+              color: theme.primary.withOpacity(0.04),
+              blurRadius: 12,
+              offset: const Offset(0, 4))
+        ],
+      ),
+      child: Column(children: children),
+    );
+  }
 }
 
 // ──────────────────────────────────────────────────────────
@@ -180,7 +184,7 @@ class ProfileSectionLabel extends StatelessWidget {
       label.toUpperCase(),
       style: TextStyle(
         fontSize: 11.sp,
-        color: AppColorsNew.textMuted,
+        color: context.appTheme.textMuted,
         fontWeight: FontWeight.w700,
         letterSpacing: 1.8,
       ),
@@ -199,40 +203,43 @@ class ProfileInfoTile extends StatelessWidget {
       {super.key, required this.icon, required this.label, required this.value});
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
-    child: Row(
-      children: [
-        _iconBox(icon),
-        SizedBox(width: 12.w),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(label,
-                style: TextStyle(
-                    fontSize: 11.sp,
-                    color: AppColorsNew.textMuted,
-                    fontWeight: FontWeight.w500)),
-            SizedBox(height: 2.h),
-            Text(value,
-                style: TextStyle(
-                    fontSize: 14.sp,
-                    color: AppColorsNew.textDark,
-                    fontWeight: FontWeight.w600)),
-          ],
-        ),
-      ],
-    ),
-  );
+  Widget build(BuildContext context) {
+    final theme = context.appTheme;
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
+      child: Row(
+        children: [
+          _iconBox(theme, icon),
+          SizedBox(width: 12.w),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(label,
+                  style: TextStyle(
+                      fontSize: 11.sp,
+                      color: theme.textMuted,
+                      fontWeight: FontWeight.w500)),
+              SizedBox(height: 2.h),
+              Text(value,
+                  style: TextStyle(
+                      fontSize: 14.sp,
+                      color: theme.textMain,
+                      fontWeight: FontWeight.w600)),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
 
-  Widget _iconBox(IconData icon) => Container(
+  Widget _iconBox(AppTheme theme, IconData icon) => Container(
     width: 36.w,
     height: 36.w,
     decoration: BoxDecoration(
-      color: AppColorsNew.surfaceAlt,
+      color: theme.surfaceAlt,
       borderRadius: BorderRadius.circular(10.r),
     ),
-    child: Icon(icon, color: AppColorsNew.secondary, size: 18.sp),
+    child: Icon(icon, color: theme.primaryLight, size: 18.sp),
   );
 }
 
@@ -247,37 +254,40 @@ class ProfileActionTile extends StatelessWidget {
       {super.key, required this.icon, required this.label, required this.onTap});
 
   @override
-  Widget build(BuildContext context) => InkWell(
-    borderRadius: BorderRadius.circular(16.r),
-    onTap: onTap,
-    child: Padding(
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
-      child: Row(
-        children: [
-          Container(
-            width: 36.w,
-            height: 36.w,
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                  colors: [AppColorsNew.primary, AppColorsNew.secondary]),
-              borderRadius: BorderRadius.circular(10.r),
+  Widget build(BuildContext context) {
+    final theme = context.appTheme;
+    return InkWell(
+      borderRadius: BorderRadius.circular(16.r),
+      onTap: onTap,
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
+        child: Row(
+          children: [
+            Container(
+              width: 36.w,
+              height: 36.w,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                    colors: [theme.primary, theme.primaryLight]),
+                borderRadius: BorderRadius.circular(10.r),
+              ),
+              child: Icon(icon, color: theme.accentGoldLight, size: 18.sp),
             ),
-            child: Icon(icon, color: AppColorsNew.goldLight, size: 18.sp),
-          ),
-          SizedBox(width: 12.w),
-          Expanded(
-            child: Text(label,
-                style: TextStyle(
-                    fontSize: 14.sp,
-                    color: AppColorsNew.textDark,
-                    fontWeight: FontWeight.w600)),
-          ),
-          Icon(Icons.arrow_forward_ios_rounded,
-              size: 14.sp, color: AppColorsNew.textMuted),
-        ],
+            SizedBox(width: 12.w),
+            Expanded(
+              child: Text(label,
+                  style: TextStyle(
+                      fontSize: 14.sp,
+                      color: theme.textMain,
+                      fontWeight: FontWeight.w600)),
+            ),
+            Icon(Icons.arrow_forward_ios_rounded,
+                size: 14.sp, color: theme.textMuted),
+          ],
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 // ──────────────────────────────────────────────────────────
@@ -288,7 +298,7 @@ class ProfileCardDivider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) =>
-      Divider(height: 1, thickness: 1, color: AppColorsNew.border, indent: 52.w);
+      Divider(height: 1, thickness: 1, color: context.appTheme.border, indent: 52.w);
 }
 
 // ──────────────────────────────────────────────────────────
@@ -306,7 +316,7 @@ class ProfileLogoutButton extends StatelessWidget {
       width: double.infinity,
       padding: EdgeInsets.symmetric(vertical: 16.h),
       decoration: BoxDecoration(
-        color: AppColorsNew.surface,
+        color: context.appTheme.surface,
         borderRadius: BorderRadius.circular(16.r),
         border: Border.all(color: const Color(0xFFFFE0E0)),
       ),
@@ -356,64 +366,67 @@ class SheetTextField extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Text(label,
+  Widget build(BuildContext context) {
+    final theme = context.appTheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(label,
+            style: TextStyle(
+                fontSize: 12.sp,
+                color: theme.textSecondary,
+                fontWeight: FontWeight.w600,
+                letterSpacing: 0.4)),
+        SizedBox(height: 8.h),
+        TextFormField(
+          controller: controller,
+          obscureText: isPassword && !isPasswordVisible,
+          keyboardType: keyboardType,
           style: TextStyle(
-              fontSize: 12.sp,
-              color: AppColorsNew.textLight,
-              fontWeight: FontWeight.w600,
-              letterSpacing: 0.4)),
-      SizedBox(height: 8.h),
-      TextFormField(
-        controller: controller,
-        obscureText: isPassword && !isPasswordVisible,
-        keyboardType: keyboardType,
-        style: TextStyle(
-            fontSize: 14.sp,
-            color: AppColorsNew.dark,
-            fontWeight: FontWeight.w500),
-        decoration: InputDecoration(
-          hintText: hint,
-          hintStyle:
-          TextStyle(color: AppColorsNew.textMuted, fontSize: 13.sp),
-          prefixIcon:
-          Icon(icon, color: AppColorsNew.secondary, size: 18.sp),
-          suffixIcon: isPassword
-              ? IconButton(
-            icon: Icon(
-                isPasswordVisible
-                    ? Icons.visibility_off_outlined
-                    : Icons.visibility_outlined,
-                color: AppColorsNew.textMuted,
-                size: 18.sp),
-            onPressed: onTogglePassword,
-          )
-              : null,
-          errorText: errorText,
-          filled: true,
-          fillColor: AppColorsNew.surface,
-          contentPadding:
-          EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
-          border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12.r),
-              borderSide: BorderSide(color: AppColorsNew.border)),
-          enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12.r),
-              borderSide: BorderSide(color: AppColorsNew.border)),
-          focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12.r),
-              borderSide: const BorderSide(
-                  color: AppColorsNew.secondary, width: 1.5)),
-          errorBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12.r),
-              borderSide:
-              const BorderSide(color: Color(0xFFD94F4F))),
+              fontSize: 14.sp,
+              color: theme.textMain,
+              fontWeight: FontWeight.w500),
+          decoration: InputDecoration(
+            hintText: hint,
+            hintStyle:
+            TextStyle(color: theme.textMuted, fontSize: 13.sp),
+            prefixIcon:
+            Icon(icon, color: theme.primaryLight, size: 18.sp),
+            suffixIcon: isPassword
+                ? IconButton(
+              icon: Icon(
+                  isPasswordVisible
+                      ? Icons.visibility_off_outlined
+                      : Icons.visibility_outlined,
+                  color: theme.textMuted,
+                  size: 18.sp),
+              onPressed: onTogglePassword,
+            )
+                : null,
+            errorText: errorText,
+            filled: true,
+            fillColor: theme.surface,
+            contentPadding:
+            EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
+            border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12.r),
+                borderSide: BorderSide(color: theme.border)),
+            enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12.r),
+                borderSide: BorderSide(color: theme.border)),
+            focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12.r),
+                borderSide: BorderSide(
+                    color: theme.primaryLight, width: 1.5)),
+            errorBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12.r),
+                borderSide:
+                const BorderSide(color: Color(0xFFD94F4F))),
+          ),
         ),
-      ),
-    ],
-  );
+      ],
+    );
+  }
 }
 
 // ──────────────────────────────────────────────────────────
@@ -432,53 +445,56 @@ class ProfileGoldButton extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) => GestureDetector(
-    onTap: isLoading ? null : onPressed,
-    child: AnimatedContainer(
-      duration: const Duration(milliseconds: 200),
-      width: double.infinity,
-      height: 52.h,
-      decoration: BoxDecoration(
-        gradient: isLoading
-            ? LinearGradient(colors: [
-          AppColorsNew.gold.withOpacity(0.5),
-          AppColorsNew.goldLight.withOpacity(0.5),
-        ])
-            : const LinearGradient(
-            colors: [AppColorsNew.primary, AppColorsNew.secondary]),
-        borderRadius: BorderRadius.circular(14.r),
-        boxShadow: isLoading
-            ? []
-            : [
-          BoxShadow(
-              color: AppColorsNew.primary.withOpacity(0.35),
-              blurRadius: 12,
-              offset: const Offset(0, 5))
-        ],
-      ),
-      child: Center(
-        child: isLoading
-            ? SizedBox(
-            width: 22.w,
-            height: 22.w,
-            child: const CircularProgressIndicator(
-                strokeWidth: 2, color: Colors.white))
-            : ShaderMask(
-          shaderCallback: (b) => const LinearGradient(
-            colors: [AppColorsNew.gold, AppColorsNew.goldLight],
-          ).createShader(b),
-          child: Text(
-            text,
-            style: TextStyle(
-                fontSize: 15.sp,
-                fontWeight: FontWeight.w700,
-                color: Colors.white,
-                letterSpacing: 0.5),
+  Widget build(BuildContext context) {
+    final theme = context.appTheme;
+    return GestureDetector(
+      onTap: isLoading ? null : onPressed,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        width: double.infinity,
+        height: 52.h,
+        decoration: BoxDecoration(
+          gradient: isLoading
+              ? LinearGradient(colors: [
+            theme.accentGold.withOpacity(0.5),
+            theme.accentGoldLight.withOpacity(0.5),
+          ])
+              : LinearGradient(
+              colors: [theme.primary, theme.primaryLight]),
+          borderRadius: BorderRadius.circular(14.r),
+          boxShadow: isLoading
+              ? []
+              : [
+            BoxShadow(
+                color: theme.primary.withOpacity(0.35),
+                blurRadius: 12,
+                offset: const Offset(0, 5))
+          ],
+        ),
+        child: Center(
+          child: isLoading
+              ? SizedBox(
+              width: 22.w,
+              height: 22.w,
+              child: const CircularProgressIndicator(
+                  strokeWidth: 2, color: Colors.white))
+              : ShaderMask(
+            shaderCallback: (b) => LinearGradient(
+              colors: [theme.accentGold, theme.accentGoldLight],
+            ).createShader(b),
+            child: Text(
+              text,
+              style: TextStyle(
+                  fontSize: 15.sp,
+                  fontWeight: FontWeight.w700,
+                  color: Colors.white,
+                  letterSpacing: 0.5),
+            ),
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 // ──────────────────────────────────────────────────────────
@@ -497,74 +513,77 @@ class ProfileSheetBase extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) => Container(
-    margin: EdgeInsets.only(top: 60.h),
-    decoration: BoxDecoration(
-      color: AppColorsNew.background,
-      borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
-    ),
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        SizedBox(height: 12.h),
+  Widget build(BuildContext context) {
+    final theme = context.appTheme;
+    return Container(
+      margin: EdgeInsets.only(top: 60.h),
+      decoration: BoxDecoration(
+        color: theme.bg,
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SizedBox(height: 12.h),
 
-        // Drag handle
-        Container(
-          width: 40.w,
-          height: 4.h,
-          decoration: BoxDecoration(
-              color: AppColorsNew.rule,
-              borderRadius: BorderRadius.circular(2.r)),
-        ),
+          // Drag handle
+          Container(
+            width: 40.w,
+            height: 4.h,
+            decoration: BoxDecoration(
+                color: theme.border,
+                borderRadius: BorderRadius.circular(2.r)),
+          ),
 
-        SizedBox(height: 20.h),
+          SizedBox(height: 20.h),
 
-        // Header row
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: 24.w),
-          child: Row(
-            children: [
-              Container(
-                padding: EdgeInsets.all(10.w),
-                decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                      colors: [AppColorsNew.primary, AppColorsNew.secondary]),
-                  borderRadius: BorderRadius.circular(12.r),
+          // Header row
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 24.w),
+            child: Row(
+              children: [
+                Container(
+                  padding: EdgeInsets.all(10.w),
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                        colors: [theme.primary, theme.primaryLight]),
+                    borderRadius: BorderRadius.circular(12.r),
+                  ),
+                  child: Icon(Icons.edit_outlined,
+                      color: theme.accentGoldLight, size: 20.sp),
                 ),
-                child: Icon(Icons.edit_outlined,
-                    color: AppColorsNew.goldLight, size: 20.sp),
-              ),
-              SizedBox(width: 14.w),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(title,
-                      style: TextStyle(
-                          fontSize: 18.sp,
-                          color: AppColorsNew.dark,
-                          fontWeight: FontWeight.w800)),
-                  Text(subtitle,
-                      style: TextStyle(
-                          fontSize: 12.sp,
-                          color: AppColorsNew.textLight)),
-                ],
-              ),
-            ],
+                SizedBox(width: 14.w),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(title,
+                        style: TextStyle(
+                            fontSize: 18.sp,
+                            color: theme.textMain,
+                            fontWeight: FontWeight.w800)),
+                    Text(subtitle,
+                        style: TextStyle(
+                            fontSize: 12.sp,
+                            color: theme.textSecondary)),
+                  ],
+                ),
+              ],
+            ),
           ),
-        ),
 
-        SizedBox(height: 20.h),
-        Divider(height: 1, color: AppColorsNew.border),
-        SizedBox(height: 20.h),
+          SizedBox(height: 20.h),
+          Divider(height: 1, color: theme.border),
+          SizedBox(height: 20.h),
 
-        Flexible(
-          child: SingleChildScrollView(
-            padding: EdgeInsets.fromLTRB(24.w, 0, 24.w,
-                MediaQuery.of(context).viewInsets.bottom + 24.h),
-            child: body,
+          Flexible(
+            child: SingleChildScrollView(
+              padding: EdgeInsets.fromLTRB(24.w, 0, 24.w,
+                  MediaQuery.of(context).viewInsets.bottom + 24.h),
+              child: body,
+            ),
           ),
-        ),
-      ],
-    ),
-  );
+        ],
+      ),
+    );
+  }
 }

@@ -178,6 +178,7 @@ class _NewsCardState extends State<NewsCard>
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return Column(
       children: [
         // ── CARD ────────────────────────────────────────────────────
@@ -215,20 +216,20 @@ class _NewsCardState extends State<NewsCard>
                   margin: EdgeInsets.fromLTRB(16.w, 0, 16.w, 0),
                   padding: EdgeInsets.all(13.w),
                   decoration: BoxDecoration(
-                    color: AppColorsNew.surface,
+                    color: theme.surface,
                     borderRadius: BorderRadius.circular(14.r),
                     border: Border.all(
-                      color: AppColorsNew.border,
+                      color: theme.border,
                       width: 1,
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: AppColorsNew.primary.withOpacity(.06),
+                        color: theme.primary.withOpacity(.06),
                         blurRadius: 14,
                         offset: const Offset(0, 4),
                       ),
                       BoxShadow(
-                        color: AppColorsNew.primary.withOpacity(.03),
+                        color: theme.primary.withOpacity(.03),
                         blurRadius: 4,
                         offset: const Offset(0, 1),
                       ),
@@ -248,10 +249,10 @@ class _NewsCardState extends State<NewsCard>
                           errorBuilder: (_, __, ___) => Container(
                             width: 82.w,
                             height: 82.w,
-                            color: AppColorsNew.surfaceAlt,
+                            color: theme.surfaceAlt,
                             child: Icon(
                               Icons.image_outlined,
-                              color: AppColorsNew.rule,
+                              color: theme.border,
                               size: 28.sp,
                             ),
                           ),
@@ -270,7 +271,7 @@ class _NewsCardState extends State<NewsCard>
                               padding: EdgeInsets.symmetric(
                                   horizontal: 8.w, vertical: 3.h),
                               decoration: BoxDecoration(
-                                color: AppColorsNew.primary.withOpacity(.07),
+                                color: theme.primary.withOpacity(.07),
                                 borderRadius: BorderRadius.circular(4.r),
                               ),
                               child: Text(
@@ -278,7 +279,7 @@ class _NewsCardState extends State<NewsCard>
                                 style: TextStyle(
                                   fontSize: 8.sp,
                                   fontWeight: FontWeight.w800,
-                                  color: AppColorsNew.primary,
+                                  color: theme.primary,
                                   letterSpacing: 1.2,
                                 )
 
@@ -295,7 +296,7 @@ class _NewsCardState extends State<NewsCard>
                               style: TextStyle(
                                 fontSize: 13.5.sp,
                                 fontWeight: FontWeight.w600,
-                                color: AppColorsNew.dark,
+                                color: theme.textMain,
                                 height: 1.35,
                               )
 
@@ -311,7 +312,7 @@ class _NewsCardState extends State<NewsCard>
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
                                 fontSize: 11.sp,
-                                color: AppColorsNew.textLight,
+                                color: theme.textSecondary,
                                 height: 1.5,
                                 fontWeight: FontWeight.w300,
                               )
@@ -375,7 +376,7 @@ class _NewsCardState extends State<NewsCard>
                   child: Container(
                     width: 3,
                     decoration: BoxDecoration(
-                      color: AppColorsNew.gold,
+                      color: theme.accentGold,
                       borderRadius: BorderRadius.only(
                         topLeft: Radius.circular(14.r),
                         bottomLeft: Radius.circular(14.r),
@@ -395,20 +396,20 @@ class _NewsCardState extends State<NewsCard>
             child: Row(
               children: [
                 Expanded(
-                  child: Divider(color: AppColorsNew.rule, height: 1),
+                  child: Divider(color: theme.border, height: 1),
                 ),
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 10.w),
                   child: Text(
                     '✦',
                     style: TextStyle(
-                      color: AppColorsNew.gold,
+                      color: theme.accentGold,
                       fontSize: 10.sp,
                     ),
                   ),
                 ),
                 Expanded(
-                  child: Divider(color: AppColorsNew.rule, height: 1),
+                  child: Divider(color: theme.border, height: 1),
                 ),
               ],
             ),

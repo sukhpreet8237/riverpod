@@ -217,6 +217,7 @@ class _PremiumBannerState extends State<PremiumBanner> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return Column(
       children: [
         CarouselSlider.builder(
@@ -251,7 +252,7 @@ class _PremiumBannerState extends State<PremiumBanner> {
               width: active ? 20.w : 5.w,
               height: 3.5.h,
               decoration: BoxDecoration(
-                color: active ? AppColorsNew.gold : AppColorsNew.rule,
+                color: active ? theme.accentGold : theme.border,
                 borderRadius: BorderRadius.circular(10),
               ),
             );
@@ -268,11 +269,12 @@ class _BannerCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return Container(
       decoration: BoxDecoration(
-        color: AppColorsNew.surface,
+        color: theme.surface,
         borderRadius: BorderRadius.circular(14.r),
-        border: Border.all(color: AppColorsNew.border, width: 1),
+        border: Border.all(color: theme.border, width: 1),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.09),
@@ -299,10 +301,10 @@ class _BannerCard extends StatelessWidget {
               fit: BoxFit.fill,          // fills full width × height
               alignment: Alignment.center,
               errorBuilder: (_, __, ___) => Container(
-                color: AppColorsNew.surfaceAlt,
+                color: theme.surfaceAlt,
                 child: Center(
                   child: Icon(Icons.image_outlined,
-                      color: AppColorsNew.rule, size: 32),
+                      color: theme.border, size: 32),
                 ),
               ),
             ),
@@ -313,9 +315,9 @@ class _BannerCard extends StatelessWidget {
             width: double.infinity,
             padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 9.h),
             decoration: BoxDecoration(
-              color: AppColorsNew.surface,
+              color: theme.surface,
               border: Border(
-                top: BorderSide(color: AppColorsNew.border, width: 1),
+                top: BorderSide(color: theme.border, width: 1),
               ),
             ),
             child: Row(
@@ -326,7 +328,7 @@ class _BannerCard extends StatelessWidget {
                   padding:
                   EdgeInsets.symmetric(horizontal: 7.w, vertical: 3.h),
                   decoration: BoxDecoration(
-                    color: AppColorsNew.gold,
+                    color: theme.accentGold,
                     borderRadius: BorderRadius.circular(4.r),
                   ),
                   child: Text(
@@ -334,7 +336,7 @@ class _BannerCard extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 7.sp,
                       fontWeight: FontWeight.w800,
-                      color: AppColorsNew.primary,
+                      color: theme.primary,
                       letterSpacing: 0.8,
                     ),
                   ),
@@ -355,13 +357,13 @@ class _BannerCard extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 12.sp,
                           fontWeight: FontWeight.w700,
-                          color: AppColorsNew.primary,
+                          color: theme.primary,
                         ),
                       ),
                       SizedBox(height: 2.h),
                       Row(children: [
                         Icon(Icons.calendar_today_rounded,
-                            size: 9, color: AppColorsNew.gold),
+                            size: 9, color: theme.accentGold),
                         SizedBox(width: 4.w),
                         Text(
                           event.startingDate
@@ -370,7 +372,7 @@ class _BannerCard extends StatelessWidget {
                               .first ??
                               '',
                           style: TextStyle(
-                            color: AppColorsNew.textLight,
+                            color: theme.textSecondary,
                             fontSize: 9.5.sp,
                           ),
                         ),
@@ -386,7 +388,7 @@ class _BannerCard extends StatelessWidget {
                     padding: EdgeInsets.symmetric(
                         horizontal: 12.w, vertical: 6.h),
                     decoration: BoxDecoration(
-                      color: AppColorsNew.primary,
+                      color: theme.primary,
                       borderRadius: BorderRadius.circular(20.r),
                     ),
                     child: Text(

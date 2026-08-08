@@ -13,14 +13,15 @@ class SecondaryButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return SizedBox(
       height: 56,
       width: double.infinity,
       child: OutlinedButton(
         onPressed: onTap,
         style: OutlinedButton.styleFrom(
-          side: const BorderSide(
-            color: AppThemeColors.primary,
+          side: BorderSide(
+            color: theme.primary,
           ),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(18),
@@ -28,8 +29,8 @@ class SecondaryButton extends StatelessWidget {
         ),
         child: Text(
           title,
-          style: const TextStyle(
-            color: AppThemeColors.primary,
+          style: TextStyle(
+            color: theme.primary,
             fontWeight: FontWeight.w600,
           ),
         ),

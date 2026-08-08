@@ -80,12 +80,12 @@ class CompanySideMenu extends StatelessWidget {
       backgroundColor: Colors.white,
       child: Column(
         children: [
-          _header(),
+          _header(context),
           Expanded(
             child: ListView(
               padding: EdgeInsets.zero,
               children: [
-                _section("Company Info"),
+                _section(context, "Company Info"),
                 _item(context, Icons.info, "About Company", company.about),
                 _actionItem(
                   context,
@@ -113,7 +113,7 @@ class CompanySideMenu extends StatelessWidget {
 
                 _divider(),
 
-                _section("Website & Links"),
+                _section(context, "Website & Links"),
                 if (company.website.isNotEmpty)
                   _actionItem(
                     context,
@@ -125,7 +125,7 @@ class CompanySideMenu extends StatelessWidget {
 
                 _divider(),
 
-                _section("Products"),
+                _section(context, "Products"),
                 _navigateItem(
                   context,
                   Icons.inventory,
@@ -143,7 +143,7 @@ class CompanySideMenu extends StatelessWidget {
 
                 _divider(),
 
-                _section("Additional Info"),
+                _section(context, "Additional Info"),
                 _item(
                   context,
                   Icons.category,
@@ -181,13 +181,14 @@ class CompanySideMenu extends StatelessWidget {
 
   // ================= UI PARTS =================
 
-  Widget _header() {
+  Widget _header(BuildContext context) {
+    final theme = context.appTheme;
     return Container(
       height: 200,
       padding: const EdgeInsets.fromLTRB(16, 50, 16, 16),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [AppColors.primary, AppColors.secondary],
+          colors: [theme.primary, theme.primaryLight],
         ),
       ),
       alignment: Alignment.bottomLeft,
@@ -225,15 +226,15 @@ class CompanySideMenu extends StatelessWidget {
     );
   }
 
-  Widget _section(String title) {
+  Widget _section(BuildContext context, String title) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 20, 16, 8),
       child: Text(
         title.toUpperCase(),
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: 12,
           fontWeight: FontWeight.bold,
-          color: AppColors.textLight,
+          color: context.appTheme.textSecondary,
         ),
       ),
     );
@@ -244,7 +245,7 @@ class CompanySideMenu extends StatelessWidget {
   Widget _item(
       BuildContext context, IconData icon, String title, String? value) {
     return ListTile(
-      leading: Icon(icon, color: AppColors.primary),
+      leading: Icon(icon, color: context.appTheme.primary),
       title: Text(title),
       onTap: () {
         Navigator.pop(context);
@@ -261,12 +262,13 @@ class CompanySideMenu extends StatelessWidget {
 
   Widget _actionItem(
       BuildContext context, IconData icon, String title, String value, VoidCallback onTap) {
+    final theme = context.appTheme;
     return ListTile(
-      leading: Icon(icon, color: AppColors.secondary),
+      leading: Icon(icon, color: theme.primaryLight),
       title: Text(title),
       subtitle: Text(
         value,
-        style: const TextStyle(fontSize: 12, color: AppColors.textLight),
+        style: TextStyle(fontSize: 12, color: theme.textSecondary),
       ),
       trailing: const Icon(Icons.open_in_new, size: 18),
       onTap: () {
@@ -279,7 +281,7 @@ class CompanySideMenu extends StatelessWidget {
   Widget _navigateItem(
       BuildContext context, IconData icon, String title, VoidCallback onTap) {
     return ListTile(
-      leading: Icon(icon, color: AppColors.secondary),
+      leading: Icon(icon, color: context.appTheme.primaryLight),
       title: Text(title),
       trailing: const Icon(Icons.arrow_forward_ios, size: 16),
       onTap: onTap,
@@ -307,7 +309,7 @@ class CompanySideMenuDetailScreen extends StatelessWidget {
       backgroundColor: Colors.grey.shade100,
       appBar: AppBar(
         title: Text(title),
-        backgroundColor: AppColors.primary,
+        backgroundColor: context.appTheme.primary,
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),

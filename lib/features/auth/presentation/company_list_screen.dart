@@ -16,6 +16,7 @@ class CompanyListSection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final companiesState = ref.watch(companyListProvider(exhibitionId));
+    final theme = context.appTheme;
 
     return companiesState.when(
       loading: () => const Padding(
@@ -26,7 +27,7 @@ class CompanyListSection extends ConsumerWidget {
         padding: EdgeInsets.symmetric(vertical: 12.h),
         child: Text(
           "Error: $e",
-          style: TextStyle(color: AppThemeColors.accent, fontSize: 12.sp),
+          style: TextStyle(color: theme.accent, fontSize: 12.sp),
         ),
       ),
       data: (companies) {
@@ -48,7 +49,7 @@ class CompanyListSection extends ConsumerWidget {
                   style: TextStyle(
                     fontSize: 11.sp,
                     fontWeight: FontWeight.w600,
-                    color: AppThemeColors.textSecondary,
+                    color: theme.textSecondary,
                     letterSpacing: 0.3,
                   ),
                 ),
@@ -87,16 +88,17 @@ class _CompanyPreviewCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final imageUrl = company.imageUrl;
+    final theme = context.appTheme;
 
     return Container(
       width: 158.w,
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(18.r),
-        border: Border.all(color: AppThemeColors.border, width: 1),
+        border: Border.all(color: theme.border, width: 1),
         boxShadow: [
           BoxShadow(
-            color: AppThemeColors.primary.withOpacity(0.10),
+            color: theme.primary.withOpacity(0.10),
             blurRadius: 16,
             offset: const Offset(0, 6),
           ),
@@ -136,7 +138,7 @@ class _CompanyPreviewCard extends StatelessWidget {
                     bottom: 8.h,
                     child: SolidBadge(
                       label: 'Stall ${company.stallNo}',
-                      color: AppThemeColors.gold,
+                      color: theme.accentGold,
                     ),
                   ),
               ],
@@ -155,14 +157,14 @@ class _CompanyPreviewCard extends StatelessWidget {
                     style: TextStyle(
                       fontWeight: FontWeight.w800,
                       fontSize: 13.sp,
-                      color: AppThemeColors.textPrimary,
+                      color: theme.textMain,
                       height: 1.25,
                     ),
                   ),
                   const Spacer(),
                   Row(
                     children: [
-                      Icon(Icons.storefront_outlined, size: 11, color: AppThemeColors.accent),
+                      Icon(Icons.storefront_outlined, size: 11, color: theme.accent),
                       SizedBox(width: 4.w),
                       Expanded(
                         child: Text(
@@ -172,7 +174,7 @@ class _CompanyPreviewCard extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 10.sp,
                             fontWeight: FontWeight.w600,
-                            color: AppThemeColors.textSecondary,
+                            color: theme.textSecondary,
                           ),
                         ),
                       ),
