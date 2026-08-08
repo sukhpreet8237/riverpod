@@ -45,7 +45,7 @@ class LocationFilterSheet extends ConsumerWidget {
             style: TextStyle(
               fontSize: 20.sp,
               fontWeight: FontWeight.w700,
-              color: theme.primary,
+              color: theme.primaryAccent,
             ),
           ),
 

@@ -439,7 +439,7 @@ class _ServiceCardState extends State<_ServiceCard>
                       // Location
                       _InfoRow(
                         icon:  Icons.location_on_outlined,
-                        color: theme.primaryLight,
+                        color: theme.primaryAccent,
                         text:  [s.city, s.state, s.country]
                             .where((e) => e.isNotEmpty)
                             .join(', '),
@@ -465,12 +465,12 @@ class _ServiceCardState extends State<_ServiceCard>
                             style: TextStyle(
                               fontSize:   10.sp,
                               fontWeight: FontWeight.w700,
-                              color:      theme.primaryLight,
+                              color:      theme.primaryAccent,
                             ),
                           ),
                           SizedBox(width: 2.w),
                           Icon(Icons.arrow_forward_ios_rounded,
-                              size: 9.sp, color: theme.primaryLight),
+                              size: 9.sp, color: theme.primaryAccent),
                         ],
                       ),
                     ],

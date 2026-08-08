@@ -152,7 +152,7 @@ class NewsDetailScreen extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 22.sp,
                       fontWeight: FontWeight.w700,
-                      color: theme.primary,
+                      color: theme.primaryAccent,
                       height: 1.32,
                       letterSpacing: 0.2,
                     )
@@ -279,7 +279,7 @@ class NewsDetailScreen extends StatelessWidget {
             style: TextStyle(
               fontSize: 52.sp,
               fontWeight: FontWeight.w700,
-              color: theme.primary,
+              color: theme.primaryAccent,
               height: 0.82,
             )
 
@@ -326,7 +326,7 @@ class NewsDetailScreen extends StatelessWidget {
         style: TextStyle(
           fontSize: 14.5.sp,
           fontStyle: FontStyle.italic,
-          color: theme.primary,
+          color: theme.primaryAccent,
           height: 1.6,
           fontWeight: FontWeight.w500,
         )

@@ -859,9 +859,9 @@ class _ExhibitionRow extends StatelessWidget {
                 height: 48.w,
                 fit: BoxFit.cover,
                 errorBuilder: (_, __, ___) => _imgPlaceholder(
-                    Icons.event_rounded, theme.primary),
+                    Icons.event_rounded, theme.primaryAccent),
               )
-                  : _imgPlaceholder(Icons.event_rounded, theme.primary),
+                  : _imgPlaceholder(Icons.event_rounded, theme.primaryAccent),
             ),
             SizedBox(width: 10.w),
             Expanded(
@@ -897,7 +897,7 @@ class _ExhibitionRow extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 8.5.sp,
                           fontWeight: FontWeight.w600,
-                          color: theme.primary,
+                          color: theme.primaryAccent,
                         ),
                       ),
                     ),
@@ -995,10 +995,10 @@ class _CompanyRow extends StatelessWidget {
                 height: 48.w,
                 fit: BoxFit.cover,
                 errorBuilder: (_, __, ___) => _imgPlaceholder(
-                    Icons.business_rounded, theme.primaryLight),
+                    Icons.business_rounded, theme.primaryAccent),
               )
                   : _imgPlaceholder(
-                  Icons.business_rounded, theme.primaryLight),
+                  Icons.business_rounded, theme.primaryAccent),
             ),
             SizedBox(width: 10.w),
             Expanded(
@@ -1036,7 +1036,7 @@ class _CompanyRow extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 8.5.sp,
                               fontWeight: FontWeight.w600,
-                              color: theme.primaryLight,
+                              color: theme.primaryAccent,
                             ),
                           ),
                         ),
@@ -1055,7 +1055,7 @@ class _CompanyRow extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 8.5.sp,
                               fontWeight: FontWeight.w600,
-                              color: theme.primary,
+                              color: theme.primaryAccent,
                             ),
                           ),
                         ),

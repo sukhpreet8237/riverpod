@@ -476,7 +476,7 @@ class ExhibitionSection extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 17.sp,
                     fontWeight: FontWeight.w700,
-                    color: theme.primary,
+                    color: theme.primaryAccent,
                   ),
                 ),
                 const Spacer(),

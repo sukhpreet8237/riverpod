@@ -904,7 +904,7 @@ class _DrawerTile extends StatelessWidget {
                     color: theme.primary.withOpacity(0.07),
                     borderRadius: BorderRadius.circular(10.r),
                     border: Border.all(
-                      color: theme.primary.withOpacity(0.10),
+                      color: theme.primaryAccent.withOpacity(0.10),
                       width: 1,
                     ),
                   ),

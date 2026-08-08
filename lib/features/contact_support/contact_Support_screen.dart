@@ -573,7 +573,7 @@ class _SupportFieldState extends State<_SupportField> {
                 color: hasError
                     ? const Color(0xFFD94F4F)
                     : _focused
-                    ? theme.primaryLight
+                    ? theme.primaryAccent
                     : theme.textMuted,
                 size: 17.sp,
               ),
@@ -605,7 +605,7 @@ class _SupportFieldState extends State<_SupportField> {
                     color:      hasError
                         ? const Color(0xFFD94F4F)
                         : _focused
-                        ? theme.primaryLight
+                        ? theme.primaryAccent
                         : theme.textMuted,
                     fontWeight: FontWeight.w600,
                   ),
@@ -828,7 +828,7 @@ class _SuccessCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize:    18.sp,
                         fontWeight:  FontWeight.w800,
-                        color:       theme.primary,
+                        color:       theme.primaryAccent,
                         letterSpacing: 2,
                       ),
                     ),

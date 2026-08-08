@@ -241,7 +241,7 @@ class _NavTileState extends State<NavTile>
                     widget.selected ? widget.item.active : widget.item.icon,
                     size: 19,
                     color: widget.selected
-                        ? widget.theme.primary
+                        ? widget.theme.primaryAccent
                         : widget.theme.textMuted,
                   ),
                 ),
@@ -254,7 +254,7 @@ class _NavTileState extends State<NavTile>
                 fontSize: 8.5.sp,
                 fontWeight: widget.selected ? FontWeight.w700 : FontWeight.w500,
                 color: widget.selected
-                    ? widget.theme.primary
+                    ? widget.theme.primaryAccent
                     : widget.theme.textMuted,
               ),
               child: Text(widget.item.label),

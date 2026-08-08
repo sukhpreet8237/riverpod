@@ -350,7 +350,7 @@ class _SectionLabel extends StatelessWidget {
           style: TextStyle(
             fontSize:    11.sp,
             fontWeight:  FontWeight.w800,
-            color:       theme.primary,
+            color:       theme.primaryAccent,
             letterSpacing: 1.5,
           ),
         ),
@@ -412,7 +412,7 @@ class _DetailRow extends StatelessWidget {
               color:        theme.surfaceAlt,
               borderRadius: BorderRadius.circular(10.r),
             ),
-            child: Icon(icon, color: theme.primaryLight, size: 17.sp),
+            child: Icon(icon, color: theme.primaryAccent, size: 17.sp),
           ),
           SizedBox(width: 12.w),
           Expanded(
@@ -481,7 +481,7 @@ class _PhoneRow extends StatelessWidget {
                 Text(phone,
                     style: TextStyle(
                         fontSize:   13.sp,
-                        color:      theme.primaryLight,
+                        color:      theme.primaryAccent,
                         fontWeight: FontWeight.w700)),
               ],
             ),

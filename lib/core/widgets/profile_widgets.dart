@@ -239,7 +239,7 @@ class ProfileInfoTile extends StatelessWidget {
       color: theme.surfaceAlt,
       borderRadius: BorderRadius.circular(10.r),
     ),
-    child: Icon(icon, color: theme.primaryLight, size: 18.sp),
+    child: Icon(icon, color: theme.primaryAccent, size: 18.sp),
   );
 }
 
@@ -391,7 +391,7 @@ class SheetTextField extends StatelessWidget {
             hintStyle:
             TextStyle(color: theme.textMuted, fontSize: 13.sp),
             prefixIcon:
-            Icon(icon, color: theme.primaryLight, size: 18.sp),
+            Icon(icon, color: theme.primaryAccent, size: 18.sp),
             suffixIcon: isPassword
                 ? IconButton(
               icon: Icon(
@@ -417,7 +417,7 @@ class SheetTextField extends StatelessWidget {
             focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12.r),
                 borderSide: BorderSide(
-                    color: theme.primaryLight, width: 1.5)),
+                    color: theme.primaryAccent, width: 1.5)),
             errorBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12.r),
                 borderSide:

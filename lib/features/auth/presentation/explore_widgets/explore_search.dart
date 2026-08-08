@@ -316,7 +316,7 @@ class _ExploreSearchHeaderState extends ConsumerState<ExploreSearchHeader> {
                       child: Text('AI',
                           style: TextStyle(
                               fontSize: 8.5.sp,
-                              color: widget.theme.primary,
+                              color: widget.theme.primaryAccent,
                               fontWeight: FontWeight.w800,
                               letterSpacing: .5)),
                     ),

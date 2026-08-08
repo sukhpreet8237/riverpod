@@ -51,7 +51,7 @@ class WhyExhibitSection extends StatelessWidget {
                       ),
                       child: Icon(
                         Icons.lightbulb_circle_outlined,
-                        color: theme.primary,
+                        color: theme.primaryAccent,
                         size: 20.sp,
                       ),
                     ),
@@ -65,7 +65,7 @@ class WhyExhibitSection extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 16.sp,
                           fontWeight: FontWeight.w700,
-                          color: theme.primary,
+                          color: theme.primaryAccent,
                           letterSpacing: 0.2,
                         )
 
@@ -129,7 +129,7 @@ class WhyExhibitSection extends StatelessWidget {
                           horizontal: 12.w, vertical: 5.h),
                       decoration: BoxDecoration(
                         border: Border.all(
-                            color: theme.primaryLight, width: 1),
+                            color: theme.primaryAccent, width: 1),
                         borderRadius: BorderRadius.circular(20.r),
                       ),
                       child: Row(
@@ -140,7 +140,7 @@ class WhyExhibitSection extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 10.sp,
                               fontWeight: FontWeight.w700,
-                              color: theme.primaryLight,
+                              color: theme.primaryAccent,
                               letterSpacing: 0.8,
                             )
 
@@ -150,7 +150,7 @@ class WhyExhibitSection extends StatelessWidget {
                           Icon(
                             Icons.arrow_forward_ios_rounded,
                             size: 9.sp,
-                            color: theme.primaryLight,
+                            color: theme.primaryAccent,
                           ),
                         ],
                       ),

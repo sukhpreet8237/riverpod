@@ -357,7 +357,7 @@ class _BannerCard extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 12.sp,
                           fontWeight: FontWeight.w700,
-                          color: theme.primary,
+                          color: theme.primaryAccent,
                         ),
                       ),
                       SizedBox(height: 2.h),

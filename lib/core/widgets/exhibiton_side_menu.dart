@@ -1075,7 +1075,7 @@ class ExhibitionSideMenu extends StatelessWidget {
                   child: Icon(
                     icon,
                     color:
-                    theme.primary,
+                    theme.primaryAccent,
                   ),
                 ),
 
@@ -1131,7 +1131,7 @@ class ExhibitionSideMenu extends StatelessWidget {
       BuildContext context, IconData icon, String title, String? imageUrl) {
     final theme = context.appTheme;
     return ListTile(
-      leading: Icon(icon, color: theme.primary),
+      leading: Icon(icon, color: theme.primaryAccent),
       title: Text(title, style: TextStyle(color: theme.textMain)),
       trailing: Icon(Icons.arrow_forward_ios, size: 14, color: theme.accentGold),
       onTap: () {
@@ -1151,7 +1151,7 @@ class ExhibitionSideMenu extends StatelessWidget {
       VoidCallback onTap) {
     final theme = context.appTheme;
     return ListTile(
-      leading: Icon(icon, color: theme.primaryLight),
+      leading: Icon(icon, color: theme.primaryAccent),
       title: Text(title, style: TextStyle(color: theme.textMain)),
       trailing: Icon(Icons.arrow_forward_ios, size: 16, color: theme.accentGold),
       onTap: onTap,
@@ -1346,7 +1346,7 @@ class _SideMenuDetailScreenState extends State<SideMenuDetailScreen>
             Icon(
               Icons.insert_drive_file_outlined,
               size: 70.sp,
-              color: theme.primary,
+              color: theme.primaryAccent,
             ),
 
             SizedBox(height: 12.h),
@@ -1453,7 +1453,7 @@ class _SideMenuDetailScreenState extends State<SideMenuDetailScreen>
               children: [
                 Row(
                   children: [
-                    Icon(Icons.info_outline, color: context.appTheme.primary),
+                    Icon(Icons.info_outline, color: context.appTheme.primaryAccent),
                     SizedBox(width: 8),
                     Text(
                       "Layout Instructions",
@@ -1684,7 +1684,7 @@ class _SideMenuDetailScreenState extends State<SideMenuDetailScreen>
                     ),
                     child: Icon(
                       Icons.lightbulb_outline_rounded,
-                      color: theme.primary,
+                      color: theme.primaryAccent,
                       size: 20.sp,
                     ),
                   ),
@@ -1732,7 +1732,7 @@ class _SideMenuDetailScreenState extends State<SideMenuDetailScreen>
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.all(10),
-          child: Icon(icon, color: context.appTheme.primary),
+          child: Icon(icon, color: context.appTheme.primaryAccent),
         ),
       ),
     );

@@ -383,7 +383,7 @@ class _BigQRSection extends StatelessWidget {
             style: TextStyle(
               fontSize: 16.sp,
               fontWeight: FontWeight.w700,
-              color: theme.primary,
+              color: theme.primaryAccent,
             ),
           ),
 
@@ -522,7 +522,7 @@ class _CompletionBar extends StatelessWidget {
     final color   = isComplete
         ? theme.accentGold
         : pct > 0.6
-        ? theme.primaryLight
+        ? theme.primaryAccent
         : const Color(0xFFD94F4F);
 
     return Container(
@@ -608,7 +608,7 @@ class _SectionLabel extends StatelessWidget {
           style: TextStyle(
             fontSize:    11.sp,
             fontWeight:  FontWeight.w800,
-            color:       theme.primary,
+            color:       theme.primaryAccent,
             letterSpacing: 1.5,
           ),
         ),
@@ -705,7 +705,7 @@ class _ProfileFieldState extends State<_ProfileField> {
               color: showWarning
                   ? const Color(0xFFD94F4F)
                   : _focused
-                  ? theme.primaryLight
+                  ? theme.primaryAccent
                   : theme.textMuted,
               size: 17.sp,
             ),

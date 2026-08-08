@@ -303,7 +303,7 @@ class _IntroCard extends StatelessWidget {
                       policy.subTitle.isNotEmpty ? policy.subTitle : policy.title,
                       style: TextStyle(
                         fontSize: 14.sp, fontWeight: FontWeight.w700,
-                        color: theme.primary,
+                        color: theme.primaryAccent,
                       ),
                     ),
                     SizedBox(height: 2.h),
@@ -396,7 +396,7 @@ class _QuickInfoItem extends StatelessWidget {
         Text(label,
             style: TextStyle(
                 fontSize: 10.sp, fontWeight: FontWeight.w700,
-                color: theme.primary)),
+                color: theme.primaryAccent)),
         Text(sub,
             style: TextStyle(fontSize: 8.5.sp, color: theme.textMuted)),
       ],
@@ -509,7 +509,7 @@ class _PolicySectionState extends State<_PolicySection>
                       widget.section.heading,
                       style: TextStyle(
                         fontSize: 12.5.sp, fontWeight: FontWeight.w700,
-                        color: _expanded ? theme.primary : theme.textMain,
+                        color: _expanded ? theme.primaryAccent : theme.textMain,
                         height: 1.3,
                       ),
                     ),
@@ -719,7 +719,7 @@ class _Footer extends StatelessWidget {
         Text("ONEXHIB",
             style: TextStyle(
                 fontSize: 11.sp, fontWeight: FontWeight.w800,
-                color: theme.primary, letterSpacing: 3.0)),
+                color: theme.primaryAccent, letterSpacing: 3.0)),
         SizedBox(height: 4.h),
         Text("© 2026 Sem Group. All rights reserved.",
             style: TextStyle(fontSize: 10.sp, color: theme.textMuted)),

@@ -245,7 +245,7 @@ class CompanySideMenu extends StatelessWidget {
   Widget _item(
       BuildContext context, IconData icon, String title, String? value) {
     return ListTile(
-      leading: Icon(icon, color: context.appTheme.primary),
+      leading: Icon(icon, color: context.appTheme.primaryAccent),
       title: Text(title, style: TextStyle(color: context.appTheme.textMain)),
       onTap: () {
         Navigator.pop(context);
@@ -264,7 +264,7 @@ class CompanySideMenu extends StatelessWidget {
       BuildContext context, IconData icon, String title, String value, VoidCallback onTap) {
     final theme = context.appTheme;
     return ListTile(
-      leading: Icon(icon, color: theme.primaryLight),
+      leading: Icon(icon, color: theme.primaryAccent),
       title: Text(title, style: TextStyle(color: theme.textMain)),
       subtitle: Text(
         value,
@@ -282,7 +282,7 @@ class CompanySideMenu extends StatelessWidget {
       BuildContext context, IconData icon, String title, VoidCallback onTap) {
     final theme = context.appTheme;
     return ListTile(
-      leading: Icon(icon, color: theme.primaryLight),
+      leading: Icon(icon, color: theme.primaryAccent),
       title: Text(title, style: TextStyle(color: theme.textMain)),
       trailing: Icon(Icons.arrow_forward_ios, size: 16, color: theme.accentGold),
       onTap: onTap,

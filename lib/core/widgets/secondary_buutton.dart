@@ -21,7 +21,7 @@ class SecondaryButton extends StatelessWidget {
         onPressed: onTap,
         style: OutlinedButton.styleFrom(
           side: BorderSide(
-            color: theme.primary,
+            color: theme.primaryAccent,
           ),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(18),
@@ -30,7 +30,7 @@ class SecondaryButton extends StatelessWidget {
         child: Text(
           title,
           style: TextStyle(
-            color: theme.primary,
+            color: theme.primaryAccent,
             fontWeight: FontWeight.w600,
           ),
         ),

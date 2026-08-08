@@ -39,7 +39,7 @@ class NewsFeedScreen extends ConsumerWidget {
                     style: TextStyle(
                       fontSize: 18.sp,
                       fontWeight: FontWeight.w700,
-                      color: theme.primary,
+                      color: theme.primaryAccent,
                       letterSpacing: 0.2,
                     )
 
@@ -80,7 +80,7 @@ class NewsFeedScreen extends ConsumerWidget {
                   EdgeInsets.symmetric(horizontal: 12.w, vertical: 5.h),
                   decoration: BoxDecoration(
                     border: Border.all(
-                        color: theme.primaryLight, width: 1),
+                        color: theme.primaryAccent, width: 1),
                     borderRadius: BorderRadius.circular(20.r),
                   ),
                   child: Row(
@@ -91,7 +91,7 @@ class NewsFeedScreen extends ConsumerWidget {
                         style: TextStyle(
                           fontSize: 10.sp,
                           fontWeight: FontWeight.w700,
-                          color: theme.primaryLight,
+                          color: theme.primaryAccent,
                           letterSpacing: 0.8,
                         )
 
@@ -100,7 +100,7 @@ class NewsFeedScreen extends ConsumerWidget {
                       Icon(
                         Icons.arrow_forward_ios_rounded,
                         size: 9.sp,
-                        color: theme.primaryLight,
+                        color: theme.primaryAccent,
                       ),
                     ],
                   ),

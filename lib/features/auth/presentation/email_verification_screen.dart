@@ -139,7 +139,7 @@ class EmailVerificationScreen extends ConsumerWidget {
               style: TextStyle(
                 fontSize: 28.sp,
                 fontWeight: FontWeight.w800,
-                color: theme.primary,
+                color: theme.primaryAccent,
               ),
             ),
 
@@ -172,7 +172,7 @@ class EmailVerificationScreen extends ConsumerWidget {
                 email,
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: theme.primary,
+                  color: theme.primaryAccent,
                   fontWeight: FontWeight.w700,
                   fontSize: 14.sp,
                 ),

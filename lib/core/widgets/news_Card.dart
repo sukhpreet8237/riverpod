@@ -279,7 +279,7 @@ class _NewsCardState extends State<NewsCard>
                                 style: TextStyle(
                                   fontSize: 8.sp,
                                   fontWeight: FontWeight.w800,
-                                  color: theme.primary,
+                                  color: theme.primaryAccent,
                                   letterSpacing: 1.2,
                                 )
 

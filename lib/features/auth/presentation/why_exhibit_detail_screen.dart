@@ -293,7 +293,7 @@ class WhyExhibitDetailScreen extends StatelessWidget {
             style: TextStyle(
               fontSize: 25.sp,
               fontWeight: FontWeight.w700,
-              color: theme.primary,
+              color: theme.primaryAccent,
               height: 0.82,
 
             )
@@ -332,7 +332,7 @@ class WhyExhibitDetailScreen extends StatelessWidget {
         style: TextStyle(
           fontSize: 14.5.sp,
           fontStyle: FontStyle.italic,
-          color: theme.primary,
+          color: theme.primaryAccent,
           height: 1.6,
           fontWeight: FontWeight.w500,
         )

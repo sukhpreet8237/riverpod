@@ -180,7 +180,7 @@ class _CompanyDetailBodyState extends State<_CompanyDetailBody> {
                       ),
                     if (company.website.isNotEmpty)
                       PremiumActionCard(
-                        accentColor: theme.primary,
+                        accentColor: theme.primaryAccent,
                         icon: Icons.language_rounded,
                         title: 'Website',
                         value: company.website,
@@ -204,7 +204,7 @@ class _CompanyDetailBodyState extends State<_CompanyDetailBody> {
                     ),
                     if (company.stallNo != null && company.stallNo!.isNotEmpty)
                       PremiumInfoCard(
-                        accentColor: theme.primary,
+                        accentColor: theme.primaryAccent,
                         icon: Icons.store_rounded,
                         title: 'Stall Information',
                         value: 'Stall No: ${company.stallNo}\nHall No: ${company.hallNo ?? 'N/A'}',
