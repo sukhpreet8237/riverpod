@@ -161,7 +161,7 @@ class AppStepIndicator extends StatelessWidget {
                           letterSpacing: active ? 0.3 : 0.1,
 
                           color:active
-                              ?theme.primary
+                              ?theme.primaryAccent
                               :theme.textSecondary,
 
                         ),

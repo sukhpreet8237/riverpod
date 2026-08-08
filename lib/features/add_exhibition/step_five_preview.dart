@@ -33,7 +33,7 @@ class StepFivePreview extends ConsumerWidget {
             style: TextStyle(
               fontSize: 24.sp,
               fontWeight: FontWeight.bold,
-              color: theme.primary,
+              color: theme.primaryAccent,
             ),
           ),
 

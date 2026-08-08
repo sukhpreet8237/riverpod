@@ -908,7 +908,7 @@ class _DrawerTile extends StatelessWidget {
                       width: 1,
                     ),
                   ),
-                  child: Icon(icon, size: 17, color: theme.primary),
+                  child: Icon(icon, size: 17, color: theme.primaryAccent),
                 ),
                 SizedBox(width: 13.w),
                 Expanded(

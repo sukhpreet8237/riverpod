@@ -27,7 +27,7 @@ class AuthHeader extends StatelessWidget {
             child: Icon(
               Icons.arrow_back_ios_new_rounded,
               size: 20,
-              color: theme.primary,
+              color: theme.primaryAccent,
             ),
           ),
 

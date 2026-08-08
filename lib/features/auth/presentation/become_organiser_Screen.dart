@@ -85,7 +85,7 @@ class _RoleSelectionBottomSheetState extends ConsumerState<RoleSelectionBottomSh
               child: Icon(
                 Icons.manage_accounts,
                 size: 34,
-                color: theme.primary,
+                color: theme.primaryAccent,
               ),
             ),
 

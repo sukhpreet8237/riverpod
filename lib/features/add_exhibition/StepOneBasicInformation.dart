@@ -190,7 +190,7 @@ class _Field extends StatelessWidget {
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16.r),
           borderSide: BorderSide(
-            color: theme.primary,
+            color: theme.primaryAccent,
             width: 1.5,
           ),
         ),
@@ -253,7 +253,7 @@ class _DateField extends ConsumerWidget {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16.r),
-          borderSide: BorderSide(color: theme.primary, width: 1.5),
+          borderSide: BorderSide(color: theme.primaryAccent, width: 1.5),
         ),
       ),
     );

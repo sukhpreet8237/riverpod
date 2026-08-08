@@ -14,17 +14,22 @@ class AppTheme extends ThemeExtension<AppTheme> {
   Color get surfaceAlt => isDark ? const Color(0xFF202020) : const Color(0xFFEDE8DF);
   Color get cardBg => isDark ? const Color(0xFF1C1C1C) : Colors.white;
 
-  // Brand — the deep-navy brand color is too close to the dark-mode
-  // surfaces (0xFF181818/0xFF0F0F0F) to work as foreground text/icons on
-  // them, so it gets a richer sapphire/cobalt tint in dark mode instead
-  // of the flat brand navy. Still fine as a background (white text
-  // stays legible on either shade).
-  Color get primary => isDark ? const Color(0xFF3D7FD6) : AppThemeColors.primary;
-  Color get primaryLight => isDark ? const Color(0xFF6FA4E8) : AppThemeColors.primaryLight;
+  // Brand — deep navy, constant across brightness. Used as a *background*
+  // fill (cards, gradients, buttons, badges) where white text sits on top,
+  // so it stays the same rich navy in both modes rather than lightening.
+  Color get primary => AppThemeColors.primary;
+  Color get primaryLight => AppThemeColors.primaryLight;
   Color get accent => AppThemeColors.accent;
   Color get accentGold => AppThemeColors.gold;
   Color get accentGoldLight => AppThemeColors.goldLight;
   Color get sage => AppThemeColors.sage;
+
+  // Brand-emphasis *foreground* color — for text/icons that sit directly on
+  // an adaptive surface (bg/surface/cardBg) rather than on a fixed navy
+  // fill. Deep navy reads fine there in light mode, but is too close to
+  // dark mode's near-black surfaces to stay legible, so it swaps to the
+  // gold accent instead of inventing a new, jarring blue.
+  Color get primaryAccent => isDark ? AppThemeColors.gold : AppThemeColors.primary;
 
   // Text
   Color get textMain => isDark ? const Color(0xFFF0F0F0) : AppThemeColors.textPrimary;

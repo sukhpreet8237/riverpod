@@ -572,7 +572,7 @@ class _FeatureGridCard extends StatelessWidget {
                   icon: Icons.calendar_month_outlined,
                   title: 'Discover',
                   subtitle: 'Browse live exhibitions',
-                  iconColor: theme.primaryLight,
+                  iconColor: theme.primaryAccent,
                   bgColor: theme.primary.withOpacity(.06),
                   rightBorder: true,
                   bottomBorder: true,

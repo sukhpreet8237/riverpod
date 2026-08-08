@@ -162,7 +162,7 @@ class UploadBox extends StatelessWidget {
                         backgroundColor: theme.accentGold.withOpacity(.15),
                         child: Icon(
                           icon,
-                          color: theme.primary,
+                          color: theme.primaryAccent,
                           size: 26.sp,
                         ),
                       ),

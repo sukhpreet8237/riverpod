@@ -467,7 +467,7 @@ class WelcomeScreen extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 28.sp,
                             fontWeight: FontWeight.w700,
-                            color: theme.primary,
+                            color: theme.primaryAccent,
                           ),
                         ),
 
@@ -529,7 +529,7 @@ class WelcomeScreen extends StatelessWidget {
                             },
                             style: OutlinedButton.styleFrom(
                               side: BorderSide(
-                                color: theme.primary,
+                                color: theme.primaryAccent,
                               ),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(18),
@@ -538,7 +538,7 @@ class WelcomeScreen extends StatelessWidget {
                             child: Text(
                               "Log In",
                               style: TextStyle(
-                                color: theme.primary,
+                                color: theme.primaryAccent,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),

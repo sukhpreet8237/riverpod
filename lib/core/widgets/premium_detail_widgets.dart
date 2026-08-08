@@ -193,7 +193,7 @@ class PremiumSectionHeader extends StatelessWidget {
           style: TextStyle(
             fontSize: 16.sp,
             fontWeight: FontWeight.w700,
-            color: theme.primary,
+            color: theme.primaryAccent,
           ),
         ),
         SizedBox(width: 10.w),
@@ -537,7 +537,7 @@ class PremiumActionCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 12.5.sp,
                         fontWeight: FontWeight.w600,
-                        color: theme.primary,
+                        color: theme.primaryAccent,
                       ),
                     ),
                   ],

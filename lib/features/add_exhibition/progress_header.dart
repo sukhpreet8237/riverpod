@@ -28,7 +28,7 @@ class ProgressHeader extends StatelessWidget {
           style: TextStyle(
             fontSize: 28.sp,
             fontWeight: FontWeight.w800,
-            color: theme.primary,
+            color: theme.primaryAccent,
           ),
         ),
 

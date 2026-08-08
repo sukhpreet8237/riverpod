@@ -75,7 +75,7 @@ class LoginScreen extends ConsumerWidget {
                             "Forgot Password?",
                             style: TextStyle(
                               fontSize: 13.sp,
-                              color: theme.primaryLight,
+                              color: theme.primaryAccent,
                               fontWeight: FontWeight.w600,
                             )
                           ),
@@ -178,7 +178,7 @@ class LoginScreen extends ConsumerWidget {
                        TextSpan(
                          text: "Sign Up",
                          style: TextStyle(
-                           color: theme.primary,
+                           color: theme.primaryAccent,
                            fontWeight: FontWeight.w600,
                          ),
                        ),

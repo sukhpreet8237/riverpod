@@ -103,7 +103,7 @@ class _AddExhibitionScreenState extends ConsumerState<AddExhibitionScreen> {
 
                     fontWeight: FontWeight.bold,
 
-                    color: theme.primary,
+                    color: theme.primaryAccent,
 
                   ),
 
@@ -183,7 +183,7 @@ class _AddExhibitionScreenState extends ConsumerState<AddExhibitionScreen> {
                               .previousStep();
                         },
                         style: OutlinedButton.styleFrom(
-                          side: BorderSide(color: theme.primary, width: 1.3),
+                          side: BorderSide(color: theme.primaryAccent, width: 1.3),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(18),
                           ),
@@ -191,7 +191,7 @@ class _AddExhibitionScreenState extends ConsumerState<AddExhibitionScreen> {
                         child: Text(
                           "Previous",
                           style: TextStyle(
-                            color: theme.primary,
+                            color: theme.primaryAccent,
                             fontWeight: FontWeight.w600,
                           ),
                         ),

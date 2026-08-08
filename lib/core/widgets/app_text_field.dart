@@ -99,7 +99,7 @@ class _AppTextFieldState extends State<AppTextField> {
               obscureText:
               widget.isPassword && !widget.isPasswordVisible,
               onChanged: widget.onChanged,
-              cursorColor: theme.primary,
+              cursorColor: theme.primaryAccent,
               decoration: InputDecoration(
                 hintText: widget.hint,
                 errorText: widget.errorText,
@@ -111,7 +111,7 @@ class _AppTextFieldState extends State<AppTextField> {
                   widget.icon,
                   color: isFocused
                       ? theme.accent
-                      : theme.primary,
+                      : theme.primaryAccent,
                 ),
 
                 suffixIcon: widget.suffix ??
