@@ -480,6 +480,7 @@ import 'package:riverpod_sm_practise/features/exhibition_services/exhibition_ser
 import 'package:riverpod_sm_practise/features/profile_qr/profile_qr_screen.dart';
 // import 'package:google_fonts/google_fonts.dart';
 import '../../features/auth/presentation/become_organiser_Screen.dart';
+import 'app_toast.dart';
 
 /// ── NEW THEME COLORS ────────────────────────────────────────────────────
 
@@ -604,15 +605,7 @@ class AppSideDrawer extends ConsumerWidget {
 
                     if (selectedRole != null) {
 
-                      ScaffoldMessenger.of(context).showSnackBar(
-
-                        SnackBar(
-                          content: Text(
-                            "Role changed to $selectedRole",
-                          ),
-                        ),
-
-                      );
+                      AppToast.success(context, "Role changed to $selectedRole");
 
                     }
 

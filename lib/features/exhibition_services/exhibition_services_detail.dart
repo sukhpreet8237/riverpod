@@ -12,6 +12,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:riverpod_sm_practise/core/theme/app_colors.dart';
+import 'package:riverpod_sm_practise/core/widgets/app_toast.dart';
 import 'package:riverpod_sm_practise/features/exhibition_services/exhibition_services_model.dart';
 import 'package:riverpod_sm_practise/features/exhibition_services/exhibition_services_vm.dart';
 
@@ -516,13 +517,7 @@ class _ContactButton extends StatelessWidget {
         // Launch phone dialer
         // Add url_launcher: url_launcher: ^6.x to pubspec.yaml
         // then: launchUrl(Uri.parse('tel:$phone'));
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text('Calling $phone...'),
-          backgroundColor: theme.primaryLight,
-          behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(10.r)),
-        ));
+        AppToast.info(context, 'Calling $phone...');
       },
       child: Container(
         width: double.infinity,

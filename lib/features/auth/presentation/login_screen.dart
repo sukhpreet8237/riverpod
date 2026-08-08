@@ -11,6 +11,7 @@ import 'package:riverpod_sm_practise/core/widgets/AuthFormContainer.dart';
 import 'package:riverpod_sm_practise/core/widgets/AuthHeader.dart';
 import 'package:riverpod_sm_practise/core/widgets/AuthScaffold.dart';
 import 'package:riverpod_sm_practise/core/widgets/app_text_field.dart';
+import 'package:riverpod_sm_practise/core/widgets/app_toast.dart';
 import 'package:riverpod_sm_practise/core/widgets/primary_button.dart';
 import 'package:riverpod_sm_practise/features/auth/viewmodel/login_viewmodel.dart';
 
@@ -111,14 +112,7 @@ class LoginScreen extends ConsumerWidget {
 
                             context.pushReplacement('/congratulations');
                           } else {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                content: Text(
-                                  state.errorMessage ?? "Login failed",
-                                ),
-                                backgroundColor: Colors.red,
-                              ),
-                            );
+                            AppToast.error(context, state.errorMessage ?? "Login failed");
                           }
                         },
                       )

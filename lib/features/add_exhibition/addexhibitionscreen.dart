@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:riverpod_sm_practise/core/theme/app_colors.dart';
 import 'package:riverpod_sm_practise/core/widgets/AuthFormContainer.dart';
+import 'package:riverpod_sm_practise/core/widgets/app_toast.dart';
 import 'package:riverpod_sm_practise/core/widgets/primary_button.dart';
 import 'package:riverpod_sm_practise/features/add_exhibition/StepOneBasicInformation.dart';
 import 'package:riverpod_sm_practise/features/add_exhibition/add_exhibition_viewmodel.dart';
@@ -210,31 +211,45 @@ class _AddExhibitionScreenState extends ConsumerState<AddExhibitionScreen> {
                         : "Next",
                     onTap: () async {
 
+                      final vm = ref.read(addExhibitionViewModelProvider.notifier);
+
+                      if (state.currentStep == 0) {
+                        final validationError = vm.validateStepOne();
+                        if (validationError != null) {
+                          AppToast.error(context, validationError);
+                          return;
+                        }
+                      }
+
                       if (state.currentStep != 4) {
 
-                        ref.read(addExhibitionViewModelProvider.notifier).nextStep();
+                        vm.nextStep();
 
                       } else {
 
-                        final success = await ref
-                            .read(addExhibitionViewModelProvider.notifier)
-                            .submitExhibition(
+                        final success = await vm.submitExhibition(
                           token: loginState.token!,
                         );
 
-                        if (success && context.mounted) {
+                        if (!context.mounted) return;
 
-                          ScaffoldMessenger.of(context).showSnackBar(
-                             SnackBar(
-                              content : Text(
+                        if (success) {
+
+                          AppToast.success(
+                            context,
                             widget.isEdit
-                            ? "Exhibition Updated Successfully"
+                                ? "Exhibition Updated Successfully"
                                 : "Exhibition Added Successfully",
-                            ),
-                            ),
                           );
 
                           Navigator.pop(context);
+                        } else {
+
+                          AppToast.error(
+                            context,
+                            ref.read(addExhibitionViewModelProvider).errorMessage ??
+                                "Failed to submit exhibition",
+                          );
                         }
                       }
                     },

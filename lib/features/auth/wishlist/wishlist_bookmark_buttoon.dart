@@ -16,6 +16,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:riverpod_sm_practise/core/theme/app_colors.dart';
+import 'package:riverpod_sm_practise/core/widgets/app_toast.dart';
 import 'package:riverpod_sm_practise/features/auth/viewmodel/login_viewmodel.dart';
 import 'package:riverpod_sm_practise/features/auth/wishlist/wishlist_viewmodel.dart';
 
@@ -64,25 +65,21 @@ class _LargeBookmarkButtonState extends ConsumerState<LargeBookmarkButton>
     final userId = ref.read(loginViewModelProvider).user?.id;
 
     if (userId == null) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: const Text('Please log in to save exhibitions'),
-        backgroundColor: context.appTheme.primaryLight,
-        behavior: SnackBarBehavior.floating,
-        shape:
-        RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.r)),
-      ));
+      AppToast.error(context, 'Please log in to save exhibitions');
       return;
     }
 
-    // Grab the messenger BEFORE the async gap. Tapping this button can
-    // also trigger the parent card's own onTap (both recognizers see the
-    // same tap in Flutter's gesture arena), which may navigate away and
-    // tear down the ancestor Scaffold while this save is still in flight.
-    // Neither `mounted` nor `context.mounted` protect against that —
-    // they only reflect *this* widget's element, not the ancestor's — so
-    // re-querying `ScaffoldMessenger.of(context)` after the await is what
-    // was throwing. Holding the state directly sidesteps the lookup.
+    // Grab the messenger (and any theme colors) BEFORE the async gap.
+    // Tapping this button can also trigger the parent card's own onTap
+    // (both recognizers see the same tap in Flutter's gesture arena),
+    // which may navigate away and tear down the ancestor Scaffold while
+    // this save is still in flight. Neither `mounted` nor `context.mounted`
+    // protect against that — they only reflect *this* widget's element,
+    // not the ancestor's — so re-querying `ScaffoldMessenger.of(context)`
+    // (or any other context-dependent lookup) after the await is what was
+    // throwing. Holding the state directly sidesteps the lookup.
     final messenger = ScaffoldMessenger.of(context);
+    final savedColor = context.appTheme.sage;
 
     // Bounce animation
     await _ctrl.forward();
@@ -98,27 +95,12 @@ class _LargeBookmarkButtonState extends ConsumerState<LargeBookmarkButton>
     final isSaved =
     ref.read(wishlistViewModelProvider).isSaved(widget.exhibitionId);
 
-    messenger.showSnackBar(SnackBar(
-      content: Row(
-        children: [
-          Icon(
-            isSaved
-                ? Icons.bookmark_rounded
-                : Icons.bookmark_remove_rounded,
-            color: Colors.white,
-            size: 16.sp,
-          ),
-          SizedBox(width: 8.w),
-          Text(isSaved ? 'Added to wishlist' : 'Removed from wishlist'),
-        ],
-      ),
-      backgroundColor:
-      isSaved ? context.appTheme.primaryLight : const Color(0xFF6B6560),
-      behavior: SnackBarBehavior.floating,
-      duration: const Duration(seconds: 2),
-      shape:
-      RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.r)),
-    ));
+    AppToast.showRaw(
+      messenger,
+      isSaved ? 'Added to wishlist' : 'Removed from wishlist',
+      isSaved ? savedColor : const Color(0xFF6B6560),
+      isSaved ? Icons.bookmark_rounded : Icons.bookmark_remove_rounded,
+    );
   }
 
   @override

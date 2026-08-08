@@ -107,6 +107,47 @@ class AddExhibitionViewModel extends StateNotifier<AddExhibitionState> {
       this.repository,
       this.exhibitionRepository,
       ) : super(const AddExhibitionState());
+  /// Returns an error message if step 1's required fields aren't filled in
+  /// correctly, or null if the step is good to advance from.
+  String? validateStepOne() {
+    if (exhibitionNameController.text.trim().isEmpty) {
+      return "Exhibition name is required";
+    }
+    if (venueController.text.trim().isEmpty) {
+      return "Venue is required";
+    }
+    if (countryController.text.trim().isEmpty) {
+      return "Country is required";
+    }
+    if (stateController.text.trim().isEmpty) {
+      return "State is required";
+    }
+    if (cityController.text.trim().isEmpty) {
+      return "City is required";
+    }
+    if (addressController.text.trim().isEmpty) {
+      return "Address is required";
+    }
+
+    final email = emailController.text.trim();
+    if (email.isNotEmpty &&
+        !RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(email)) {
+      return "Enter a valid email address";
+    }
+
+    if (startDate == null) {
+      return "Start date is required";
+    }
+    if (endDate == null) {
+      return "End date is required";
+    }
+    if (endDate!.isBefore(startDate!)) {
+      return "End date cannot be before the start date";
+    }
+
+    return null;
+  }
+
   void nextStep() {
 
     switch (state.currentStep) {

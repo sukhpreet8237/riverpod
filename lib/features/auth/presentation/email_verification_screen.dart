@@ -6,6 +6,7 @@ import 'package:pinput/pinput.dart';
 import 'package:riverpod_sm_practise/core/widgets/AuthScaffold.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../../../core/widgets/app_toast.dart';
 import '../../../core/widgets/primary_button.dart';
 import '../viewmodel/email_verification_viewModel.dart';
 
@@ -195,13 +196,7 @@ class EmailVerificationScreen extends ConsumerWidget {
             /// Resend Button
             TextButton.icon(
               onPressed: () {
-                ScaffoldMessenger.of(context)
-                    .showSnackBar(
-                  const SnackBar(
-                    content:
-                    Text("OTP resend coming soon"),
-                  ),
-                );
+                AppToast.info(context, "OTP resend coming soon");
               },
               icon: Icon(
                 Icons.refresh_rounded,
@@ -224,7 +219,7 @@ class EmailVerificationScreen extends ConsumerWidget {
             PrimaryButton(
               title: "Verify Email",
               isLoading: state.isLoading,
-              onTap: state.isLoading
+              onTap: (state.isLoading || state.otp.length < 6)
                   ? null
                   : () async {
                 final success =
@@ -242,17 +237,7 @@ class EmailVerificationScreen extends ConsumerWidget {
                   if (state.errorMessage !=
                       null &&
                       context.mounted) {
-                    ScaffoldMessenger.of(
-                        context)
-                        .showSnackBar(
-                      SnackBar(
-                        content: Text(
-                          state.errorMessage!,
-                        ),
-                        backgroundColor:
-                        Colors.red,
-                      ),
-                    );
+                    AppToast.error(context, state.errorMessage!);
 
                     viewModel.clearError();
                   }

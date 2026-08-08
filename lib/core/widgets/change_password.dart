@@ -12,6 +12,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:riverpod_sm_practise/core/theme/app_colors.dart';
 import 'package:riverpod_sm_practise/core/widgets/profile_widgets.dart';
 import 'package:riverpod_sm_practise/features/auth/viewmodel/profile_viewmodel.dart';
+import 'app_toast.dart';
 
 class ChangePasswordSheet extends StatefulWidget {
   final String email;
@@ -92,14 +93,7 @@ class _ChangePasswordSheetState extends State<ChangePasswordSheet> {
       // ✅ FIX: Show the actual error message from the API
       if (!mounted) return;
       final errMsg = widget.viewModel.state.passwordError ?? 'Failed to send OTP.';
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(errMsg),
-          backgroundColor: const Color(0xFFD94F4F),
-          behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.r)),
-        ),
-      );
+      AppToast.error(context, errMsg);
     }
   }
 
@@ -125,25 +119,11 @@ class _ChangePasswordSheetState extends State<ChangePasswordSheet> {
 
     if (ok) {
       Navigator.pop(context);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: const Text('Password reset successfully ✓'),
-          backgroundColor: context.appTheme.primaryLight,
-          behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.r)),
-        ),
-      );
+      AppToast.success(context, 'Password reset successfully');
     } else {
       // ✅ FIX: Show the actual error from the server
       final errMsg = widget.viewModel.state.passwordError ?? 'Invalid OTP. Try again.';
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(errMsg),
-          backgroundColor: const Color(0xFFD94F4F),
-          behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.r)),
-        ),
-      );
+      AppToast.error(context, errMsg);
     }
   }
 

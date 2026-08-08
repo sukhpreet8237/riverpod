@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:palette_generator/palette_generator.dart';
 import 'package:riverpod_sm_practise/core/theme/app_colors.dart';
 import 'package:riverpod_sm_practise/core/widgets/all_exhibitin_enm.dart';
+import 'package:riverpod_sm_practise/core/widgets/app_toast.dart';
 import 'package:riverpod_sm_practise/core/widgets/exhibition_section.dart';
 import 'package:riverpod_sm_practise/features/add_exhibition/add_exhibition_viewmodel.dart';
 import 'package:riverpod_sm_practise/features/add_exhibition/addexhibitionscreen.dart';
@@ -332,8 +333,7 @@ class _AllEventsScreenState extends ConsumerState<AllEventsScreen> {
 
                                 case ExhibitionType.location:
 
-                                  break;
-                              }
+                                  break; }
                             },
                           ),
                         ),
@@ -483,11 +483,15 @@ class _AllEventsScreenState extends ConsumerState<AllEventsScreen> {
                               .read(addExhibitionViewModelProvider.notifier)
                               .deleteExhibition(event.id!);
 
-                          if (success && context.mounted) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text("Exhibition deleted successfully"),
-                              ),
+                          if (!context.mounted) return;
+
+                          if (success) {
+                            AppToast.success(context, "Exhibition deleted successfully");
+                          } else {
+                            AppToast.error(
+                              context,
+                              ref.read(addExhibitionViewModelProvider).errorMessage ??
+                                  "Failed to delete exhibition",
                             );
                           }
                         },

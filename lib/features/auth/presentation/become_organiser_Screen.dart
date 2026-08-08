@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_sm_practise/core/theme/app_colors.dart';
+import 'package:riverpod_sm_practise/core/widgets/app_toast.dart';
 import 'package:riverpod_sm_practise/features/auth/viewmodel/login_viewmodel.dart';
 import 'package:riverpod_sm_practise/features/auth/viewmodel/organiser_viewmodel.dart';
 
@@ -235,12 +236,9 @@ class _RoleSelectionBottomSheetState extends ConsumerState<RoleSelectionBottomSh
 
                       } else {
 
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text(
-                              ref.read(organiserViewModelProvider,).error ?? "Unable to update role",
-                            ),
-                          ),
+                        AppToast.error(
+                          context,
+                          ref.read(organiserViewModelProvider,).error ?? "Unable to update role",
                         );
 
                       }

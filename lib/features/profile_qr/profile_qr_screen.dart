@@ -15,6 +15,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:riverpod_sm_practise/core/theme/app_colors.dart';
+import 'package:riverpod_sm_practise/core/widgets/app_toast.dart';
 import 'package:riverpod_sm_practise/features/auth/model/user_model.dart';
 import 'package:riverpod_sm_practise/features/auth/viewmodel/login_viewmodel.dart';
 import 'package:riverpod_sm_practise/features/profile_qr/update_qr_profilevm.dart';
@@ -101,20 +102,10 @@ class _ProfileQRScreenState extends ConsumerState<ProfileQRScreen> {
 
     if (!mounted) return;
     if (success) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: const Text('Profile updated successfully ✓'),
-        backgroundColor: context.appTheme.primaryLight,
-        behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.r)),
-      ));
+      AppToast.success(context, 'Profile updated successfully');
     } else {
       final err = ref.read(updateProfileViewModelProvider).error ?? 'Update failed.';
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text(err),
-        backgroundColor: const Color(0xFFD94F4F),
-        behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.r)),
-      ));
+      AppToast.error(context, err);
     }
   }
 

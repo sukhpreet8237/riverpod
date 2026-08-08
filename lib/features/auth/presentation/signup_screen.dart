@@ -11,6 +11,7 @@ import 'package:riverpod_sm_practise/core/widgets/app_search_dropdown.dart';
 import 'package:riverpod_sm_practise/features/auth/model/location_model.dart';
 import 'package:riverpod_sm_practise/features/auth/viewmodel/location_viewmodel.dart';
 import '../../../core/widgets/app_text_field.dart';
+import '../../../core/widgets/app_toast.dart';
 import '../../../core/widgets/primary_button.dart';
 import '../../../core/theme/app_colors.dart';
 import '../viewmodel/signup_viewmodel.dart';
@@ -246,16 +247,7 @@ class SignUpScreen extends ConsumerWidget {
 
                       } else {
 
-                        ScaffoldMessenger.of(context)
-                            .showSnackBar(
-                          SnackBar(
-                            content: Text(
-                              state.errorMessage ??
-                                  "Signup failed",
-                            ),
-                            backgroundColor: Colors.red,
-                          ),
-                        );
+                        AppToast.error(context, state.errorMessage ?? "Signup failed");
                       }
                     },
                   ),

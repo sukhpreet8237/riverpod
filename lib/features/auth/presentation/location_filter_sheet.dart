@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/all_exhibitin_enm.dart';
+import '../../../core/widgets/app_toast.dart';
 import '../model/location_model.dart';
 import '../viewmodel/location_viewmodel.dart';
 import '../viewmodel/exhibition_viewmodel.dart';
@@ -131,17 +132,7 @@ class LocationFilterSheet extends ConsumerWidget {
                       if (locationState.selectedCountry == null ||
                           locationState.selectedState == null ||
                           locationState.selectedCity == null) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content:
-                            const Text("Please select all location fields"),
-                            backgroundColor: theme.primary,
-                            behavior: SnackBarBehavior.floating,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10.r),
-                            ),
-                          ),
-                        );
+                        AppToast.error(context, "Please select all location fields");
                         return;
                       }
 

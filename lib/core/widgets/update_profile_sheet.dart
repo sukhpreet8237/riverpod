@@ -14,6 +14,7 @@ import 'package:riverpod_sm_practise/core/theme/app_colors.dart';
 import 'package:riverpod_sm_practise/core/widgets/profile_widgets.dart';
 import 'package:riverpod_sm_practise/features/auth/model/user_model.dart';
 import 'package:riverpod_sm_practise/features/auth/viewmodel/profile_viewmodel.dart';
+import 'app_toast.dart';
 
 class UpdateProfileSheet extends ConsumerStatefulWidget {
   final UserModel user;
@@ -36,6 +37,7 @@ class _UpdateProfileSheetState extends ConsumerState<UpdateProfileSheet> {
 
   String? _nameError;
   String? _emailError;
+  String? _phoneError;
   bool _isLoading = false;
 
   @override
@@ -67,8 +69,18 @@ class _UpdateProfileSheetState extends ConsumerState<UpdateProfileSheet> {
       } else {
         _emailError = null;
       }
+
+      // Phone stays optional — only validate the format if something was entered.
+      final phone = _phoneCtrl.text.trim();
+      if (phone.isEmpty) {
+        _phoneError = null;
+      } else if (!RegExp(r'^[0-9+\-\s]{10,15}$').hasMatch(phone)) {
+        _phoneError = 'Enter a valid phone number';
+      } else {
+        _phoneError = null;
+      }
     });
-    return _nameError == null && _emailError == null;
+    return _nameError == null && _emailError == null && _phoneError == null;
   }
 
   Future<void> _submit() async {
@@ -90,25 +102,11 @@ class _UpdateProfileSheetState extends ConsumerState<UpdateProfileSheet> {
 
     if (success) {
       Navigator.pop(context);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: const Text('Profile updated successfully ✓'),
-          backgroundColor: context.appTheme.primaryLight,
-          behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.r)),
-        ),
-      );
+      AppToast.success(context, 'Profile updated successfully');
     } else {
       // ✅ FIX: Show error snackbar when API fails
       final errMsg = widget.viewModel.state.profileError ?? 'Update failed. Please try again.';
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(errMsg),
-          backgroundColor: const Color(0xFFD94F4F),
-          behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.r)),
-        ),
-      );
+      AppToast.error(context, errMsg);
     }
   }
 
@@ -145,6 +143,7 @@ class _UpdateProfileSheetState extends ConsumerState<UpdateProfileSheet> {
           label:        'Phone Number (optional)',
           hint:         'Enter phone number',
           icon:         Icons.phone_outlined,
+          errorText:    _phoneError,
           keyboardType: TextInputType.phone,
         ),
 
