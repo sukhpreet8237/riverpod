@@ -8,6 +8,7 @@ class AuthScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return Scaffold(
       body: Container(
         decoration: BoxDecoration(
@@ -15,9 +16,9 @@ class AuthScaffold extends StatelessWidget {
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              AppThemeColors.background,
-              AppThemeColors.gold.withOpacity(.05),
-              AppThemeColors.background,
+              theme.bg,
+              theme.accentGold.withOpacity(.05),
+              theme.bg,
             ],
           ),
         ),

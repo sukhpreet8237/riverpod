@@ -66,7 +66,7 @@ class _LargeBookmarkButtonState extends ConsumerState<LargeBookmarkButton>
     if (userId == null) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: const Text('Please log in to save exhibitions'),
-        backgroundColor: AppColorsNew.secondary,
+        backgroundColor: context.appTheme.primaryLight,
         behavior: SnackBarBehavior.floating,
         shape:
         RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.r)),
@@ -113,7 +113,7 @@ class _LargeBookmarkButtonState extends ConsumerState<LargeBookmarkButton>
         ],
       ),
       backgroundColor:
-      isSaved ? AppColorsNew.secondary : const Color(0xFF6B6560),
+      isSaved ? context.appTheme.primaryLight : const Color(0xFF6B6560),
       behavior: SnackBarBehavior.floating,
       duration: const Duration(seconds: 2),
       shape:
@@ -123,6 +123,7 @@ class _LargeBookmarkButtonState extends ConsumerState<LargeBookmarkButton>
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     final isSaved =
     ref.watch(wishlistViewModelProvider).isSaved(widget.exhibitionId);
 
@@ -139,25 +140,19 @@ class _LargeBookmarkButtonState extends ConsumerState<LargeBookmarkButton>
           height: 32.w,
           decoration: BoxDecoration(
             // Gold gradient when saved, cream when not
-            gradient: isSaved
-                ? const LinearGradient(
-              colors: [AppColorsNew.gold, AppColorsNew.goldLight],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            )
-                : null,
-            color: isSaved ? null : AppColorsNew.surfaceAlt,
+            gradient: isSaved ? theme.goldGradient : null,
+            color: isSaved ? null : theme.surfaceAlt,
             borderRadius: BorderRadius.circular(8.r),
             border: Border.all(
               color: isSaved
-                  ? AppColorsNew.gold
-                  : AppColorsNew.rule,
+                  ? theme.accentGold
+                  : theme.border,
               width: 1.2,
             ),
             boxShadow: isSaved
                 ? [
               BoxShadow(
-                color: AppColorsNew.gold.withOpacity(0.35),
+                color: theme.accentGold.withOpacity(0.35),
                 blurRadius: 8,
                 offset: const Offset(0, 2),
               ),
@@ -170,7 +165,7 @@ class _LargeBookmarkButtonState extends ConsumerState<LargeBookmarkButton>
                   ? Icons.bookmark_rounded
                   : Icons.bookmark_border_rounded,
               size: 18.sp,
-              color: isSaved ? AppColorsNew.primary : AppColorsNew.textMuted,
+              color: isSaved ? theme.primary : theme.textMuted,
             ),
           ),
         ),
@@ -238,6 +233,7 @@ class _WishlistBookmarkButtonState
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     final isSaved =
     ref.watch(wishlistViewModelProvider).isSaved(widget.exhibitionId);
 
@@ -252,7 +248,7 @@ class _WishlistBookmarkButtonState
           padding: EdgeInsets.all(7.w),
           decoration: BoxDecoration(
             color: isSaved
-                ? AppColorsNew.gold
+                ? theme.accentGold
                 : Colors.white.withOpacity(0.92),
             shape: BoxShape.circle,
             boxShadow: [
@@ -267,8 +263,8 @@ class _WishlistBookmarkButtonState
                 ? Icons.bookmark_rounded
                 : Icons.bookmark_border_rounded,
             color: isSaved
-                ? AppColorsNew.primary
-                : AppColorsNew.textMuted,
+                ? theme.primary
+                : theme.textMuted,
             size: 16.sp,
           ),
         )
@@ -277,8 +273,8 @@ class _WishlistBookmarkButtonState
               ? Icons.bookmark_rounded
               : Icons.bookmark_border_rounded,
           color: isSaved
-              ? AppColorsNew.gold
-              : AppColorsNew.textMuted.withOpacity(0.6),
+              ? theme.accentGold
+              : theme.textMuted.withOpacity(0.6),
           size: 14.sp,
         ),
       ),

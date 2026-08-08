@@ -21,6 +21,7 @@ class SignUpScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final theme = context.appTheme;
     final state = ref.watch(signUpViewModelProvider);
     final viewModel = ref.read(signUpViewModelProvider.notifier);
 
@@ -138,7 +139,7 @@ class SignUpScreen extends ConsumerWidget {
                     style: TextStyle(
                       fontSize: 14.sp,
                       fontWeight: FontWeight.w600,
-                      color: AppThemeColors.textPrimary,
+                      color: theme.textMain,
                     ),
                   ),
 
@@ -146,10 +147,10 @@ class SignUpScreen extends ConsumerWidget {
 
                   Container(
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: theme.surface,
                       borderRadius: BorderRadius.circular(16.r),
                       border: Border.all(
-                        color: AppThemeColors.border,
+                        color: theme.border,
                       ),
                     ),
                     child: DropdownButtonHideUnderline(
@@ -308,7 +309,7 @@ class SignUpScreen extends ConsumerWidget {
                   "Already have an account? Log In",
                   style: TextStyle(
                     fontSize: 14.sp,
-                    color: AppThemeColors.accent,
+                    color: theme.accent,
                     fontWeight: FontWeight.w600,
                   ),
                 ),

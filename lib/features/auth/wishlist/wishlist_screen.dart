@@ -850,6 +850,7 @@ class _WishlistScreenState extends ConsumerState<WishlistScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme       = context.appTheme;
     final state       = ref.watch(wishlistViewModelProvider);
     final exhibitions = state.items.map(_toExhibition).toList();
     print('[WishlistScreen] build() — isLoading=${state.isLoading}, '
@@ -857,7 +858,7 @@ class _WishlistScreenState extends ConsumerState<WishlistScreen> {
         'savedIds.length=${state.savedIds.length}');
 
     return Scaffold(
-      backgroundColor: AppColorsNew.background,
+      backgroundColor: theme.bg,
       body: CustomScrollView(
         physics: const BouncingScrollPhysics(),
         slivers: [
@@ -866,7 +867,7 @@ class _WishlistScreenState extends ConsumerState<WishlistScreen> {
           SliverAppBar(
             expandedHeight:  110.h,
             pinned:          true,
-            backgroundColor: AppColorsNew.primary,
+            backgroundColor: theme.primary,
             automaticallyImplyLeading: false,
             leading: Padding(
               padding: EdgeInsets.all(8.w),
@@ -912,8 +913,8 @@ class _WishlistScreenState extends ConsumerState<WishlistScreen> {
             ],
             flexibleSpace: FlexibleSpaceBar(
               background: Container(
-                decoration: const BoxDecoration(
-                    gradient: AppColorsNew.navyGradient),
+                decoration: BoxDecoration(
+                    gradient: theme.navyGradient),
                 child: SafeArea(
                   child: Align(
                     alignment: Alignment.bottomLeft,
@@ -937,7 +938,7 @@ class _WishlistScreenState extends ConsumerState<WishlistScreen> {
                                 width:  34.w,
                                 height: 2.h,
                                 decoration: BoxDecoration(
-                                  gradient:     AppColorsNew.goldGradient,
+                                  gradient:     theme.goldGradient,
                                   borderRadius: BorderRadius.circular(1),
                                 ),
                               ),
@@ -949,7 +950,7 @@ class _WishlistScreenState extends ConsumerState<WishlistScreen> {
                               padding: EdgeInsets.symmetric(
                                   horizontal: 12.w, vertical: 6.h),
                               decoration: BoxDecoration(
-                                color:        AppColorsNew.gold,
+                                color:        theme.accentGold,
                                 borderRadius: BorderRadius.circular(20.r),
                               ),
                               child: Text(
@@ -957,7 +958,7 @@ class _WishlistScreenState extends ConsumerState<WishlistScreen> {
                                 style: TextStyle(
                                   fontSize:    10.sp,
                                   fontWeight:  FontWeight.w800,
-                                  color:       AppColorsNew.primary,
+                                  color:       theme.primary,
                                   letterSpacing: 0.3,
                                 ),
                               ),
@@ -999,17 +1000,17 @@ class _WishlistScreenState extends ConsumerState<WishlistScreen> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Icon(Icons.bookmark_border_rounded,
-                        size: 46, color: AppColorsNew.rule),
+                        size: 46, color: theme.border),
                     SizedBox(height: 12.h),
                     Text('No saved exhibitions',
                         style: TextStyle(
                             fontSize: 16.sp,
-                            color: AppColorsNew.textLight)),
+                            color: theme.textSecondary)),
                     SizedBox(height: 6.h),
                     Text(
                       'Tap the bookmark on any card to save it here.',
                       style: TextStyle(
-                          fontSize: 12.sp, color: AppColorsNew.textMuted),
+                          fontSize: 12.sp, color: theme.textMuted),
                       textAlign: TextAlign.center,
                     ),
                   ],
@@ -1027,13 +1028,13 @@ class _WishlistScreenState extends ConsumerState<WishlistScreen> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Icon(Icons.wifi_off_rounded,
-                          size: 44.sp, color: AppColorsNew.textMuted),
+                          size: 44.sp, color: theme.textMuted),
                       SizedBox(height: 16.h),
                       Text(state.error!,
                           textAlign: TextAlign.center,
                           style: TextStyle(
                               fontSize: 13.sp,
-                              color: AppColorsNew.textLight)),
+                              color: theme.textSecondary)),
                       SizedBox(height: 20.h),
                       GestureDetector(
                         onTap: _fetch,
@@ -1041,10 +1042,7 @@ class _WishlistScreenState extends ConsumerState<WishlistScreen> {
                           padding: EdgeInsets.symmetric(
                               horizontal: 28.w, vertical: 13.h),
                           decoration: BoxDecoration(
-                            gradient: const LinearGradient(colors: [
-                              AppColorsNew.primary,
-                              AppColorsNew.secondary,
-                            ]),
+                            gradient: theme.navyGradient,
                             borderRadius: BorderRadius.circular(12.r),
                           ),
                           child: Text('Retry',
@@ -1128,11 +1126,12 @@ class _ShimmerCardState extends State<_ShimmerCard>
   Widget build(BuildContext context) => AnimatedBuilder(
     animation: _ctrl,
     builder: (_, __) {
+      final theme = context.appTheme;
       final g = LinearGradient(
         colors: [
-          AppColorsNew.border,
-          AppColorsNew.surfaceAlt,
-          AppColorsNew.border,
+          theme.border,
+          theme.surfaceAlt,
+          theme.border,
         ],
         stops: [
           (_ctrl.value - 0.3).clamp(0.0, 1.0),

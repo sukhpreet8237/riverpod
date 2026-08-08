@@ -489,12 +489,13 @@ class AppSideDrawer extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
 
+    final theme = context.appTheme;
     final loginState = ref.watch(loginViewModelProvider);
 
     final role = loginState.user?.role ?? "visitor";
 
     return Drawer(
-      backgroundColor: AppThemeColors.background,
+      backgroundColor: theme.bg,
       elevation: 0,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.horizontal(right: Radius.circular(28)),
@@ -674,7 +675,7 @@ class AppSideDrawer extends ConsumerWidget {
                     'Version 1.0.0',
                     style: TextStyle(
                       fontSize: 10.sp,
-                      color: AppThemeColors.textSecondary,
+                      color: theme.textSecondary,
                       letterSpacing: 0.8,
                     ),
                   ),
@@ -692,10 +693,11 @@ class AppSideDrawer extends ConsumerWidget {
 class _DrawerHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        gradient: AppThemeColors.navyGradient,
+        gradient: theme.navyGradient,
         borderRadius: const BorderRadius.only(
           bottomLeft: Radius.circular(24),
           bottomRight: Radius.circular(24),
@@ -718,12 +720,12 @@ class _DrawerHeader extends StatelessWidget {
                     shape: BoxShape.circle,
                     color: Colors.white.withOpacity(.08),
                     border: Border.all(
-                      color: AppThemeColors.gold,
+                      color: theme.accentGold,
                       width: 1.5,
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: AppThemeColors.gold.withOpacity(.20),
+                        color: theme.accentGold.withOpacity(.20),
                         blurRadius: 30,
                         spreadRadius: 2,
                       ),
@@ -746,7 +748,7 @@ class _DrawerHeader extends StatelessWidget {
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [
-                      AppThemeColors.gold.withOpacity(0.6),
+                      theme.accentGold.withOpacity(0.6),
                       Colors.transparent,
                     ],
                   ),
@@ -764,14 +766,14 @@ class _DrawerHeader extends StatelessWidget {
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
                         colors: [
-                          AppThemeColors.gold.withOpacity(0.3),
-                          AppThemeColors.gold.withOpacity(0.1),
+                          theme.accentGold.withOpacity(0.3),
+                          theme.accentGold.withOpacity(0.1),
                         ],
                       ),
                       shape: BoxShape.circle,
                     ),
                     child: Icon(Icons.person_outline,
-                        color: AppThemeColors.gold, size: 16.sp),
+                        color: theme.accentGold, size: 16.sp),
                   ),
                   SizedBox(width: 10.w),
                   Column(
@@ -812,6 +814,7 @@ class _SectionLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return Padding(
       padding: EdgeInsets.fromLTRB(4.w, 10.h, 0, 8.h),
       child: Row(
@@ -820,7 +823,7 @@ class _SectionLabel extends StatelessWidget {
             width: 14.w,
             height: 1.5,
             decoration: BoxDecoration(
-              gradient: AppThemeColors.goldGradient,
+              gradient: theme.goldGradient,
               borderRadius: BorderRadius.circular(1),
             ),
           ),
@@ -830,7 +833,7 @@ class _SectionLabel extends StatelessWidget {
             style: TextStyle(
               fontSize: 9.sp,
               fontWeight: FontWeight.w800,
-              color: AppThemeColors.textSecondary,
+              color: theme.textSecondary,
               letterSpacing: 1.4,
             ),
           ),
@@ -844,19 +847,20 @@ class _SectionLabel extends StatelessWidget {
 class _OrnamentDivider extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 10.h),
       child: Row(
         children: [
-          Expanded(child: Divider(color: AppThemeColors.border, height: 1)),
+          Expanded(child: Divider(color: theme.border, height: 1)),
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 10.w),
             child: Text(
               '✦',
-              style: TextStyle(color: AppThemeColors.gold, fontSize: 9.sp),
+              style: TextStyle(color: theme.accentGold, fontSize: 9.sp),
             ),
           ),
-          Expanded(child: Divider(color: AppThemeColors.border, height: 1)),
+          Expanded(child: Divider(color: theme.border, height: 1)),
         ],
       ),
     );
@@ -877,6 +881,7 @@ class _DrawerTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return Padding(
       padding: EdgeInsets.only(bottom: 4.h),
       child: Material(
@@ -884,8 +889,8 @@ class _DrawerTile extends StatelessWidget {
         child: InkWell(
           borderRadius: BorderRadius.circular(12.r),
           onTap: onTap,
-          splashColor: AppThemeColors.primary.withOpacity(0.06),
-          highlightColor: AppThemeColors.primary.withOpacity(0.04),
+          splashColor: theme.primary.withOpacity(0.06),
+          highlightColor: theme.primary.withOpacity(0.04),
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 9.h),
             child: Row(
@@ -895,14 +900,14 @@ class _DrawerTile extends StatelessWidget {
                   width: 36,
                   height: 36,
                   decoration: BoxDecoration(
-                    color: AppThemeColors.primary.withOpacity(0.07),
+                    color: theme.primary.withOpacity(0.07),
                     borderRadius: BorderRadius.circular(10.r),
                     border: Border.all(
-                      color: AppThemeColors.primary.withOpacity(0.10),
+                      color: theme.primary.withOpacity(0.10),
                       width: 1,
                     ),
                   ),
-                  child: Icon(icon, size: 17, color: AppThemeColors.primary),
+                  child: Icon(icon, size: 17, color: theme.primary),
                 ),
                 SizedBox(width: 13.w),
                 Expanded(
@@ -911,7 +916,7 @@ class _DrawerTile extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 13.sp,
                       fontWeight: FontWeight.w600,
-                      color: AppThemeColors.textPrimary,
+                      color: theme.textMain,
                       letterSpacing: 0.1,
                     ),
                   ),
@@ -919,7 +924,7 @@ class _DrawerTile extends StatelessWidget {
                 Icon(
                   Icons.chevron_right_rounded,
                   size: 16,
-                  color: AppThemeColors.border,
+                  color: theme.border,
                 ),
               ],
             ),

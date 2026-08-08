@@ -223,20 +223,21 @@ class ProfileScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final theme      = context.appTheme;
     final state      = ref.watch(profileViewModelProvider(user));
     final viewModel  = ref.read(profileViewModelProvider(user).notifier);
     final loginState = ref.watch(loginViewModelProvider);
     final loginVM    = ref.read(loginViewModelProvider.notifier);
 
     return Scaffold(
-      backgroundColor: AppColorsNew.background,
+      backgroundColor: theme.bg,
       body: CustomScrollView(
         slivers: [
           SliverAppBar(
             expandedHeight:  280.h,
             pinned:          true,
             elevation:       0,
-            backgroundColor: AppColorsNew.primary,
+            backgroundColor: theme.primary,
             leading: IconButton(
               icon: const Icon(Icons.arrow_back_ios_new_rounded,
                   color: Colors.white, size: 20),
@@ -250,7 +251,7 @@ class ProfileScreen extends ConsumerWidget {
               child: Container(
                 height: 22.h,
                 decoration: BoxDecoration(
-                  color: AppColorsNew.background,
+                  color: theme.bg,
                   borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
                 ),
               ),
@@ -316,21 +317,22 @@ class ProfileScreen extends ConsumerWidget {
   }
 
   Future<void> _handleLogout(BuildContext context, LoginViewModel loginVM) async {
+    final theme = context.appTheme;
     // Step 1: Confirm with user
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: AppColorsNew.surface,
+        backgroundColor: theme.surface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20.r)),
         title: Text('Logout',
-            style: TextStyle(fontSize: 18.sp, color: AppColorsNew.dark, fontWeight: FontWeight.w800)),
+            style: TextStyle(fontSize: 18.sp, color: theme.textMain, fontWeight: FontWeight.w800)),
         content: Text('Are you sure you want to logout?',
-            style: TextStyle(fontSize: 14.sp, color: AppColorsNew.textLight)),
+            style: TextStyle(fontSize: 14.sp, color: theme.textSecondary)),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
             child: Text('Cancel',
-                style: TextStyle(color: AppColorsNew.textLight, fontWeight: FontWeight.w600)),
+                style: TextStyle(color: theme.textSecondary, fontWeight: FontWeight.w600)),
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
@@ -384,7 +386,7 @@ class _LogoutButton extends StatelessWidget {
       width: double.infinity,
       padding: EdgeInsets.symmetric(vertical: 16.h),
       decoration: BoxDecoration(
-        color: AppColorsNew.surface,
+        color: context.appTheme.surface,
         borderRadius: BorderRadius.circular(16.r),
         border: Border.all(color: const Color(0xFFFFE0E0)),
       ),

@@ -85,6 +85,7 @@ class PrimaryButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return AnimatedContainer(
       duration: const Duration(milliseconds: 250),
       width: double.infinity,
@@ -92,15 +93,10 @@ class PrimaryButton extends StatelessWidget {
       child: DecoratedBox(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(18),
-          gradient: const LinearGradient(
-            colors: [
-              AppThemeColors.primary,
-              AppThemeColors.primaryLight,
-            ],
-          ),
+          gradient: theme.navyGradient,
           boxShadow: [
             BoxShadow(
-              color: AppThemeColors.primary.withOpacity(.18),
+              color: theme.primary.withOpacity(.18),
               blurRadius: 20,
               offset: const Offset(0, 8),
             ),

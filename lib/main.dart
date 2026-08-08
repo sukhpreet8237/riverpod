@@ -28,6 +28,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:riverpod_sm_practise/core/app_routers.dart';
+import 'package:riverpod_sm_practise/core/theme/app_colors.dart';
 
 
 Future<void> main() async {
@@ -54,6 +55,19 @@ class MyApp extends ConsumerWidget {
       builder: (context, child) {
         return MaterialApp.router(
           debugShowCheckedModeBanner: false,
+          theme: ThemeData(
+            useMaterial3: true,
+            brightness: Brightness.light,
+            scaffoldBackgroundColor: const AppTheme(false).bg,
+            extensions: const [AppTheme(false)],
+          ),
+          darkTheme: ThemeData(
+            useMaterial3: true,
+            brightness: Brightness.dark,
+            scaffoldBackgroundColor: const AppTheme(true).bg,
+            extensions: const [AppTheme(true)],
+          ),
+          themeMode: ThemeMode.system,
           routerConfig: appRouter,
         );
       },

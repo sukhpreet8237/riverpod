@@ -345,10 +345,10 @@ class DiscoveryChips extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final chips = [
-      (Icons.business_center_rounded, 'Trade shows', AppThemeColors.primary, true, null),
-      (Icons.calendar_month_rounded, 'This week', AppThemeColors.accent, false,
+      (Icons.business_center_rounded, 'Trade shows', theme.primary, true, null),
+      (Icons.calendar_month_rounded, 'This week', theme.accent, false,
           () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ThisWeekScreen()))),
-      (Icons.calendar_view_month_rounded, 'Monthly', AppThemeColors.sage, false,
+      (Icons.calendar_view_month_rounded, 'Monthly', theme.sage, false,
           () => Navigator.push(context, MaterialPageRoute(builder: (_) => const MonthlyExhibitionsScreen()))),
     ];
     return SizedBox(

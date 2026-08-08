@@ -56,9 +56,10 @@ class AppColorsNew {
   );
 }
 
-// ── Explore screen theme — the single source of truth for the
-// Explore/exhibition dashboard split out of explore_widgets/ ────
-class AppTheme {
+// ── App-wide theme — single source of truth for every screen's colors.
+// Registered as a ThemeExtension on MaterialApp (see main.dart) so any
+// widget can reach it via `context.appTheme` instead of a static class. ────
+class AppTheme extends ThemeExtension<AppTheme> {
   final bool isDark;
   const AppTheme(this.isDark);
 
@@ -66,6 +67,7 @@ class AppTheme {
   Color get bg => isDark ? const Color(0xFF0F0F0F) : AppThemeColors.background;
   Color get surface => isDark ? const Color(0xFF181818) : Colors.white;
   Color get surfaceElevated => isDark ? const Color(0xFF202020) : Colors.white;
+  Color get surfaceAlt => isDark ? const Color(0xFF202020) : const Color(0xFFEDE8DF);
   Color get cardBg => isDark ? const Color(0xFF1C1C1C) : Colors.white;
 
   // Brand
@@ -86,6 +88,40 @@ class AppTheme {
   Color get divider => isDark ? const Color(0xFF242424) : const Color(0xFFF2EFE9);
   Color get shadow => isDark ? Colors.black.withOpacity(.5) : AppThemeColors.primary.withOpacity(.06);
   Color get shadowMd => isDark ? Colors.black.withOpacity(.65) : AppThemeColors.primary.withOpacity(.10);
+
+  // Brand gradients — constant across brightness (fixed-color surfaces,
+  // e.g. hero banners/buttons), just centralised here as a single source.
+  LinearGradient get navyGradient => LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: [primary, primaryLight],
+      );
+  LinearGradient get goldGradient =>
+      LinearGradient(colors: [accentGold, accentGoldLight]);
+  LinearGradient get heroOverlay => LinearGradient(
+        colors: [
+          primary.withOpacity(.94),
+          primary.withOpacity(.53),
+          primary.withOpacity(.10),
+        ],
+        begin: Alignment.bottomCenter,
+        end: Alignment.topCenter,
+        stops: const [0.0, 0.5, 1.0],
+      );
+
+  @override
+  AppTheme copyWith({bool? isDark}) => AppTheme(isDark ?? this.isDark);
+
+  @override
+  AppTheme lerp(ThemeExtension<AppTheme>? other, double t) {
+    if (other is! AppTheme) return this;
+    return t < 0.5 ? this : other;
+  }
+}
+
+/// Reach the app's active [AppTheme] from anywhere: `context.appTheme`.
+extension AppThemeX on BuildContext {
+  AppTheme get appTheme => Theme.of(this).extension<AppTheme>()!;
 }
 
 class AppThemeColors {

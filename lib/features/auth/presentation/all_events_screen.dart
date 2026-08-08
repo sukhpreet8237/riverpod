@@ -151,8 +151,9 @@ class _AllEventsScreenState extends ConsumerState<AllEventsScreen> {
     // the full match set — the server-side total doesn't apply to it.
     if (_isSearching) totalCount = events.length;
 
+    final theme = context.appTheme;
     return Scaffold(
-      backgroundColor: AppThemeColors.background,
+      backgroundColor: theme.bg,
 
       body: CustomScrollView(
         controller: _scrollController,
@@ -166,19 +167,12 @@ class _AllEventsScreenState extends ConsumerState<AllEventsScreen> {
             pinned: true,
             elevation: 0,
             automaticallyImplyLeading: false,
-            backgroundColor: AppThemeColors.primary,
+            backgroundColor: theme.primary,
 
             flexibleSpace: FlexibleSpaceBar(
               background: Container(
-                decoration: const BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: [
-                      AppThemeColors.primary,
-                      AppThemeColors.primaryLight,
-                    ],
-                  ),
+                decoration: BoxDecoration(
+                  gradient: theme.navyGradient,
                 ),
 
                 child: SafeArea(
@@ -336,7 +330,7 @@ class _AllEventsScreenState extends ConsumerState<AllEventsScreen> {
                       Icons.event_busy_outlined,
                       size: 60.sp,
                       color:
-                      AppThemeColors.textSecondary,
+                      theme.textSecondary,
                     ),
 
                     SizedBox(height: 14.h),
@@ -348,7 +342,7 @@ class _AllEventsScreenState extends ConsumerState<AllEventsScreen> {
                         fontWeight:
                         FontWeight.w700,
                         color:
-                        AppThemeColors.textPrimary,
+                        theme.textMain,
                       ),
                     ),
 
@@ -359,7 +353,7 @@ class _AllEventsScreenState extends ConsumerState<AllEventsScreen> {
                       style: TextStyle(
                         fontSize: 13.sp,
                         color:
-                        AppThemeColors.textSecondary,
+                        theme.textSecondary,
                       ),
                     ),
                   ],

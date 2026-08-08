@@ -480,19 +480,20 @@ class ExhibitionDetailScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final theme = context.appTheme;
     final state = ref.watch(exhibitionDetailProvider(exhibitionId));
     final scaffoldKey = GlobalKey<ScaffoldState>();
 
     return Scaffold(
       key: scaffoldKey,
-      backgroundColor: AppThemeColors.background,
+      backgroundColor: theme.bg,
       drawer: state.maybeWhen(
         data: (exhibition) => ExhibitionSideMenu(exhibition: exhibition),
         orElse: () => null,
       ),
       body: state.when(
-        loading: () => _loadingState(),
-        error: (e, _) => _errorState(e),
+        loading: () => _loadingState(theme),
+        error: (e, _) => _errorState(theme, e),
         data: (exhibition) => _DetailBody(
           exhibition: exhibition,
           scaffoldKey: scaffoldKey,
@@ -501,9 +502,9 @@ class ExhibitionDetailScreen extends ConsumerWidget {
     );
   }
 
-  Widget _loadingState() {
+  Widget _loadingState(AppTheme theme) {
     return Scaffold(
-      backgroundColor: AppThemeColors.background,
+      backgroundColor: theme.bg,
       body: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -513,7 +514,7 @@ class ExhibitionDetailScreen extends ConsumerWidget {
               height: 36,
               child: CircularProgressIndicator(
                 strokeWidth: 2.5,
-                color: AppThemeColors.gold,
+                color: theme.accentGold,
               ),
             ),
             SizedBox(height: 16.h),
@@ -521,7 +522,7 @@ class ExhibitionDetailScreen extends ConsumerWidget {
               'Loading exhibition…',
               style: TextStyle(
                 fontSize: 13.sp,
-                color: AppThemeColors.textSecondary,
+                color: theme.textSecondary,
                 letterSpacing: 0.3,
               ),
             ),
@@ -531,13 +532,13 @@ class ExhibitionDetailScreen extends ConsumerWidget {
     );
   }
 
-  Widget _errorState(Object err) {
+  Widget _errorState(AppTheme theme, Object err) {
     return Scaffold(
-      backgroundColor: AppThemeColors.background,
+      backgroundColor: theme.bg,
       body: Center(
         child: Text(
           'Error: $err',
-          style: TextStyle(color: AppThemeColors.textSecondary, fontSize: 13.sp),
+          style: TextStyle(color: theme.textSecondary, fontSize: 13.sp),
         ),
       ),
     );
@@ -593,6 +594,7 @@ class _DetailBodyState extends State<_DetailBody> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     final statusBarH = MediaQuery.of(context).padding.top;
 
     return Stack(
@@ -626,7 +628,7 @@ class _DetailBodyState extends State<_DetailBody> {
                       style: TextStyle(
                         fontSize: 13.5.sp,
                         height: 1.75,
-                        color: AppThemeColors.textPrimary,
+                        color: theme.textMain,
                       ),
                     ),
                   ),
@@ -652,7 +654,7 @@ class _DetailBodyState extends State<_DetailBody> {
                         style: TextStyle(
                           fontSize: 13.5.sp,
                           height: 1.75,
-                          color: AppThemeColors.textPrimary,
+                          color: theme.textMain,
                         ),
                       ),
                     ),
@@ -670,7 +672,7 @@ class _DetailBodyState extends State<_DetailBody> {
                         style: TextStyle(
                           fontSize: 13.5.sp,
                           height: 1.75,
-                          color: AppThemeColors.textPrimary,
+                          color: theme.textMain,
                         ),
                       ),
                     ),
@@ -732,6 +734,7 @@ class _FloatingTopBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return Positioned(
       top: 0,
       left: 0,
@@ -742,8 +745,8 @@ class _FloatingTopBar extends StatelessWidget {
           gradient: scrollOpacity > 0.05
               ? LinearGradient(
             colors: [
-              AppThemeColors.primary.withOpacity(scrollOpacity),
-              AppThemeColors.accent.withOpacity(scrollOpacity),
+              theme.primary.withOpacity(scrollOpacity),
+              theme.accent.withOpacity(scrollOpacity),
             ],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
@@ -752,7 +755,7 @@ class _FloatingTopBar extends StatelessWidget {
           boxShadow: scrollOpacity > 0.6
               ? [
             BoxShadow(
-              color: AppThemeColors.primary.withOpacity(0.25),
+              color: theme.primary.withOpacity(0.25),
               blurRadius: 12,
               offset: const Offset(0, 4),
             )
@@ -873,6 +876,7 @@ class _HeroSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     final screenHeight = MediaQuery.of(context).size.height;
     final now = DateTime.now();
     final status = now.isBefore(exhibition.startingDate)
@@ -883,8 +887,8 @@ class _HeroSection extends StatelessWidget {
     final statusColor = status == 'Live Now'
         ? const Color(0xFF18A974)
         : status == 'Upcoming'
-        ? AppThemeColors.accent
-        : AppThemeColors.textSecondary;
+        ? theme.accent
+        : theme.textSecondary;
 
     return SizedBox(
       height: screenHeight * 0.42, // ✅ 42% of screen height — responsive
@@ -923,8 +927,8 @@ class _HeroSection extends StatelessWidget {
             right: 0,
             child: Container(
               height: 3,
-              decoration: const BoxDecoration(
-                gradient: AppThemeColors.goldGradient,
+              decoration: BoxDecoration(
+                gradient: theme.goldGradient,
               ),
             ),
           ),
@@ -996,8 +1000,8 @@ class _HeroSection extends StatelessWidget {
                 // Venue row
                 Row(
                   children: [
-                    const Icon(Icons.location_on_rounded,
-                        size: 13, color: AppThemeColors.gold),
+                    Icon(Icons.location_on_rounded,
+                        size: 13, color: theme.accentGold),
                     const SizedBox(width: 4),
                     Expanded(
                       child: Text(
@@ -1077,6 +1081,7 @@ class _InfoChipsRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     final start = DateFormat('MMM d').format(exhibition.startingDate);
     final end   = DateFormat('MMM d, y').format(exhibition.endingDate);
 
@@ -1087,13 +1092,13 @@ class _InfoChipsRow extends StatelessWidget {
           _Chip(
             icon: Icons.calendar_today_rounded,
             label: '$start – $end',
-            color: AppThemeColors.accent,
+            color: theme.accent,
           ),
           SizedBox(width: 10.w),
           _Chip(
             icon: Icons.location_on_outlined,
             label: exhibition.venue ?? 'TBC',
-            color: AppThemeColors.gold,
+            color: theme.accentGold,
             maxWidth: 130.w,
           ),
         ],
@@ -1157,12 +1162,13 @@ class _DetailCards extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 16.w),
       child: Column(
         children: [
           _DetailCard(
-            accentColor: AppThemeColors.accent,
+            accentColor: theme.accent,
             icon: Icons.calendar_month_rounded,
             title: 'Dates',
             value:
@@ -1172,7 +1178,7 @@ class _DetailCards extends StatelessWidget {
           ),
           SizedBox(height: 10.h),
           _DetailCard(
-            accentColor: AppThemeColors.gold,
+            accentColor: theme.accentGold,
             icon: Icons.location_on_rounded,
             title: 'Venue',
             value:
@@ -1199,11 +1205,12 @@ class _DetailCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: theme.surface,
         borderRadius: BorderRadius.circular(14.r),
-        border: Border.all(color: AppThemeColors.border, width: 1),
+        border: Border.all(color: theme.border, width: 1),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.04),
@@ -1250,7 +1257,7 @@ class _DetailCard extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 10.sp,
                       fontWeight: FontWeight.w600,
-                      color: AppThemeColors.textSecondary,
+                      color: theme.textSecondary,
                       letterSpacing: 0.5,
                     ),
                   ),
@@ -1260,7 +1267,7 @@ class _DetailCard extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 12.5.sp,
                       fontWeight: FontWeight.w600,
-                      color: AppThemeColors.textPrimary,
+                      color: theme.textMain,
                       height: 1.4,
                     ),
                   ),
@@ -1291,6 +1298,7 @@ class _SectionBlock extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 16.w),
       child: Column(
@@ -1303,7 +1311,7 @@ class _SectionBlock extends StatelessWidget {
                 width: 32,
                 height: 32,
                 decoration: BoxDecoration(
-                  gradient: AppThemeColors.navyGradient,
+                  gradient: theme.navyGradient,
                   borderRadius: BorderRadius.circular(9.r),
                 ),
                 child: Icon(icon, color: Colors.white, size: 15),
@@ -1314,7 +1322,7 @@ class _SectionBlock extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 16.sp,
                   fontWeight: FontWeight.w700,
-                  color: AppThemeColors.primary,
+                  color: theme.primary,
                 ),
               ),
               SizedBox(width: 10.w),
@@ -1322,8 +1330,8 @@ class _SectionBlock extends StatelessWidget {
               Expanded(
                 child: Container(
                   height: 1,
-                  decoration: const BoxDecoration(
-                    gradient: AppThemeColors.goldGradient,
+                  decoration: BoxDecoration(
+                    gradient: theme.goldGradient,
                   ),
                 ),
               ),

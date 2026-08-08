@@ -19,6 +19,7 @@ class LoginScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final theme = context.appTheme;
     final state = ref.watch(loginViewModelProvider);
     final viewModel = ref.read(loginViewModelProvider.notifier);
 
@@ -74,7 +75,7 @@ class LoginScreen extends ConsumerWidget {
                             "Forgot Password?",
                             style: TextStyle(
                               fontSize: 13.sp,
-                              color: AppColors.secondary,
+                              color: theme.primaryLight,
                               fontWeight: FontWeight.w600,
                             )
                           ),
@@ -132,7 +133,7 @@ class LoginScreen extends ConsumerWidget {
                  children: [
                    Expanded(
                      child: Divider(
-                       color: AppColors.textLight.withOpacity(0.3),
+                       color: theme.textSecondary.withOpacity(0.3),
                        thickness: 1,
                      ),
                    ),
@@ -143,14 +144,14 @@ class LoginScreen extends ConsumerWidget {
                        "or",
                        style: TextStyle(
                          fontSize: 13.sp,
-                         color: AppColors.textLight,
+                         color: theme.textSecondary,
                        ),
                      )
                    ),
                    Expanded(
                      child: Divider(
 
-                         color: AppColors.textLight.withOpacity(0.3),
+                         color: theme.textSecondary.withOpacity(0.3),
                          thickness: 1,
                        ),
                      ),
@@ -168,7 +169,7 @@ class LoginScreen extends ConsumerWidget {
                    child: RichText(text: TextSpan(
                      style: TextStyle(
                        fontSize: 14.sp,
-                       color: AppColors.textLight,
+                       color: theme.textSecondary,
                      ),
                      children: [
                        const TextSpan(
@@ -177,7 +178,7 @@ class LoginScreen extends ConsumerWidget {
                        TextSpan(
                          text: "Sign Up",
                          style: TextStyle(
-                           color: AppColors.primary,
+                           color: theme.primary,
                            fontWeight: FontWeight.w600,
                          ),
                        ),

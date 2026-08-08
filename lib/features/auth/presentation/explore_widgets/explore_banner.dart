@@ -207,16 +207,16 @@ class BannerTextSection extends StatelessWidget {
         Container(
           padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
           decoration: BoxDecoration(
-            color: AppThemeColors.gold.withOpacity(.12),
+            color: theme.accentGold.withOpacity(.12),
             borderRadius: BorderRadius.circular(4.r),
             border: Border.all(
-                color: AppThemeColors.gold.withOpacity(.35), width: .6),
+                color: theme.accentGold.withOpacity(.35), width: .6),
           ),
           child: Text('FEATURED',
               style: TextStyle(
                   fontSize: 7.5.sp,
                   fontWeight: FontWeight.w700,
-                  color: AppThemeColors.gold,
+                  color: theme.accentGold,
                   letterSpacing: 1.1)),
         ),
         SizedBox(height: 8.h),
@@ -314,9 +314,9 @@ class CounterRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final items = [
-      (Icons.bolt_rounded, ongoingCount, 'Ongoing', AppThemeColors.accent, 'Live now'),
-      (Icons.upcoming_rounded, upcomingCount, 'Upcoming', AppThemeColors.sage, 'Coming soon'),
-      (Icons.history_rounded, previousCount, 'Previous', AppThemeColors.gold, 'Past events'),
+      (Icons.bolt_rounded, ongoingCount, 'Ongoing', theme.accent, 'Live now'),
+      (Icons.upcoming_rounded, upcomingCount, 'Upcoming', theme.sage, 'Coming soon'),
+      (Icons.history_rounded, previousCount, 'Previous', theme.accentGold, 'Past events'),
     ];
 
     return Padding(
@@ -324,11 +324,11 @@ class CounterRow extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.fromLTRB(14.w, 14.h, 14.w, 14.h),
         decoration: BoxDecoration(
-          color: AppThemeColors.primary,
+          color: theme.primary,
           borderRadius: BorderRadius.circular(18.r),
           boxShadow: [
             BoxShadow(
-                color: AppThemeColors.primary.withOpacity(.18),
+                color: theme.primary.withOpacity(.18),
                 blurRadius: 18,
                 offset: const Offset(0, 7))
           ],
@@ -341,7 +341,7 @@ class CounterRow extends StatelessWidget {
                 width: 4.w,
                 height: 4.w,
                 decoration: BoxDecoration(
-                    color: AppThemeColors.gold, shape: BoxShape.circle),
+                    color: theme.accentGold, shape: BoxShape.circle),
               ),
               SizedBox(width: 6.w),
               Text('EXHIBITION INSIGHTS',
@@ -349,7 +349,7 @@ class CounterRow extends StatelessWidget {
                       fontSize: 8.sp,
                       fontWeight: FontWeight.w700,
                       letterSpacing: 1.2,
-                      color: AppThemeColors.gold)),
+                      color: theme.accentGold)),
             ]),
             SizedBox(height: 12.h),
             Row(

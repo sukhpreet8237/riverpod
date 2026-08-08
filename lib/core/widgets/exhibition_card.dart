@@ -198,6 +198,7 @@ class ExhibitionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     final imageUrl = event.exhibitionUrl ?? '';
     final title = event.exhibitionName ?? 'Untitled Exhibition';
 
@@ -216,7 +217,7 @@ class ExhibitionCard extends StatelessWidget {
       child: Container(
         width: 180.w,
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: theme.surface,
           borderRadius: BorderRadius.circular(20),
           boxShadow: [
             BoxShadow(
@@ -251,8 +252,8 @@ class ExhibitionCard extends StatelessWidget {
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
                           colors: [
-                            AppColors.primary.withOpacity(0.6),
-                            AppColors.secondary.withOpacity(0.6),
+                            theme.primary.withOpacity(0.6),
+                            theme.primaryLight.withOpacity(0.6),
                           ],
                         ),
                       ),
@@ -272,8 +273,8 @@ class ExhibitionCard extends StatelessWidget {
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                         colors: [
-                          AppColors.primary.withOpacity(0.6),
-                          AppColors.secondary.withOpacity(0.6),
+                          theme.primary.withOpacity(0.6),
+                          theme.primaryLight.withOpacity(0.6),
                         ],
                       ),
                     ),
@@ -290,11 +291,11 @@ class ExhibitionCard extends StatelessWidget {
                       vertical: 6.h,
                     ),
                     decoration: BoxDecoration(
-                      color: _getStatusColor().withOpacity(0.95),
+                      color: _getStatusColor(theme).withOpacity(0.95),
                       borderRadius: BorderRadius.circular(12),
                       boxShadow: [
                         BoxShadow(
-                          color: _getStatusColor().withOpacity(0.3),
+                          color: _getStatusColor(theme).withOpacity(0.3),
                           blurRadius: 8,
                           offset: const Offset(0, 2),
                         ),
@@ -326,7 +327,7 @@ class ExhibitionCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 15.sp,
                         fontWeight: FontWeight.w700,
-                        color: AppColors.textDark,
+                        color: theme.textMain,
                         height: 1.3,
                       ),
                       maxLines: 3,
@@ -340,7 +341,7 @@ class ExhibitionCard extends StatelessWidget {
                         Icon(
                           Icons.calendar_today_rounded,
                           size: 12,
-                          color: AppColors.textLight,
+                          color: theme.textSecondary,
                         ),
                         SizedBox(width: 4.w),
                         Expanded(
@@ -348,7 +349,7 @@ class ExhibitionCard extends StatelessWidget {
                             _formatDate(event.startingDate),
                             style: TextStyle(
                               fontSize: 11.sp,
-                              color: AppColors.textLight,
+                              color: theme.textSecondary,
                               fontWeight: FontWeight.w500,
                             ),
                             maxLines: 1,
@@ -391,17 +392,17 @@ class ExhibitionCard extends StatelessWidget {
     }
   }
 
-  Color _getStatusColor() {
+  Color _getStatusColor(AppTheme theme) {
     final status = _getStatusText();
     switch (status) {
       case 'LIVE':
-        return AppColors.secondary;
+        return theme.accent;
       case 'UPCOMING':
-        return AppColors.primary;
+        return theme.primary;
       case 'ENDED':
-        return AppColors.textLight;
+        return theme.textSecondary;
       default:
-        return AppColors.textLight;
+        return theme.textSecondary;
     }
   }
 

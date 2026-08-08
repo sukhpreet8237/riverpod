@@ -9,17 +9,18 @@ class AuthFormContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return Container(
       padding: EdgeInsets.all(20.w),
       decoration: BoxDecoration(
-        color: AppThemeColors.card,
+        color: theme.surface,
         borderRadius: BorderRadius.circular(28),
         border: Border.all(
-          color: AppThemeColors.border,
+          color: theme.border,
         ),
         boxShadow: [
           BoxShadow(
-            color: AppThemeColors.primary.withOpacity(.05),
+            color: theme.primary.withOpacity(.05),
             blurRadius: 30,
             offset: const Offset(0, 12),
           ),

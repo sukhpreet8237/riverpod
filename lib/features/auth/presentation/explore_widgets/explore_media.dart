@@ -132,7 +132,7 @@ class _PremiumAdvertisementVideoState
                             width: 3.5.w,
                             height: 3.5.w,
                             decoration: BoxDecoration(
-                                color: AppThemeColors.gold,
+                                color: widget.theme.accentGold,
                                 shape: BoxShape.circle),
                           ),
                           SizedBox(width: 4.w),
@@ -154,7 +154,7 @@ class _PremiumAdvertisementVideoState
                         children: [
                           Text('DUBAI EXPO 2026',
                               style: TextStyle(
-                                  color: AppThemeColors.gold,
+                                  color: widget.theme.accentGold,
                                   fontWeight: FontWeight.w700,
                                   letterSpacing: 1.4,
                                   fontSize: 8.5.sp)),

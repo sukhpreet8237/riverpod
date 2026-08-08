@@ -30,7 +30,7 @@ class SectionHeader extends StatelessWidget {
             width: 4.w,
             height: 40.h,
             decoration: BoxDecoration(
-              color: AppThemeColors.gold,
+              color: theme.accentGold,
               borderRadius: BorderRadius.circular(2.r),
             ),
           ),
@@ -519,11 +519,11 @@ class PromoBanner extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.all(20.w),
         decoration: BoxDecoration(
-          color: AppThemeColors.primary,
+          color: theme.primary,
           borderRadius: BorderRadius.circular(18.r),
           boxShadow: [
             BoxShadow(
-                color: AppThemeColors.primary.withOpacity(.2),
+                color: theme.primary.withOpacity(.2),
                 blurRadius: 22,
                 offset: const Offset(0, 8))
           ],
@@ -538,16 +538,16 @@ class PromoBanner extends StatelessWidget {
                     padding: EdgeInsets.symmetric(
                         horizontal: 7.w, vertical: 3.h),
                     decoration: BoxDecoration(
-                        color: AppThemeColors.gold.withOpacity(.14),
+                        color: theme.accentGold.withOpacity(.14),
                         borderRadius: BorderRadius.circular(4.r),
                         border: Border.all(
-                            color: AppThemeColors.gold.withOpacity(.3),
+                            color: theme.accentGold.withOpacity(.3),
                             width: .7)),
                     child: Text('EARLY BIRD',
                         style: TextStyle(
                             fontSize: 7.5.sp,
                             fontWeight: FontWeight.w800,
-                            color: AppThemeColors.gold,
+                            color: theme.accentGold,
                             letterSpacing: 1.4)),
                   ),
                   SizedBox(height: 10.h),
@@ -574,11 +574,11 @@ class PromoBanner extends StatelessWidget {
                               style: TextStyle(
                                   fontSize: 11.sp,
                                   fontWeight: FontWeight.w800,
-                                  color: AppThemeColors.primary,
+                                  color: theme.primary,
                                   letterSpacing: .2)),
                           SizedBox(width: 3.w),
                           Icon(Icons.arrow_forward_ios_rounded,
-                              size: 8, color: AppThemeColors.primary),
+                              size: 8, color: theme.primary),
                         ],
                       ),
                     ),
@@ -609,7 +609,7 @@ class PromoBanner extends StatelessWidget {
                       style: TextStyle(
                           fontSize: 8.sp,
                           fontWeight: FontWeight.w700,
-                          color: AppThemeColors.gold,
+                          color: theme.accentGold,
                           letterSpacing: 1.2)),
                 ],
               ),

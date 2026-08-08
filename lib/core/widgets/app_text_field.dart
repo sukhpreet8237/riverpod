@@ -50,6 +50,7 @@ class _AppTextFieldState extends State<AppTextField> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -58,7 +59,7 @@ class _AppTextFieldState extends State<AppTextField> {
           style: TextStyle(
             fontSize: 14.sp,
             fontWeight: FontWeight.w600,
-            color: AppThemeColors.textPrimary,
+            color: theme.textMain,
           ),
         ),
 
@@ -77,7 +78,7 @@ class _AppTextFieldState extends State<AppTextField> {
               boxShadow: [
                 if (isFocused)
                   BoxShadow(
-                    color: AppThemeColors.gold.withOpacity(.15),
+                    color: theme.accentGold.withOpacity(.15),
                     blurRadius: 15,
                     spreadRadius: 2,
                   ),
@@ -98,19 +99,19 @@ class _AppTextFieldState extends State<AppTextField> {
               obscureText:
               widget.isPassword && !widget.isPasswordVisible,
               onChanged: widget.onChanged,
-              cursorColor: AppThemeColors.primary,
+              cursorColor: theme.primary,
               decoration: InputDecoration(
                 hintText: widget.hint,
                 errorText: widget.errorText,
 
                 filled: true,
-                fillColor: Colors.white,
+                fillColor: theme.surface,
 
                 prefixIcon: Icon(
                   widget.icon,
                   color: isFocused
-                      ? AppThemeColors.accent
-                      : AppThemeColors.primary,
+                      ? theme.accent
+                      : theme.primary,
                 ),
 
                 suffixIcon: widget.suffix ??
@@ -127,15 +128,15 @@ class _AppTextFieldState extends State<AppTextField> {
 
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(16.r),
-                  borderSide: const BorderSide(
-                    color: AppThemeColors.border,
+                  borderSide: BorderSide(
+                    color: theme.border,
                   ),
                 ),
 
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(16.r),
-                  borderSide: const BorderSide(
-                    color: AppThemeColors.gold,
+                  borderSide: BorderSide(
+                    color: theme.accentGold,
                     width: 1.8,
                   ),
                 ),

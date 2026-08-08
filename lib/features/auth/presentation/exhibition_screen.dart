@@ -133,9 +133,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen>
 
   @override
   Widget build(BuildContext context) {
-    final isDark =
-        MediaQuery.of(context).platformBrightness == Brightness.dark;
-    final theme = AppTheme(isDark);
+    final theme = context.appTheme;
 
     final state = ref.watch(exhibitionProvider);
 
@@ -210,7 +208,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen>
                           title: 'Trending Now',
                           subtitle: 'Live exhibitions happening right now',
                           badge: 'LIVE',
-                          badgeColor: AppThemeColors.accent,
+                          badgeColor: theme.accent,
                           events: ongoingDash,
                           theme: theme,
                           onTap: _navigateToDetail,
@@ -235,7 +233,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen>
                           title: 'Upcoming Exhibitions',
                           subtitle: "Don't miss what's coming next",
                           badge: 'UPCOMING',
-                          badgeColor: AppThemeColors.sage,
+                          badgeColor: theme.sage,
                           events: upcomingDash,
                           theme: theme,
                           onTap: _navigateToDetail,
@@ -253,7 +251,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen>
                           title: 'Previously Held',
                           subtitle: 'Exhibitions you might have missed',
                           badge: 'PAST',
-                          badgeColor: AppThemeColors.gold,
+                          badgeColor: theme.accentGold,
                           events: previousDash,
                           theme: theme,
                           onTap: _navigateToDetail,

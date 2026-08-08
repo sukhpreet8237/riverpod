@@ -19,11 +19,11 @@ class WhyExhibitCard extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.all(22.w),
         decoration: BoxDecoration(
-          color: AppThemeColors.primary,
+          color: theme.primary,
           borderRadius: BorderRadius.circular(20.r),
           boxShadow: [
             BoxShadow(
-                color: AppThemeColors.primary.withOpacity(.2),
+                color: theme.primary.withOpacity(.2),
                 blurRadius: 22,
                 offset: const Offset(0, 9))
           ],
@@ -34,16 +34,16 @@ class WhyExhibitCard extends StatelessWidget {
             Container(
               padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
               decoration: BoxDecoration(
-                  color: AppThemeColors.gold.withOpacity(.11),
+                  color: theme.accentGold.withOpacity(.11),
                   borderRadius: BorderRadius.circular(4.r),
                   border: Border.all(
-                      color: AppThemeColors.gold.withOpacity(.28),
+                      color: theme.accentGold.withOpacity(.28),
                       width: .7)),
               child: Text('ABOUT ONEXHIB',
                   style: TextStyle(
                       fontSize: 7.5.sp,
                       fontWeight: FontWeight.w800,
-                      color: AppThemeColors.gold,
+                      color: theme.accentGold,
                       letterSpacing: 1.6)),
             ),
             SizedBox(height: 12.h),
@@ -94,11 +94,11 @@ class WhyExhibitCard extends StatelessWidget {
                         style: TextStyle(
                             fontSize: 11.sp,
                             fontWeight: FontWeight.w700,
-                            color: AppThemeColors.primary,
+                            color: theme.primary,
                             letterSpacing: .2)),
                     SizedBox(width: 4.w),
                     Icon(Icons.arrow_forward_ios_rounded,
-                        size: 8, color: AppThemeColors.primary),
+                        size: 8, color: theme.primary),
                   ],
                 ),
               ),
@@ -266,7 +266,7 @@ class _NavTileState extends State<NavTile>
               width: widget.selected ? 4.w : 0,
               height: widget.selected ? 4.w : 0,
               decoration: BoxDecoration(
-                  color: AppThemeColors.gold, shape: BoxShape.circle),
+                  color: widget.theme.accentGold, shape: BoxShape.circle),
             ),
           ],
         ),

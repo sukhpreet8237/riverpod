@@ -16,6 +16,7 @@ class AuthHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -26,7 +27,7 @@ class AuthHeader extends StatelessWidget {
             child: Icon(
               Icons.arrow_back_ios_new_rounded,
               size: 20,
-              color: AppColors.primary,
+              color: theme.primary,
             ),
           ),
 
@@ -37,7 +38,7 @@ class AuthHeader extends StatelessWidget {
           style: TextStyle(
             fontSize: 32.sp,
             fontWeight: FontWeight.w700,
-            color: AppColors.dark,
+            color: theme.textMain,
             letterSpacing: -0.5,
           ),
         ),
@@ -48,7 +49,7 @@ class AuthHeader extends StatelessWidget {
           subtitle,
           style: TextStyle(
             fontSize: 15.sp,
-            color: AppColors.dark.withOpacity(0.6),
+            color: theme.textMain.withOpacity(0.6),
             height: 1.5,
           ),
         ),
