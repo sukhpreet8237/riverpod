@@ -272,6 +272,7 @@ class MyExhibitionCard extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 13.sp,
                             fontWeight: FontWeight.w600,
+                            color: theme.textMain,
                           ),
                         ),
                       ),
@@ -302,7 +303,7 @@ class MyExhibitionCard extends StatelessWidget {
                           exhibition.exhibitionAddress ?? "",
                           style: TextStyle(
                             fontSize: 13.sp,
-                            color: Colors.grey.shade700,
+                            color: theme.textSecondary,
                             height: 1.5,
                           ),
                         ),

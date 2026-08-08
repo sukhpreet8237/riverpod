@@ -55,8 +55,13 @@ class _RoleSelectionBottomSheetState extends ConsumerState<RoleSelectionBottomSh
       "ORGANISER",
     ];
 
-    return SafeArea(
-      child: Padding(
+    return Container(
+      decoration: BoxDecoration(
+        color: theme.surface,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      child: SafeArea(
+        child: Padding(
         padding: const EdgeInsets.all(24),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -66,7 +71,7 @@ class _RoleSelectionBottomSheetState extends ConsumerState<RoleSelectionBottomSh
               width: 60,
               height: 5,
               decoration: BoxDecoration(
-                color: Colors.grey.shade300,
+                color: theme.border,
                 borderRadius: BorderRadius.circular(30),
               ),
             ),
@@ -86,19 +91,21 @@ class _RoleSelectionBottomSheetState extends ConsumerState<RoleSelectionBottomSh
 
             const SizedBox(height: 18),
 
-            const Text(
+            Text(
               "Change Role",
               style: TextStyle(
                 fontSize: 22,
                 fontWeight: FontWeight.bold,
+                color: theme.textMain,
               ),
             ),
 
             const SizedBox(height: 8),
 
-            const Text(
+            Text(
               "Select the role you want to use.",
               textAlign: TextAlign.center,
+              style: TextStyle(color: theme.textSecondary),
             ),
 
             const SizedBox(height: 25),
@@ -122,8 +129,8 @@ class _RoleSelectionBottomSheetState extends ConsumerState<RoleSelectionBottomSh
                           role.substring(0, 1) + role.substring(1).toLowerCase(),
                           style: TextStyle(
                             color: role.toUpperCase() == currentRole
-                                ? Colors.grey
-                                : Colors.black,
+                                ? theme.textSecondary
+                                : theme.textMain,
                             fontWeight: role.toUpperCase() == currentRole
                                 ? FontWeight.w600
                                 : FontWeight.normal,
@@ -138,14 +145,14 @@ class _RoleSelectionBottomSheetState extends ConsumerState<RoleSelectionBottomSh
                             vertical: 3,
                           ),
                           decoration: BoxDecoration(
-                            color: Colors.green.shade100,
+                            color: theme.sage.withOpacity(.15),
                             borderRadius: BorderRadius.circular(20),
                           ),
-                          child: const Text(
+                          child: Text(
                             "Current",
                             style: TextStyle(
                               fontSize: 11,
-                              color: Colors.green,
+                              color: theme.sage,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
@@ -252,6 +259,7 @@ class _RoleSelectionBottomSheetState extends ConsumerState<RoleSelectionBottomSh
               ],
             ),
           ],
+        ),
         ),
       ),
     );

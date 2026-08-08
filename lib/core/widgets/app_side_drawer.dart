@@ -595,6 +595,7 @@ class AppSideDrawer extends ConsumerWidget {
                     await showModalBottomSheet<String>(
                       context: context,
                       isScrollControlled: true,
+                      backgroundColor: Colors.transparent,
                       builder: (_) =>
                       const RoleSelectionBottomSheet(),
                     );

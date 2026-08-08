@@ -130,6 +130,7 @@ class _Field extends StatelessWidget {
       keyboardType: keyboardType,
       maxLines: maxLines,
       textInputAction: TextInputAction.next,
+      style: TextStyle(color: theme.textMain),
       decoration: InputDecoration(
         labelText: label,
 
@@ -139,7 +140,7 @@ class _Field extends StatelessWidget {
         ),
 
         filled: true,
-        fillColor: Colors.white,
+        fillColor: theme.surface,
 
         contentPadding: EdgeInsets.symmetric(
           horizontal: 18.w,
@@ -191,6 +192,7 @@ class _DateField extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final theme = context.appTheme;
     final vm = ref.read(addExhibitionViewModelProvider.notifier);
 
     return TextFormField(
@@ -204,9 +206,22 @@ class _DateField extends ConsumerWidget {
           isStartDate: isStart,
         );
       },
+      style: TextStyle(color: theme.textMain),
       decoration: InputDecoration(
         labelText: title,
-        suffixIcon: const Icon(Icons.calendar_today),
+        labelStyle: TextStyle(color: theme.textSecondary, fontSize: 14.sp),
+        suffixIcon: Icon(Icons.calendar_today, color: theme.textSecondary),
+        filled: true,
+        fillColor: theme.surface,
+        contentPadding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 16.h),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(16.r),
+          borderSide: BorderSide(color: theme.border),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(16.r),
+          borderSide: BorderSide(color: theme.primary, width: 1.5),
+        ),
       ),
     );
   }

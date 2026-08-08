@@ -61,7 +61,7 @@ class UploadBox extends StatelessWidget {
         duration: const Duration(milliseconds: 250),
         padding: EdgeInsets.all(18.w),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: theme.surface,
           borderRadius: BorderRadius.circular(20.r),
           border: Border.all(color: theme.border),
           boxShadow: [
@@ -98,6 +98,7 @@ class UploadBox extends StatelessWidget {
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 textAlign: TextAlign.center,
+                style: TextStyle(color: theme.textMain),
               ),
 
             ] else if (fileUrl != null && fileUrl!.isNotEmpty) ...[
@@ -113,7 +114,7 @@ class UploadBox extends StatelessWidget {
                     SizedBox(height: 10.h),
                     Text(
                       "PDF File",
-                      style: TextStyle(fontWeight: FontWeight.bold),
+                      style: TextStyle(fontWeight: FontWeight.bold, color: theme.textMain),
                     ),
                   ],
                 )
@@ -129,6 +130,7 @@ class UploadBox extends StatelessWidget {
                       return Icon(
                         Icons.insert_drive_file,
                         size: 70.sp,
+                        color: theme.textSecondary,
                       );
                     },
                   ),
@@ -153,6 +155,7 @@ class UploadBox extends StatelessWidget {
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
                   fontSize: 16.sp,
+                  color: theme.textMain,
                 ),
               ),
 

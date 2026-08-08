@@ -73,7 +73,7 @@ class AppStepIndicator extends StatelessWidget {
 
                           color:completed
                               ?theme.sage
-                              :Colors.white,
+                              :theme.surface,
 
                           border:Border.all(
 

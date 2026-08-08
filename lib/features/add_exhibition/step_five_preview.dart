@@ -166,11 +166,17 @@ class StepFivePreview extends ConsumerWidget {
           if (exhibition.layout != null)
 
             Card(
+              color: theme.surface,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+                side: BorderSide(color: theme.border),
+              ),
               child: ListTile(
-                leading: const Icon(Icons.picture_as_pdf),
-                title: const Text("Layout Uploaded"),
+                leading: Icon(Icons.picture_as_pdf, color: theme.accent),
+                title: Text("Layout Uploaded", style: TextStyle(color: theme.textMain)),
                 subtitle: Text(
                   exhibition.layout!.path.split("/").last,
+                  style: TextStyle(color: theme.textSecondary),
                 ),
               ),
             ),
@@ -180,11 +186,17 @@ class StepFivePreview extends ConsumerWidget {
           if (exhibition.exhibitionBrochure != null)
 
             Card(
+              color: theme.surface,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+                side: BorderSide(color: theme.border),
+              ),
               child: ListTile(
-                leading: const Icon(Icons.picture_as_pdf),
-                title: const Text("Brochure Uploaded"),
+                leading: Icon(Icons.picture_as_pdf, color: theme.accent),
+                title: Text("Brochure Uploaded", style: TextStyle(color: theme.textMain)),
                 subtitle: Text(
                   exhibition.exhibitionBrochure!.path.split("/").last,
+                  style: TextStyle(color: theme.textSecondary),
                 ),
               ),
             ),
@@ -214,6 +226,8 @@ class _PreviewTile extends StatelessWidget {
 
     return Card(
 
+      color: theme.surface,
+
       margin: const EdgeInsets.only(bottom: 12),
 
       elevation: 0,
@@ -229,8 +243,9 @@ class _PreviewTile extends StatelessWidget {
 
         title: Text(
           title,
-          style: const TextStyle(
+          style: TextStyle(
             fontWeight: FontWeight.bold,
+            color: theme.textMain,
           ),
         ),
 
@@ -238,6 +253,7 @@ class _PreviewTile extends StatelessWidget {
           value?.isNotEmpty == true
               ? value!
               : "-",
+          style: TextStyle(color: theme.textSecondary),
         ),
 
       ),
