@@ -77,7 +77,7 @@ class CompanySideMenu extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Drawer(
-      backgroundColor: Colors.white,
+      backgroundColor: context.appTheme.surface,
       child: Column(
         children: [
           _header(context),
@@ -246,7 +246,7 @@ class CompanySideMenu extends StatelessWidget {
       BuildContext context, IconData icon, String title, String? value) {
     return ListTile(
       leading: Icon(icon, color: context.appTheme.primary),
-      title: Text(title),
+      title: Text(title, style: TextStyle(color: context.appTheme.textMain)),
       onTap: () {
         Navigator.pop(context);
         Navigator.push(
@@ -265,12 +265,12 @@ class CompanySideMenu extends StatelessWidget {
     final theme = context.appTheme;
     return ListTile(
       leading: Icon(icon, color: theme.primaryLight),
-      title: Text(title),
+      title: Text(title, style: TextStyle(color: theme.textMain)),
       subtitle: Text(
         value,
         style: TextStyle(fontSize: 12, color: theme.textSecondary),
       ),
-      trailing: const Icon(Icons.open_in_new, size: 18),
+      trailing: Icon(Icons.open_in_new, size: 18, color: theme.accentGold),
       onTap: () {
         Navigator.pop(context);
         onTap();
@@ -280,10 +280,11 @@ class CompanySideMenu extends StatelessWidget {
 
   Widget _navigateItem(
       BuildContext context, IconData icon, String title, VoidCallback onTap) {
+    final theme = context.appTheme;
     return ListTile(
-      leading: Icon(icon, color: context.appTheme.primaryLight),
-      title: Text(title),
-      trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+      leading: Icon(icon, color: theme.primaryLight),
+      title: Text(title, style: TextStyle(color: theme.textMain)),
+      trailing: Icon(Icons.arrow_forward_ios, size: 16, color: theme.accentGold),
       onTap: onTap,
     );
   }
@@ -305,15 +306,18 @@ class CompanySideMenuDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return Scaffold(
-      backgroundColor: Colors.grey.shade100,
+      backgroundColor: theme.bg,
       appBar: AppBar(
-        title: Text(title),
-        backgroundColor: context.appTheme.primary,
+        title: Text(title, style: TextStyle(color: Colors.white)),
+        backgroundColor: theme.primary,
+        iconTheme: const IconThemeData(color: Colors.white),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Card(
+          color: theme.cardBg,
           elevation: 2,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
@@ -322,10 +326,10 @@ class CompanySideMenuDetailScreen extends StatelessWidget {
             padding: const EdgeInsets.all(16),
             child: Text(
               content ?? "No data available",
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 15,
                 height: 1.6,
-                color: Colors.black87,
+                color: theme.textMain,
               ),
             ),
           ),

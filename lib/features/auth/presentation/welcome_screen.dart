@@ -435,7 +435,7 @@ class WelcomeScreen extends StatelessWidget {
                       vertical: 60.h,
                     ),
                     decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(.96),
+                      color: theme.surface.withOpacity(.96),
                       borderRadius: BorderRadius.vertical(
                         top: Radius.circular(36.r),
                       ),

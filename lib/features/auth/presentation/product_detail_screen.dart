@@ -121,7 +121,7 @@ class _ProductDetailBodyState extends State<_ProductDetailBody> {
                         width: double.infinity,
                         padding: EdgeInsets.all(16.w),
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: theme.cardBg,
                           borderRadius: BorderRadius.circular(14.r),
                           border: Border.all(color: theme.border, width: 1),
                           boxShadow: [

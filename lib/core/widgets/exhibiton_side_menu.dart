@@ -709,8 +709,9 @@ class ExhibitionSideMenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return Drawer(
-      backgroundColor: Colors.white,
+      backgroundColor: theme.surface,
       child: Column(
         children: [
           _header(context),
@@ -1042,7 +1043,7 @@ class ExhibitionSideMenu extends StatelessWidget {
               vertical: 12.h,
             ),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: theme.cardBg,
               borderRadius:
               BorderRadius.circular(16.r),
               border: Border.all(
@@ -1128,9 +1129,11 @@ class ExhibitionSideMenu extends StatelessWidget {
 
   Widget _imageItem(
       BuildContext context, IconData icon, String title, String? imageUrl) {
+    final theme = context.appTheme;
     return ListTile(
-      leading: Icon(icon, color: context.appTheme.primary),
-      title: Text(title),
+      leading: Icon(icon, color: theme.primary),
+      title: Text(title, style: TextStyle(color: theme.textMain)),
+      trailing: Icon(Icons.arrow_forward_ios, size: 14, color: theme.accentGold),
       onTap: () {
         Navigator.pop(context);
         Navigator.push(
@@ -1146,10 +1149,11 @@ class ExhibitionSideMenu extends StatelessWidget {
 
   Widget _navigateItem(BuildContext context, IconData icon, String title,
       VoidCallback onTap) {
+    final theme = context.appTheme;
     return ListTile(
-      leading: Icon(icon, color: context.appTheme.primaryLight),
-      title: Text(title),
-      trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+      leading: Icon(icon, color: theme.primaryLight),
+      title: Text(title, style: TextStyle(color: theme.textMain)),
+      trailing: Icon(Icons.arrow_forward_ios, size: 16, color: theme.accentGold),
       onTap: onTap,
     );
   }
@@ -1283,7 +1287,7 @@ class _SideMenuDetailScreenState extends State<SideMenuDetailScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F6FA),
+      backgroundColor: context.appTheme.bg,
       extendBodyBehindAppBar: true,
       appBar: _gradientAppBar(),
 
@@ -1326,12 +1330,13 @@ class _SideMenuDetailScreenState extends State<SideMenuDetailScreen>
 
 
   Widget _noFileFound() {
+    final theme = context.appTheme;
     return Center(
       child: Container(
         margin: EdgeInsets.all(24.w),
         padding: EdgeInsets.all(24.w),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: theme.cardBg,
           borderRadius: BorderRadius.circular(20.r),
         ),
         child: Column(
@@ -1341,7 +1346,7 @@ class _SideMenuDetailScreenState extends State<SideMenuDetailScreen>
             Icon(
               Icons.insert_drive_file_outlined,
               size: 70.sp,
-              color: context.appTheme.primary,
+              color: theme.primary,
             ),
 
             SizedBox(height: 12.h),
@@ -1351,6 +1356,7 @@ class _SideMenuDetailScreenState extends State<SideMenuDetailScreen>
               style: TextStyle(
                 fontSize: 18.sp,
                 fontWeight: FontWeight.w700,
+                color: theme.textMain,
               ),
             ),
 
@@ -1359,6 +1365,7 @@ class _SideMenuDetailScreenState extends State<SideMenuDetailScreen>
             Text(
               "This exhibition does not have a valid file.",
               textAlign: TextAlign.center,
+              style: TextStyle(color: theme.textSecondary),
             ),
           ],
         ),
@@ -1437,8 +1444,8 @@ class _SideMenuDetailScreenState extends State<SideMenuDetailScreen>
           child: Container(
             padding: const EdgeInsets.all(16),
             width: double.infinity,
-            decoration: const BoxDecoration(
-              color: Colors.white,
+            decoration: BoxDecoration(
+              color: context.appTheme.surface,
               borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
             ),
             child: Column(
@@ -1453,6 +1460,7 @@ class _SideMenuDetailScreenState extends State<SideMenuDetailScreen>
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
+                        color: context.appTheme.textMain,
                       ),
                     ),
                   ],
@@ -1463,7 +1471,7 @@ class _SideMenuDetailScreenState extends State<SideMenuDetailScreen>
                       "• Drag to move the layout\n"
                       "• Use + / − buttons for precise zooming\n"
                       "• Refer stall numbers for easy navigation",
-                  style: TextStyle(fontSize: 14, height: 1.6),
+                  style: TextStyle(fontSize: 14, height: 1.6, color: context.appTheme.textSecondary),
                 ),
               ],
             ),
@@ -1653,7 +1661,7 @@ class _SideMenuDetailScreenState extends State<SideMenuDetailScreen>
               width: double.infinity,
               padding: EdgeInsets.all(18.w),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: theme.cardBg,
                 borderRadius: BorderRadius.circular(20.r),
                 border: Border.all(color: theme.border),
                 boxShadow: [
@@ -1717,7 +1725,7 @@ class _SideMenuDetailScreenState extends State<SideMenuDetailScreen>
   Widget _zoomButton(IconData icon, VoidCallback onTap) {
     return Material(
       elevation: 4,
-      color: Colors.white,
+      color: context.appTheme.surface,
       shape: const CircleBorder(),
       child: InkWell(
         customBorder: const CircleBorder(),

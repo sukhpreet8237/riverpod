@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../theme/app_colors.dart';
 
 class ApiImage extends StatelessWidget {
   final String imageUrl;
@@ -18,8 +19,9 @@ class ApiImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     if (imageUrl.isEmpty) {
-      return _buildPlaceholder();
+      return _buildPlaceholder(theme);
     }
 
     return Image.network(
@@ -29,18 +31,18 @@ class ApiImage extends StatelessWidget {
       fit: fit,
       loadingBuilder: (context, child, loadingProgress) {
         if (loadingProgress == null) return child;
-        return const Center(child: CircularProgressIndicator());
+        return Center(child: CircularProgressIndicator(color: theme.accentGold));
       },
-      errorBuilder: (_, __, ___) => _buildPlaceholder(),
+      errorBuilder: (_, __, ___) => _buildPlaceholder(theme),
     );
   }
 
-  Widget _buildPlaceholder() {
+  Widget _buildPlaceholder(AppTheme theme) {
     return Container(
       width: width,
       height: height,
-      color: Colors.grey[300],
-      child: const Icon(Icons.image, color: Colors.grey),
+      color: theme.surfaceAlt,
+      child: Icon(Icons.image, color: theme.textSecondary),
     );
   }
 }

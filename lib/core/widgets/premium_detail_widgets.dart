@@ -107,7 +107,7 @@ class PriceTag extends StatelessWidget {
       child: Text(
         amount,
         style: TextStyle(
-          color: theme.textMain,
+          color: theme.primary,
           fontWeight: FontWeight.w800,
           fontSize: 11.sp,
           letterSpacing: 0.2,
@@ -390,7 +390,7 @@ class PremiumInfoCard extends StatelessWidget {
     return Container(
       margin: EdgeInsets.only(bottom: 10.h),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: theme.cardBg,
         borderRadius: BorderRadius.circular(14.r),
         border: Border.all(color: theme.border, width: 1),
         boxShadow: [
@@ -483,7 +483,7 @@ class PremiumActionCard extends StatelessWidget {
       child: Container(
         margin: EdgeInsets.only(bottom: 10.h),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: theme.cardBg,
           borderRadius: BorderRadius.circular(14.r),
           border: Border.all(color: theme.border, width: 1),
           boxShadow: [

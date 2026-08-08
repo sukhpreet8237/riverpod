@@ -92,7 +92,7 @@ class MyExhibitionCard extends StatelessWidget {
           vertical: 10.h,
         ),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: theme.cardBg,
           borderRadius: BorderRadius.circular(22.r),
           boxShadow: [
             BoxShadow(

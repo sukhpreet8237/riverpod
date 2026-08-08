@@ -440,7 +440,7 @@ class _ProductPreviewCard extends StatelessWidget {
       child: Container(
         width: 158.w,
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: theme.cardBg,
           borderRadius: BorderRadius.circular(18.r),
           border: Border.all(color: theme.border, width: 1),
           boxShadow: [

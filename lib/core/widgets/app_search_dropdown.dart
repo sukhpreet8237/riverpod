@@ -54,13 +54,16 @@ class AppSearchDropdown<T> extends StatelessWidget {
             showSearchBox: true,
 
             searchFieldProps: TextFieldProps(
+              style: TextStyle(color: theme.textMain),
               decoration: InputDecoration(
                 hintText: "Search...",
-                prefixIcon: const Icon(Icons.search),
+                hintStyle: TextStyle(color: theme.textSecondary),
+                prefixIcon: Icon(Icons.search, color: theme.textSecondary),
                 filled: true,
-                fillColor: Colors.white,
+                fillColor: theme.surface,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(14.r),
+                  borderSide: BorderSide(color: theme.border),
                 ),
               ),
             ),
@@ -72,8 +75,8 @@ class AppSearchDropdown<T> extends StatelessWidget {
 
             containerBuilder: (context, popupWidget) {
               return Container(
-                decoration: const BoxDecoration(
-                  color: Colors.white,
+                decoration: BoxDecoration(
+                  color: theme.surface,
                   borderRadius: BorderRadius.vertical(
                     top: Radius.circular(28),
                   ),
@@ -85,13 +88,15 @@ class AppSearchDropdown<T> extends StatelessWidget {
 
           dropdownDecoratorProps:
           DropDownDecoratorProps(
+            baseStyle: TextStyle(color: theme.textMain),
             dropdownSearchDecoration:
             InputDecoration(
               hintText: hint,
+              hintStyle: TextStyle(color: theme.textSecondary),
 
               filled: true,
 
-              fillColor: Colors.white,
+              fillColor: theme.surface,
 
               contentPadding:
               EdgeInsets.symmetric(

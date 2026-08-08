@@ -120,7 +120,7 @@ class _ProductGridCard extends StatelessWidget {
       ),
       child: Container(
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: theme.cardBg,
           borderRadius: BorderRadius.circular(18.r),
           border: Border.all(color: theme.border, width: 1),
           boxShadow: [
