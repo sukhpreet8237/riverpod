@@ -7,6 +7,7 @@ import 'package:riverpod_sm_practise/features/auth/presentation/News_List_screen
 import 'package:riverpod_sm_practise/features/auth/presentation/congratulation_screen.dart';
 import 'package:riverpod_sm_practise/features/auth/presentation/email_verification_screen.dart';
 import 'package:riverpod_sm_practise/features/auth/presentation/exhibition_screen.dart';
+import 'package:riverpod_sm_practise/features/auth/presentation/forgot_password_screen.dart';
 import 'package:riverpod_sm_practise/features/auth/presentation/layout_floor_plan_screen.dart';
 import 'package:riverpod_sm_practise/features/auth/presentation/login_screen.dart';
 import 'package:riverpod_sm_practise/features/auth/presentation/news_feed_screen.dart';
@@ -65,6 +66,12 @@ final appRouter = GoRouter(
       builder: (context, state) => const LoginScreen(),
     //  builder: (context, state) => const LoginScreenNavyGold(),
      // builder: (context, state) => const LoginScreenTealLight(),
+    ),
+
+    GoRoute(
+      path: '/forgot-password',
+      name: 'forgot-password',
+      builder: (context, state) => const ForgotPasswordScreen(),
     ),
 
     GoRoute(

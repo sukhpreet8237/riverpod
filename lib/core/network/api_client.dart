@@ -304,9 +304,9 @@ class ApiClient {
   }
 
 
-  Future<Response> delete(String endpoint) async {
+  Future<Response> delete(String endpoint, {dynamic data}) async {
     try {
-      return await _dio.delete(endpoint);
+      return await _dio.delete(endpoint, data: data);
     } on DioException catch (e) {
       throw _handleDioError(e);
     }
@@ -329,7 +329,7 @@ class ApiClient {
 
       return response;
     } on DioException catch (e) {
-      throw Exception(e.response?.data ?? e.message);
+      throw _handleDioError(e);
     }
   }
 

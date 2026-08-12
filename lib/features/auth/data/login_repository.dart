@@ -108,4 +108,24 @@ class LoginRepository {
       );
     }
   }
+
+  // ──────────────────────────────────────────────────────
+  // DELETE ACCOUNT
+  // DELETE /api/account
+  // Header: Authorization: Bearer <token>  (auto-attached by ApiClient)
+  // Body: { password }
+  // ──────────────────────────────────────────────────────
+  Future<Map<String, dynamic>> deleteAccount({required String password}) async {
+    print('[LoginRepo] deleteAccount() called');
+
+    final response = await apiClient.delete(
+      ApiConstants.deleteAccount,
+      data: {'password': password},
+    );
+
+    final responseData = response.data;
+    print('[LoginRepo] deleteAccount response → $responseData');
+
+    return responseData is Map<String, dynamic> ? responseData : {};
+  }
 }

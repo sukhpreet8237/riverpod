@@ -216,6 +216,7 @@ import 'package:riverpod_sm_practise/core/widgets/update_profile_sheet.dart';
 import 'package:riverpod_sm_practise/features/auth/model/user_model.dart';
 import 'package:riverpod_sm_practise/features/auth/viewmodel/login_viewmodel.dart';
 import 'package:riverpod_sm_practise/features/auth/viewmodel/profile_viewmodel.dart';
+import 'package:riverpod_sm_practise/features/profile_qr/profile_qr_screen.dart';
 
 class ProfileScreen extends ConsumerWidget {
   final UserModel user;
@@ -295,6 +296,21 @@ class ProfileScreen extends ConsumerWidget {
                         label: 'Change Password',
                         onTap: () => _openChangePassword(context, state.user.email, viewModel),
                       ),
+                      const ProfileCardDivider(),
+                      ProfileCompletionTile(
+                        completionRatio: state.user.completionRatio,
+                        onTap: () => Navigator.push(
+                          context,
+                          PageRouteBuilder(
+                            pageBuilder: (_, a, __) => const ProfileQRScreen(),
+                            transitionsBuilder: (_, a, __, child) => FadeTransition(
+                              opacity: CurvedAnimation(parent: a, curve: Curves.easeOut),
+                              child: child,
+                            ),
+                            transitionDuration: const Duration(milliseconds: 260),
+                          ),
+                        ),
+                      ),
                     ],
                   ),
 
@@ -306,7 +322,9 @@ class ProfileScreen extends ConsumerWidget {
                     onTap: () => _handleLogout(context, loginVM),
                   ),
 
-                  SizedBox(height: 40.h),
+                  SizedBox(
+                      height:
+                          40.h + MediaQuery.of(context).padding.bottom),
                 ],
               ),
             ),

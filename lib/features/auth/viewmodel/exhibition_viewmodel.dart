@@ -350,8 +350,8 @@ class ExhibitionViewModel extends StateNotifier<ExhibitionState> {
   ///
   Future<void> applyLocationFilter({
     required String country,
-    required String stateCode,
-    required String city,
+    String? stateCode,
+    String? city,
   }) async {
 
     selectedCountry = country;

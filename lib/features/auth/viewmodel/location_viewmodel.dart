@@ -32,14 +32,16 @@ class LocationState {
     Country? selectedCountry,
     StateModel? selectedState,
     City? selectedCity,
+    bool clearState = false,
+    bool clearCity = false,
   }) {
     return LocationState(
       countries: countries ?? this.countries,
       states: states ?? this.states,
       cities: cities ?? this.cities,
       selectedCountry: selectedCountry ?? this.selectedCountry,
-      selectedState: selectedState ?? this.selectedState,
-      selectedCity: selectedCity ?? this.selectedCity,
+      selectedState: clearState ? null : (selectedState ?? this.selectedState),
+      selectedCity: clearCity ? null : (selectedCity ?? this.selectedCity),
     );
   }
 }
@@ -70,9 +72,9 @@ class LocationViewModel extends StateNotifier<LocationState> {
     state = state.copyWith(
       selectedCountry: country,
       states: states,
-      cities: [],
-      selectedState: null,
-      selectedCity: null,
+      cities: const [],
+      clearState: true,
+      clearCity: true,
     );
   }
 
@@ -87,7 +89,7 @@ class LocationViewModel extends StateNotifier<LocationState> {
     state = state.copyWith(
       selectedState: stateModel,
       cities: cities,
-      selectedCity: null,
+      clearCity: true,
     );
   }
 
@@ -97,6 +99,44 @@ class LocationViewModel extends StateNotifier<LocationState> {
     state = state.copyWith(
       selectedCity: city,
     );
+  }
+
+  /// Best-effort pre-select by name — used to restore a saved
+  /// country/state/city (plain strings) into the dropdowns, e.g. when
+  /// editing an exhibition that was created before names were resolvable.
+  Future<void> selectByNames({
+    String? country,
+    String? state,
+    String? city,
+  }) async {
+    if (country == null || country.trim().isEmpty) return;
+
+    if (this.state.countries.isEmpty) {
+      await fetchCountries();
+    }
+
+    final matchedCountry = _findByName(this.state.countries, (c) => c.name, country);
+    if (matchedCountry == null) return;
+    await selectCountry(matchedCountry);
+
+    if (state == null || state.trim().isEmpty) return;
+    final matchedState = _findByName(this.state.states, (s) => s.name, state);
+    if (matchedState == null) return;
+    await selectState(matchedState);
+
+    if (city == null || city.trim().isEmpty) return;
+    final matchedCity = _findByName(this.state.cities, (c) => c.name, city);
+    if (matchedCity == null) return;
+    selectCity(matchedCity);
+  }
+
+  T? _findByName<T>(List<T> items, String Function(T) nameOf, String target) {
+    for (final item in items) {
+      if (nameOf(item).toLowerCase() == target.trim().toLowerCase()) {
+        return item;
+      }
+    }
+    return null;
   }
 }
 

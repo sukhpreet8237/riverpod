@@ -188,12 +188,16 @@ class PremiumSectionHeader extends StatelessWidget {
           child: Icon(icon, color: Colors.white, size: 15),
         ),
         SizedBox(width: 10.w),
-        Text(
-          title,
-          style: TextStyle(
-            fontSize: 16.sp,
-            fontWeight: FontWeight.w700,
-            color: theme.primaryAccent,
+        Flexible(
+          child: Text(
+            title,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              fontSize: 16.sp,
+              fontWeight: FontWeight.w700,
+              color: theme.primaryAccent,
+            ),
           ),
         ),
         SizedBox(width: 10.w),

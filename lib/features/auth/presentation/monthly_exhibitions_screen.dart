@@ -55,6 +55,34 @@ class _MonthlyExhibitionsScreenState
 
   void _changeMonth(MonthYear next) => setState(() => _monthYear = next);
 
+  Future<void> _pickMonth() async {
+    final theme = context.appTheme;
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: DateTime(_monthYear.year, _monthYear.month),
+      firstDate: DateTime(2020),
+      lastDate: DateTime(2100),
+      initialDatePickerMode: DatePickerMode.year,
+      builder: (context, child) => Theme(
+        data: Theme.of(context).copyWith(
+          colorScheme: ColorScheme.light(
+            primary: theme.primary,
+            onPrimary: Colors.white,
+            surface: theme.surface,
+            onSurface: theme.textMain,
+          ),
+          textButtonTheme: TextButtonThemeData(
+            style: TextButton.styleFrom(foregroundColor: theme.accentGold),
+          ),
+        ),
+        child: child!,
+      ),
+    );
+
+    if (picked == null) return;
+    _changeMonth(MonthYear(picked.month, picked.year));
+  }
+
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(monthlyProvider(_monthYear));
@@ -125,7 +153,7 @@ class _MonthlyExhibitionsScreenState
                           ),
                           SizedBox(height: 4.h),
                           Text(
-                            "${state.exhibitions.length} exhibitions found",
+                            "${state.total} exhibitions found",
                             style:
                                 TextStyle(color: Colors.white70, fontSize: 13.sp),
                           ),
@@ -152,21 +180,29 @@ class _MonthlyExhibitionsScreenState
                                         color: Colors.white, size: 20.sp),
                                   ),
                                 ),
-                                Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Icon(Icons.calendar_month_rounded,
-                                        color: theme.accentGold, size: 15.sp),
-                                    SizedBox(width: 6.w),
-                                    Text(
-                                      label,
-                                      style: TextStyle(
-                                        color: Colors.white,
-                                        fontSize: 13.5.sp,
-                                        fontWeight: FontWeight.w700,
-                                      ),
+                                InkWell(
+                                  onTap: _pickMonth,
+                                  borderRadius: BorderRadius.circular(8.r),
+                                  child: Padding(
+                                    padding: EdgeInsets.symmetric(
+                                        horizontal: 6.w, vertical: 4.h),
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Icon(Icons.calendar_month_rounded,
+                                            color: theme.accentGold, size: 15.sp),
+                                        SizedBox(width: 6.w),
+                                        Text(
+                                          label,
+                                          style: TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 13.5.sp,
+                                            fontWeight: FontWeight.w700,
+                                          ),
+                                        ),
+                                      ],
                                     ),
-                                  ],
+                                  ),
                                 ),
                                 InkWell(
                                   onTap: () => _changeMonth(_monthYear.next()),
@@ -298,7 +334,7 @@ class _MonthlyExhibitionsScreenState
                     crossAxisCount: 2,
                     crossAxisSpacing: 12.w,
                     mainAxisSpacing: 12.h,
-                    childAspectRatio: .62,
+                    childAspectRatio: .58,
                   ),
                 ),
               ),

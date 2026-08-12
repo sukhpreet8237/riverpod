@@ -291,6 +291,92 @@ class ProfileActionTile extends StatelessWidget {
 }
 
 // ──────────────────────────────────────────────────────────
+// COMPLETION TILE  (tappable row showing profile-completion %)
+// ──────────────────────────────────────────────────────────
+class ProfileCompletionTile extends StatelessWidget {
+  final double completionRatio; // 0.0 – 1.0
+  final VoidCallback onTap;
+  const ProfileCompletionTile(
+      {super.key, required this.completionRatio, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = context.appTheme;
+    final isComplete = completionRatio >= 1.0;
+    final pct = (completionRatio * 100).round();
+    final accent = isComplete ? theme.sage : theme.accentGold;
+
+    return InkWell(
+      borderRadius: BorderRadius.circular(16.r),
+      onTap: onTap,
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Container(
+                  width: 36.w,
+                  height: 36.w,
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                        colors: [theme.primary, theme.primaryLight]),
+                    borderRadius: BorderRadius.circular(10.r),
+                  ),
+                  child: Icon(
+                      isComplete
+                          ? Icons.verified_rounded
+                          : Icons.person_pin_circle_outlined,
+                      color: theme.accentGoldLight,
+                      size: 18.sp),
+                ),
+                SizedBox(width: 12.w),
+                Expanded(
+                  child: Text(
+                    isComplete ? 'Profile Complete' : 'Complete Your Profile',
+                    style: TextStyle(
+                        fontSize: 14.sp,
+                        color: theme.textMain,
+                        fontWeight: FontWeight.w600),
+                  ),
+                ),
+                Container(
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 9.w, vertical: 4.h),
+                  decoration: BoxDecoration(
+                    color: accent.withOpacity(0.12),
+                    borderRadius: BorderRadius.circular(20.r),
+                  ),
+                  child: Text('$pct%',
+                      style: TextStyle(
+                          fontSize: 11.sp,
+                          fontWeight: FontWeight.w800,
+                          color: accent)),
+                ),
+                SizedBox(width: 6.w),
+                Icon(Icons.arrow_forward_ios_rounded,
+                    size: 14.sp, color: theme.textMuted),
+              ],
+            ),
+            SizedBox(height: 10.h),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(20.r),
+              child: LinearProgressIndicator(
+                value: completionRatio,
+                minHeight: 6.h,
+                backgroundColor: theme.surfaceAlt,
+                valueColor: AlwaysStoppedAnimation(accent),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+// ──────────────────────────────────────────────────────────
 // CARD DIVIDER
 // ──────────────────────────────────────────────────────────
 class ProfileCardDivider extends StatelessWidget {
@@ -504,12 +590,14 @@ class ProfileSheetBase extends StatelessWidget {
   final String title;
   final String subtitle;
   final Widget body;
+  final IconData icon;
 
   const ProfileSheetBase({
     super.key,
     required this.title,
     required this.subtitle,
     required this.body,
+    this.icon = Icons.edit_outlined,
   });
 
   @override
@@ -549,7 +637,7 @@ class ProfileSheetBase extends StatelessWidget {
                         colors: [theme.primary, theme.primaryLight]),
                     borderRadius: BorderRadius.circular(12.r),
                   ),
-                  child: Icon(Icons.edit_outlined,
+                  child: Icon(icon,
                       color: theme.accentGoldLight, size: 20.sp),
                 ),
                 SizedBox(width: 14.w),
@@ -577,8 +665,13 @@ class ProfileSheetBase extends StatelessWidget {
 
           Flexible(
             child: SingleChildScrollView(
-              padding: EdgeInsets.fromLTRB(24.w, 0, 24.w,
-                  MediaQuery.of(context).viewInsets.bottom + 24.h),
+              padding: EdgeInsets.fromLTRB(
+                  24.w,
+                  0,
+                  24.w,
+                  MediaQuery.of(context).viewInsets.bottom +
+                      MediaQuery.of(context).padding.bottom +
+                      24.h),
               child: body,
             ),
           ),

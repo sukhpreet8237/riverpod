@@ -75,7 +75,7 @@ class _ExploreSearchHeaderState extends ConsumerState<ExploreSearchHeader> {
       _removeOverlay();
       return;
     }
-    _debounce = Timer(const Duration(milliseconds: 380), () {
+    _debounce = Timer(const Duration(milliseconds: 600), () {
       ref.read(searchProvider.notifier).search(v.trim());
       _showOverlay();
     });

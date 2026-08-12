@@ -22,12 +22,14 @@ class SearchState {
     SearchResult? result,
     String? error,
     bool? isVisible,
+    bool clearResult = false,
+    bool clearError = false,
   }) {
     return SearchState(
       query: query ?? this.query,
       isLoading: isLoading ?? this.isLoading,
-      result: result ?? this.result,
-      error: error ?? this.error,
+      result: clearResult ? null : (result ?? this.result),
+      error: clearError ? null : (error ?? this.error),
       isVisible: isVisible ?? this.isVisible,
     );
   }
@@ -48,7 +50,7 @@ class SearchNotifier extends StateNotifier<SearchState> {
       query: keyword,
       isLoading: true,
       isVisible: true,
-      error: null,
+      clearError: true,
     );
 
     try {
@@ -57,12 +59,14 @@ class SearchNotifier extends StateNotifier<SearchState> {
         isLoading: false,
         result: result,
         isVisible: true,
+        clearError: true,
       );
     } catch (e) {
       state = state.copyWith(
         isLoading: false,
         error: e.toString(),
         isVisible: true,
+        clearResult: true,
       );
     }
   }

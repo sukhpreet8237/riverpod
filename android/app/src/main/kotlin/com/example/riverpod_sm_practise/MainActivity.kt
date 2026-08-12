@@ -1,4 +1,4 @@
-package com.example.riverpod_sm_practise
+package com.onexhib
 
 import io.flutter.embedding.android.FlutterActivity
 

@@ -3,17 +3,42 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:riverpod_sm_practise/core/widgets/app_text_field.dart';
 import 'package:riverpod_sm_practise/core/widgets/premium_detail_widgets.dart';
+import 'package:riverpod_sm_practise/core/widgets/searchable_dropdown.dart';
 import 'package:riverpod_sm_practise/features/add_exhibition/add_exhibition_viewmodel.dart';
+import 'package:riverpod_sm_practise/features/auth/model/location_model.dart';
+import 'package:riverpod_sm_practise/features/auth/viewmodel/location_viewmodel.dart';
 
 import '../../../core/theme/app_colors.dart';
 
-class StepOneBasicInformation extends ConsumerWidget {
+class StepOneBasicInformation extends ConsumerStatefulWidget {
   const StepOneBasicInformation({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<StepOneBasicInformation> createState() =>
+      _StepOneBasicInformationState();
+}
+
+class _StepOneBasicInformationState
+    extends ConsumerState<StepOneBasicInformation> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final viewModel = ref.read(addExhibitionViewModelProvider.notifier);
+      ref.read(locationProvider.notifier).selectByNames(
+        country: viewModel.countryController.text,
+        state: viewModel.stateController.text,
+        city: viewModel.cityController.text,
+      );
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final viewModel =
     ref.read(addExhibitionViewModelProvider.notifier);
+    final locationState = ref.watch(locationProvider);
+    final locationVm = ref.read(locationProvider.notifier);
 
     return SingleChildScrollView(
       child: Column(
@@ -59,26 +84,55 @@ class StepOneBasicInformation extends ConsumerWidget {
 
           SizedBox(height: 16.h),
 
-          _Field(
-            controller: viewModel.countryController,
-            label: "Country",
-            icon: Icons.public_outlined,
+          _DropdownLabel("Country"),
+          SearchableDropdown<Country>(
+            value: locationState.selectedCountry,
+            hint: "Select country",
+            searchHint: "Search country...",
+            items: locationState.countries,
+            labelBuilder: (c) => c.name,
+            onChanged: (v) {
+              if (v == null) return;
+              locationVm.selectCountry(v);
+              viewModel.countryController.text = v.name;
+              viewModel.stateController.clear();
+              viewModel.cityController.clear();
+            },
           ),
 
           SizedBox(height: 16.h),
 
-          _Field(
-            controller: viewModel.stateController,
-            label: "State",
-            icon: Icons.map_outlined,
+          _DropdownLabel("State"),
+          SearchableDropdown<StateModel>(
+            value: locationState.selectedState,
+            hint: "Select state",
+            searchHint: "Search state...",
+            items: locationState.states,
+            enabled: locationState.selectedCountry != null,
+            labelBuilder: (s) => s.name,
+            onChanged: (v) {
+              if (v == null) return;
+              locationVm.selectState(v);
+              viewModel.stateController.text = v.name;
+              viewModel.cityController.clear();
+            },
           ),
 
           SizedBox(height: 16.h),
 
-          _Field(
-            controller: viewModel.cityController,
-            label: "City",
-            icon: Icons.location_city_outlined,
+          _DropdownLabel("City"),
+          SearchableDropdown<City>(
+            value: locationState.selectedCity,
+            hint: "Select city",
+            searchHint: "Search city...",
+            items: locationState.cities,
+            enabled: locationState.selectedState != null,
+            labelBuilder: (c) => c.name,
+            onChanged: (v) {
+              if (v == null) return;
+              locationVm.selectCity(v);
+              viewModel.cityController.text = v.name;
+            },
           ),
 
           SizedBox(height: 16.h),
@@ -130,6 +184,26 @@ class StepOneBasicInformation extends ConsumerWidget {
             ],
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _DropdownLabel extends StatelessWidget {
+  final String text;
+  const _DropdownLabel(this.text);
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = context.appTheme;
+    return Padding(
+      padding: EdgeInsets.only(bottom: 7.h, left: 2.w),
+      child: Text(
+        text,
+        style: TextStyle(
+          fontSize: 12.5.sp,
+          color: theme.textSecondary,
+        ),
       ),
     );
   }

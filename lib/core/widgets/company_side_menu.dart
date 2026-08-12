@@ -83,7 +83,9 @@ class CompanySideMenu extends StatelessWidget {
           _header(context),
           Expanded(
             child: ListView(
-              padding: EdgeInsets.zero,
+              padding: EdgeInsets.only(
+                bottom: 16 + MediaQuery.of(context).padding.bottom,
+              ),
               children: [
                 _section(context, "Company Info"),
                 _item(context, Icons.info, "About Company", company.about),
@@ -105,11 +107,19 @@ class CompanySideMenu extends StatelessWidget {
                     "${company.address}${company.pincode.isNotEmpty ? '\nPincode: ${company.pincode}' : ''}"),
                 _item(context, Icons.business, "Nature", company.nature),
 
-                if (company.stallNo != null && company.stallNo!.isNotEmpty) ...[
-                  _item(context, Icons.store, "Stall Number", company.stallNo!),
-                  if (company.hallNo != null && company.hallNo!.isNotEmpty)
-                    _item(context, Icons.domain, "Hall Number", company.hallNo!),
-                ],
+                if ((company.hallNo != null && company.hallNo!.isNotEmpty) ||
+                    (company.stallNo != null && company.stallNo!.isNotEmpty))
+                  _item(
+                    context,
+                    Icons.store,
+                    "Hall & Stall Number",
+                    [
+                      if (company.hallNo != null && company.hallNo!.isNotEmpty)
+                        "Hall: ${company.hallNo}",
+                      if (company.stallNo != null && company.stallNo!.isNotEmpty)
+                        "Stall: ${company.stallNo}",
+                    ].join(' · '),
+                  ),
 
                 _divider(),
 
@@ -252,8 +262,11 @@ class CompanySideMenu extends StatelessWidget {
         Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (_) =>
-                CompanySideMenuDetailScreen(title: title, content: value ?? "N/A"),
+            builder: (_) => CompanySideMenuDetailScreen(
+              icon: icon,
+              title: title,
+              content: value ?? "N/A",
+            ),
           ),
         );
       },
@@ -295,11 +308,13 @@ class CompanySideMenu extends StatelessWidget {
 // ===============================================
 
 class CompanySideMenuDetailScreen extends StatelessWidget {
+  final IconData icon;
   final String title;
   final String? content;
 
   const CompanySideMenuDetailScreen({
     super.key,
+    required this.icon,
     required this.title,
     this.content,
   });
@@ -309,31 +324,86 @@ class CompanySideMenuDetailScreen extends StatelessWidget {
     final theme = context.appTheme;
     return Scaffold(
       backgroundColor: theme.bg,
-      appBar: AppBar(
-        title: Text(title, style: TextStyle(color: Colors.white)),
-        backgroundColor: theme.primary,
-        iconTheme: const IconThemeData(color: Colors.white),
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
-        child: Card(
-          color: theme.cardBg,
-          elevation: 2,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Text(
-              content ?? "No data available",
-              style: TextStyle(
-                fontSize: 15,
-                height: 1.6,
-                color: theme.textMain,
+      body: CustomScrollView(
+        slivers: [
+          SliverAppBar(
+            pinned: true,
+            expandedHeight: 180,
+            elevation: 0,
+            backgroundColor: theme.primary,
+            iconTheme: const IconThemeData(color: Colors.white),
+            flexibleSpace: FlexibleSpaceBar(
+              titlePadding: const EdgeInsets.only(left: 56, bottom: 16, right: 16),
+              title: Text(
+                title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 15,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              background: Container(
+                decoration: BoxDecoration(gradient: theme.navyGradient),
+                child: Center(
+                  child: Container(
+                    width: 64,
+                    height: 64,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: Colors.white.withOpacity(0.10),
+                      border: Border.all(color: theme.accentGold, width: 1.5),
+                      boxShadow: [
+                        BoxShadow(
+                          color: theme.accentGold.withOpacity(0.25),
+                          blurRadius: 24,
+                          spreadRadius: 1,
+                        ),
+                      ],
+                    ),
+                    child: Icon(icon, color: theme.accentGold, size: 28),
+                  ),
+                ),
               ),
             ),
           ),
-        ),
+          SliverPadding(
+            padding: EdgeInsets.fromLTRB(
+              16,
+              16,
+              16,
+              32 + MediaQuery.of(context).padding.bottom,
+            ),
+            sliver: SliverToBoxAdapter(
+              child: Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(18),
+                decoration: BoxDecoration(
+                  color: theme.cardBg,
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: theme.border, width: 1),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.05),
+                      blurRadius: 14,
+                      offset: const Offset(0, 5),
+                    ),
+                  ],
+                ),
+                child: Text(
+                  content ?? "No data available",
+                  textAlign: TextAlign.justify,
+                  style: TextStyle(
+                    fontSize: 14.5,
+                    height: 1.7,
+                    color: theme.textMain,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

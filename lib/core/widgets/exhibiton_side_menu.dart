@@ -717,7 +717,9 @@ class ExhibitionSideMenu extends StatelessWidget {
           _header(context),
           Expanded(
             child: ListView(
-              padding: EdgeInsets.zero,
+              padding: EdgeInsets.only(
+                bottom: 16.h + MediaQuery.of(context).padding.bottom,
+              ),
               children: [
                 _section(context, "Exhibition"),
                 Align(
@@ -782,6 +784,7 @@ class ExhibitionSideMenu extends StatelessWidget {
                   "About App",
                   "This app helps users explore exhibitions and exhibitors easily.",
                 ),
+                SizedBox(height: 24.h),
               ],
             ),
           ),

@@ -138,6 +138,9 @@ class ApiConstants {
   /// POST  body: x-www-form-urlencoded { email, otp }
   static const String verifyForgotPass = "$baseApi/api/app/verify-forgot-password";
 
+  /// DELETE  body: { password }  header: Authorization: Bearer <token>
+  static const String deleteAccount = "$baseApi/api/account";
+
   // ── Utility ───────────────────────────────────────────────
   /// Resolves a possibly-relative media path into an absolute URL.
   /// Safe to call on a value that's already an absolute URL — it's

@@ -113,6 +113,9 @@ class AddExhibitionViewModel extends StateNotifier<AddExhibitionState> {
     if (exhibitionNameController.text.trim().isEmpty) {
       return "Exhibition name is required";
     }
+    if (categoryController.text.trim().isEmpty) {
+      return "Category is required";
+    }
     if (venueController.text.trim().isEmpty) {
       return "Venue is required";
     }
@@ -143,6 +146,29 @@ class AddExhibitionViewModel extends StateNotifier<AddExhibitionState> {
     }
     if (endDate!.isBefore(startDate!)) {
       return "End date cannot be before the start date";
+    }
+
+    return null;
+  }
+
+  /// Returns an error message if step 2's (Media) required fields aren't
+  /// filled in correctly, or null if the step is good to advance from.
+  String? validateStepTwo() {
+    final hasImage = state.exhibition.exhibitionImage != null ||
+        (state.exhibition.exhibitionImageUrl?.trim().isNotEmpty ?? false);
+
+    if (!hasImage) {
+      return "Exhibition image is required";
+    }
+
+    return null;
+  }
+
+  /// Returns an error message if step 3's (Details) required fields aren't
+  /// filled in correctly, or null if the step is good to advance from.
+  String? validateStepThree() {
+    if (aboutExhibitionController.text.trim().isEmpty) {
+      return "About exhibition is required";
     }
 
     return null;
@@ -266,7 +292,7 @@ class AddExhibitionViewModel extends StateNotifier<AddExhibitionState> {
     } catch (e) {
       state = state.copyWith(
         isLoading: false,
-        errorMessage: e.toString(),
+        errorMessage: e.toString().replaceFirst('Exception: ', ''),
       );
 
       return false;

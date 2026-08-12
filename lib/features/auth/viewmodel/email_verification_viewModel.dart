@@ -2,27 +2,33 @@ import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_sm_practise/core/network/api_constants.dart';
+import 'package:riverpod_sm_practise/features/auth/model/user_model.dart';
+import 'package:riverpod_sm_practise/features/auth/presentation/save_login_data.dart';
 
 class EmailVerificationState {
   final bool isLoading;
   final String otp;
   final String? errorMessage;
+  final UserModel? user;
 
   const EmailVerificationState({
     this.isLoading = false,
     this.otp = '',
     this.errorMessage,
+    this.user,
   });
 
   EmailVerificationState copyWith({
     bool? isLoading,
     String? otp,
     String? errorMessage,
+    UserModel? user,
   }) {
     return EmailVerificationState(
       isLoading: isLoading ?? this.isLoading,
       otp: otp ?? this.otp,
       errorMessage: errorMessage,
+      user: user ?? this.user,
     );
   }
 }
@@ -46,6 +52,7 @@ class EmailVerificationViewModel
   Future<bool> verifyOtp({
     required String otp,
     required String userId,
+    required String email,
   }) async {
     // ✅ Validate OTP before making API call
     if (otp.isEmpty || otp.length < 6) {
@@ -87,7 +94,17 @@ class EmailVerificationViewModel
       // Your API returns: { "success": true, "message": "Account verified successfully!", "token": "..." }
       if (response.statusCode == 200 && data['success'] == true) {
         print('[OTP] Verification SUCCESS');
-        state = state.copyWith(isLoading: false);
+
+        // ✅ Persist the session so the app doesn't think we're logged
+        // out the moment we hit an authenticated screen (e.g. Profile).
+        final user = UserModel.fromJson({
+          'userId': userId,
+          'email': email,
+          ...data,
+        });
+        await SessionManager.saveUser(user);
+
+        state = state.copyWith(isLoading: false, user: user);
         return true;
       } else {
         final errMsg = data['message'] ?? "OTP verification failed";

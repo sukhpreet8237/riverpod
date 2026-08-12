@@ -17,8 +17,11 @@ import 'package:riverpod_sm_practise/features/auth/presentation/explore_widgets/
 import 'package:riverpod_sm_practise/features/auth/presentation/explore_widgets/explore_media.dart';
 import 'package:riverpod_sm_practise/features/auth/presentation/explore_widgets/explore_search.dart';
 import 'package:riverpod_sm_practise/features/auth/presentation/location_filter_sheet.dart';
+import 'package:riverpod_sm_practise/features/auth/presentation/organiser_permission_dialog.dart';
 import 'package:riverpod_sm_practise/features/auth/viewmodel/exhibition_viewmodel.dart';
+import 'package:riverpod_sm_practise/features/auth/viewmodel/login_viewmodel.dart';
 import 'package:riverpod_sm_practise/features/auth/viewmodel/news_viewmodel.dart';
+import 'package:riverpod_sm_practise/features/add_exhibition/addexhibitionscreen.dart';
 
 // =============================================================================
 // MAIN SCREEN
@@ -131,6 +134,21 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen>
     );
   }
 
+  void _onAddExhibitionTap() {
+    final role = ref.read(loginViewModelProvider).user?.role ?? "visitor";
+    if (role == "ORGANISER") {
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (_) => const AddExhibitionScreen()),
+      );
+    } else {
+      showDialog(
+        context: context,
+        builder: (_) => const OrganiserPermissionDialog(),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = context.appTheme;
@@ -196,6 +214,16 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen>
                         ongoingCount: state.ongoingTotal,
                         upcomingCount: state.upcomingTotal,
                         previousCount: state.previousTotal,
+                      ))),
+
+              // Add Exhibition CTA
+              SliverToBoxAdapter(
+                  child: _Entrance(
+                      c: _entranceController,
+                      d: 0.20,
+                      child: AddExhibitionBanner(
+                        theme: theme,
+                        onTap: _onAddExhibitionTap,
                       ))),
 
               // Trending Now

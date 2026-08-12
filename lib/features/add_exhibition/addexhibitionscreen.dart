@@ -12,6 +12,7 @@ import 'package:riverpod_sm_practise/features/add_exhibition/step_five_preview.d
 import 'package:riverpod_sm_practise/features/add_exhibition/step_four_organiser.dart';
 import 'package:riverpod_sm_practise/features/add_exhibition/step_three_details.dart';
 import 'package:riverpod_sm_practise/features/add_exhibition/steptwomediaupload.dart';
+import 'package:riverpod_sm_practise/features/auth/viewmodel/location_viewmodel.dart';
 import 'package:riverpod_sm_practise/features/auth/viewmodel/login_viewmodel.dart';
 
 class AddExhibitionScreen extends ConsumerStatefulWidget {
@@ -55,7 +56,15 @@ class _AddExhibitionScreenState extends ConsumerState<AddExhibitionScreen> {
 
     final theme = context.appTheme;
 
-    return Scaffold(
+    return ProviderScope(
+      // Fresh, screen-scoped country/state/city selection so this form
+      // never inherits (or leaks into) the global location filter's state.
+      overrides: [
+        locationProvider.overrideWith(
+          (ref) => LocationViewModel(ref.read(locationRepositoryProvider)),
+        ),
+      ],
+      child: Scaffold(
 
       backgroundColor:
       theme.bg,
@@ -80,7 +89,12 @@ class _AddExhibitionScreenState extends ConsumerState<AddExhibitionScreen> {
 
       body:Padding(
 
-        padding:EdgeInsets.all(20.w),
+        padding:EdgeInsets.fromLTRB(
+          20.w,
+          20.w,
+          20.w,
+          20.w + MediaQuery.of(context).padding.bottom,
+        ),
 
         child:Column(
 
@@ -213,12 +227,22 @@ class _AddExhibitionScreenState extends ConsumerState<AddExhibitionScreen> {
 
                       final vm = ref.read(addExhibitionViewModelProvider.notifier);
 
-                      if (state.currentStep == 0) {
-                        final validationError = vm.validateStepOne();
-                        if (validationError != null) {
-                          AppToast.error(context, validationError);
-                          return;
-                        }
+                      String? validationError;
+                      switch (state.currentStep) {
+                        case 0:
+                          validationError = vm.validateStepOne();
+                          break;
+                        case 1:
+                          validationError = vm.validateStepTwo();
+                          break;
+                        case 2:
+                          validationError = vm.validateStepThree();
+                          break;
+                      }
+
+                      if (validationError != null) {
+                        AppToast.error(context, validationError);
+                        return;
                       }
 
                       if (state.currentStep != 4) {
@@ -264,6 +288,7 @@ class _AddExhibitionScreenState extends ConsumerState<AddExhibitionScreen> {
 
       ),
 
+      ),
     );
 
   }

@@ -18,8 +18,6 @@ class AllCompaniesScreen extends ConsumerStatefulWidget {
 }
 
 class _AllCompaniesScreenState extends ConsumerState<AllCompaniesScreen> {
-  bool _isGridView = true;
-
   @override
   Widget build(BuildContext context) {
     final companiesState = ref.watch(companyListProvider(widget.exhibitionId));
@@ -42,15 +40,6 @@ class _AllCompaniesScreenState extends ConsumerState<AllCompaniesScreen> {
                 onTap: () => Navigator.pop(context),
               ),
             ),
-            actions: [
-              Padding(
-                padding: EdgeInsets.only(right: 12.w, top: 6.h, bottom: 6.h),
-                child: PremiumNavButton(
-                  icon: _isGridView ? Icons.view_agenda_rounded : Icons.grid_view_rounded,
-                  onTap: () => setState(() => _isGridView = !_isGridView),
-                ),
-              ),
-            ],
             flexibleSpace: FlexibleSpaceBar(
               titlePadding: EdgeInsets.only(left: 56.w, bottom: 16.h, right: 56.w),
               title: Text(
@@ -93,7 +82,7 @@ class _AllCompaniesScreenState extends ConsumerState<AllCompaniesScreen> {
               }
               return SliverPadding(
                 padding: EdgeInsets.all(16.w),
-                sliver: _isGridView ? _buildGridSliver(companies) : _buildListSliver(companies),
+                sliver: _buildGridSliver(companies),
               );
             },
             loading: () => const SliverFillRemaining(child: PremiumLoader()),
@@ -137,19 +126,6 @@ class _AllCompaniesScreenState extends ConsumerState<AllCompaniesScreen> {
     );
   }
 
-  // ================= LIST VIEW =================
-
-  Widget _buildListSliver(List<Company> companies) {
-    return SliverList(
-      delegate: SliverChildBuilderDelegate(
-        (_, index) => Padding(
-          padding: EdgeInsets.only(bottom: 12.h),
-          child: _ListCompanyCard(company: companies[index]),
-        ),
-        childCount: companies.length,
-      ),
-    );
-  }
 }
 
 class _GridCompanyCard extends StatelessWidget {
@@ -260,91 +236,3 @@ class _GridCompanyCard extends StatelessWidget {
   }
 }
 
-class _ListCompanyCard extends StatelessWidget {
-  final Company company;
-  const _ListCompanyCard({required this.company});
-
-  @override
-  Widget build(BuildContext context) {
-    final imageUrl = company.imageUrl;
-    final theme = context.appTheme;
-
-    return GestureDetector(
-      onTap: () => Navigator.push(
-        context,
-        MaterialPageRoute(builder: (_) => CompanyDetailScreen(companyId: company.id)),
-      ),
-      child: Container(
-        height: 118.h,
-        decoration: BoxDecoration(
-          color: theme.cardBg,
-          borderRadius: BorderRadius.circular(18.r),
-          border: Border.all(color: theme.border, width: 1),
-          boxShadow: [
-            BoxShadow(
-              color: theme.primary.withOpacity(0.08),
-              blurRadius: 14,
-              offset: const Offset(0, 5),
-            ),
-          ],
-        ),
-        child: Row(
-          children: [
-            ClipRRect(
-              borderRadius: BorderRadius.horizontal(left: Radius.circular(18.r)),
-              child: ApiImage(
-                imageUrl: imageUrl,
-                width: 108.w,
-                height: double.infinity,
-                fit: BoxFit.cover,
-              ),
-            ),
-            Expanded(
-              child: Padding(
-                padding: EdgeInsets.all(12.w),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      company.name,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 14.sp,
-                        fontWeight: FontWeight.w800,
-                        color: theme.textMain,
-                      ),
-                    ),
-                    Wrap(
-                      spacing: 8.w,
-                      runSpacing: 4.h,
-                      children: [
-                        PremiumChip(
-                          icon: Icons.storefront_outlined,
-                          label: company.nature,
-                          color: theme.accent,
-                          maxWidth: 140.w,
-                        ),
-                        if (company.stallNo != null && company.stallNo!.isNotEmpty)
-                          PremiumChip(
-                            icon: Icons.pin_drop_outlined,
-                            label: 'Stall ${company.stallNo}',
-                            color: theme.accentGold,
-                          ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            Padding(
-              padding: EdgeInsets.only(right: 12.w),
-              child: Icon(Icons.arrow_forward_ios_rounded, size: 13, color: theme.textSecondary),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}

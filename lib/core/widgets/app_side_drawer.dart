@@ -476,11 +476,15 @@ import 'package:riverpod_sm_practise/features/auth/presentation/all_events_scree
 import 'package:riverpod_sm_practise/features/auth/presentation/news_feed_screen.dart';
 import 'package:riverpod_sm_practise/features/auth/presentation/organiser_permission_dialog.dart';
 import 'package:riverpod_sm_practise/features/auth/viewmodel/login_viewmodel.dart';
+import 'package:riverpod_sm_practise/features/auth/model/user_model.dart';
 import 'package:riverpod_sm_practise/features/exhibition_services/exhibition_services_Screen.dart';
-import 'package:riverpod_sm_practise/features/profile_qr/profile_qr_screen.dart';
+import 'package:riverpod_sm_practise/features/scanner/qr_scanner_screen.dart';
 // import 'package:google_fonts/google_fonts.dart';
 import '../../features/auth/presentation/become_organiser_Screen.dart';
 import 'app_toast.dart';
+import 'delete_account_sheet.dart';
+
+const _dangerColor = Color(0xFFD94F4F);
 
 /// ── NEW THEME COLORS ────────────────────────────────────────────────────
 
@@ -509,7 +513,12 @@ class AppSideDrawer extends ConsumerWidget {
           // ── MENU BODY ──────────────────────────────────────────
           Expanded(
             child: ListView(
-              padding: EdgeInsets.fromLTRB(14.w, 16.h, 14.w, 16.h),
+              padding: EdgeInsets.fromLTRB(
+                14.w,
+                16.h,
+                14.w,
+                16.h + MediaQuery.of(context).padding.bottom,
+              ),
               children: [
                 _SectionLabel('Account'),
                 _DrawerTile(icon: Icons.person_outline,       title: 'User Profile',   onTap: () {
@@ -517,24 +526,27 @@ class AppSideDrawer extends ConsumerWidget {
                   Navigator.pop(context);
                   context.push("/User-Profile");
                 }),
+                _CompleteProfileTile(
+                  user: loginState.user,
+                  onTap: () {
+                    Navigator.pop(context);
+                    context.push("/User-Profile");
+                  },
+                ),
                 _DrawerTile(icon: Icons.bookmark_border,      title: 'Saved',          onTap: () {
                   Navigator.pop(context);
                   context.push("/Wishlist");
 
                 }),
-                _DrawerTile(icon: Icons.account_circle_outlined, title: 'Profile QR', onTap: () {
+                _DrawerTile(icon: Icons.qr_code_scanner_rounded, title: 'Scan QR / Barcode', onTap: () {
                   Navigator.pop(context);
                   Navigator.push(
-                    context,PageRouteBuilder(pageBuilder:(_, a, __) => const ProfileQRScreen(),
-                    transitionsBuilder: (_, a, __, child) => FadeTransition(
-                      opacity: CurvedAnimation(parent: a, curve: Curves.easeOut),
-                      child:   child,
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const QrScannerScreen(),
                     ),
-                    transitionDuration: const Duration(milliseconds: 260),
-                  ),
                   );
-                },),
-
+                }),
                 _OrnamentDivider(),
                 _SectionLabel("Business"),
                 _DrawerTile(
@@ -607,13 +619,21 @@ class AppSideDrawer extends ConsumerWidget {
 
                       AppToast.success(context, "Role changed to $selectedRole");
 
+                      if (selectedRole == "ORGANISER") {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const AddExhibitionScreen(),
+                          ),
+                        );
+                      }
+
                     }
 
                   },
                 ),
 
                 _SectionLabel('Explore'),
-                _DrawerTile(icon: Icons.event,title: 'Exhibitions',         onTap: () {}),
                 _DrawerTile(
                   icon:  Icons.design_services_outlined,
                   title: 'Exhibition Services',
@@ -661,6 +681,24 @@ class AppSideDrawer extends ConsumerWidget {
                   Navigator.pop(context);
                   context.push('/Whyexhibitdetail');
                 }),
+
+                _OrnamentDivider(),
+                _SectionLabel('Danger Zone'),
+                _DrawerTile(
+                  icon: Icons.delete_outline_rounded,
+                  title: 'Delete Account',
+                  iconColor: _dangerColor,
+                  titleColor: _dangerColor,
+                  onTap: () {
+                    Navigator.pop(context);
+                    showModalBottomSheet(
+                      context: context,
+                      isScrollControlled: true,
+                      backgroundColor: Colors.transparent,
+                      builder: (_) => const DeleteAccountSheet(),
+                    );
+                  },
+                ),
 
                 SizedBox(height: 24.h),
 
@@ -861,21 +899,112 @@ class _OrnamentDivider extends StatelessWidget {
   }
 }
 
-// ── DRAWER TILE ────────────────────────────────────────────────────────────
-class _DrawerTile extends StatelessWidget {
-  final IconData icon;
-  final String title;
+// ── COMPLETE PROFILE TILE ────────────────────────────────────────────────
+class _CompleteProfileTile extends StatelessWidget {
+  final UserModel? user;
   final VoidCallback onTap;
 
-  const _DrawerTile({
-    required this.icon,
-    required this.title,
+  const _CompleteProfileTile({
+    required this.user,
     required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
     final theme = context.appTheme;
+    final pct = user?.completionRatio ?? 0.0;
+    final isComplete = user?.isProfileComplete ?? false;
+    final badgeColor = isComplete
+        ? theme.sage
+        : pct > 0.6
+            ? theme.accentGold
+            : _dangerColor;
+
+    return Padding(
+      padding: EdgeInsets.only(bottom: 4.h),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(12.r),
+          onTap: onTap,
+          splashColor: theme.primary.withOpacity(0.06),
+          highlightColor: theme.primary.withOpacity(0.04),
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 9.h),
+            child: Row(
+              children: [
+                Container(
+                  width: 36,
+                  height: 36,
+                  decoration: BoxDecoration(
+                    color: badgeColor.withOpacity(0.10),
+                    borderRadius: BorderRadius.circular(10.r),
+                    border: Border.all(color: badgeColor.withOpacity(0.15), width: 1),
+                  ),
+                  child: Icon(
+                    isComplete
+                        ? Icons.verified_outlined
+                        : Icons.account_circle_outlined,
+                    size: 17,
+                    color: badgeColor,
+                  ),
+                ),
+                SizedBox(width: 13.w),
+                Expanded(
+                  child: Text(
+                    'Complete Your Profile',
+                    style: TextStyle(
+                      fontSize: 13.sp,
+                      fontWeight: FontWeight.w600,
+                      color: theme.textMain,
+                      letterSpacing: 0.1,
+                    ),
+                  ),
+                ),
+                Container(
+                  padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+                  decoration: BoxDecoration(
+                    color: badgeColor.withOpacity(0.12),
+                    borderRadius: BorderRadius.circular(20.r),
+                  ),
+                  child: Text(
+                    isComplete ? 'Done' : '${(pct * 100).toInt()}%',
+                    style: TextStyle(
+                      fontSize: 10.sp,
+                      fontWeight: FontWeight.w800,
+                      color: badgeColor,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// ── DRAWER TILE ────────────────────────────────────────────────────────────
+class _DrawerTile extends StatelessWidget {
+  final IconData icon;
+  final String title;
+  final VoidCallback onTap;
+  final Color? iconColor;
+  final Color? titleColor;
+
+  const _DrawerTile({
+    required this.icon,
+    required this.title,
+    required this.onTap,
+    this.iconColor,
+    this.titleColor,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = context.appTheme;
+    final resolvedIconColor = iconColor ?? theme.primaryAccent;
     return Padding(
       padding: EdgeInsets.only(bottom: 4.h),
       child: Material(
@@ -894,14 +1023,14 @@ class _DrawerTile extends StatelessWidget {
                   width: 36,
                   height: 36,
                   decoration: BoxDecoration(
-                    color: theme.primary.withOpacity(0.07),
+                    color: resolvedIconColor.withOpacity(0.07),
                     borderRadius: BorderRadius.circular(10.r),
                     border: Border.all(
-                      color: theme.primaryAccent.withOpacity(0.10),
+                      color: resolvedIconColor.withOpacity(0.10),
                       width: 1,
                     ),
                   ),
-                  child: Icon(icon, size: 17, color: theme.primaryAccent),
+                  child: Icon(icon, size: 17, color: resolvedIconColor),
                 ),
                 SizedBox(width: 13.w),
                 Expanded(
@@ -910,7 +1039,7 @@ class _DrawerTile extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 13.sp,
                       fontWeight: FontWeight.w600,
-                      color: theme.textMain,
+                      color: titleColor ?? theme.textMain,
                       letterSpacing: 0.1,
                     ),
                   ),

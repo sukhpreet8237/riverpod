@@ -123,6 +123,7 @@ class MonthlyState {
   final List<Exhibition> exhibitions;
   final int page;
   final int totalPages;
+  final int total;
 
   const MonthlyState({
     this.isLoading = false,
@@ -131,6 +132,7 @@ class MonthlyState {
     this.exhibitions = const [],
     this.page = 1,
     this.totalPages = 1,
+    this.total = 0,
   });
 
   MonthlyState copyWith({
@@ -140,6 +142,7 @@ class MonthlyState {
     List<Exhibition>? exhibitions,
     int? page,
     int? totalPages,
+    int? total,
   }) {
     return MonthlyState(
       isLoading: isLoading ?? this.isLoading,
@@ -148,6 +151,7 @@ class MonthlyState {
       exhibitions: exhibitions ?? this.exhibitions,
       page: page ?? this.page,
       totalPages: totalPages ?? this.totalPages,
+      total: total ?? this.total,
     );
   }
 }
@@ -173,6 +177,7 @@ class MonthlyViewModel extends StateNotifier<MonthlyState> {
         exhibitions: response.data,
         page: response.page,
         totalPages: response.totalPages,
+        total: response.total,
       );
     } catch (e) {
       state = state.copyWith(isLoading: false, error: e.toString());
@@ -194,6 +199,7 @@ class MonthlyViewModel extends StateNotifier<MonthlyState> {
         exhibitions: [...state.exhibitions, ...response.data],
         page: response.page,
         totalPages: response.totalPages,
+        total: response.total,
       );
     } catch (e) {
       state = state.copyWith(isLoadingMore: false, error: e.toString());

@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:riverpod_sm_practise/core/network/image_builder.dart';
 import 'package:riverpod_sm_practise/core/theme/app_colors.dart';
+import 'package:riverpod_sm_practise/core/widgets/app_toast.dart';
 import 'package:riverpod_sm_practise/core/widgets/company_side_menu.dart';
 import 'package:riverpod_sm_practise/core/widgets/premium_detail_widgets.dart';
 import 'package:riverpod_sm_practise/features/auth/model/company_modeel.dart';
@@ -19,31 +20,52 @@ class CompanyDetailScreen extends ConsumerWidget {
 
   const CompanyDetailScreen({super.key, required this.companyId});
 
-  Future<void> _launchUrl(String url) async {
+  Future<void> _launchUrl(BuildContext context, String url) async {
     if (url.isEmpty) return;
     String finalUrl = url;
     if (!url.startsWith('http://') && !url.startsWith('https://')) {
       finalUrl = 'https://$url';
     }
-    final Uri uri = Uri.parse(finalUrl);
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    final uri = Uri.parse(finalUrl);
+    try {
+      final launched = await launchUrl(uri, mode: LaunchMode.externalApplication);
+      if (!launched && context.mounted) {
+        AppToast.error(context, "Couldn't open the website.");
+      }
+    } catch (_) {
+      if (context.mounted) {
+        AppToast.error(context, "Couldn't open the website.");
+      }
     }
   }
 
-  Future<void> _makePhoneCall(String phoneNumber) async {
+  Future<void> _makePhoneCall(BuildContext context, String phoneNumber) async {
     if (phoneNumber.isEmpty) return;
-    final Uri uri = Uri.parse('tel:$phoneNumber');
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri);
+    final uri = Uri.parse('tel:$phoneNumber');
+    try {
+      final launched = await launchUrl(uri);
+      if (!launched && context.mounted) {
+        AppToast.error(context, "No dialer app found on this device.");
+      }
+    } catch (_) {
+      if (context.mounted) {
+        AppToast.error(context, "No dialer app found on this device.");
+      }
     }
   }
 
-  Future<void> _sendEmail(String email) async {
+  Future<void> _sendEmail(BuildContext context, String email) async {
     if (email.isEmpty) return;
-    final Uri uri = Uri.parse('mailto:$email');
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri);
+    final uri = Uri.parse('mailto:$email');
+    try {
+      final launched = await launchUrl(uri);
+      if (!launched && context.mounted) {
+        AppToast.error(context, "No email app found on this device.");
+      }
+    } catch (_) {
+      if (context.mounted) {
+        AppToast.error(context, "No email app found on this device.");
+      }
     }
   }
 
@@ -59,30 +81,108 @@ class CompanyDetailScreen extends ConsumerWidget {
       drawer: companyState.maybeWhen(
         data: (company) => CompanySideMenu(
           company: company,
-          onLaunchUrl: _launchUrl,
-          onPhoneCall: _makePhoneCall,
-          onEmail: _sendEmail,
+          onLaunchUrl: (url) => _launchUrl(context, url),
+          onPhoneCall: (phone) => _makePhoneCall(context, phone),
+          onEmail: (email) => _sendEmail(context, email),
         ),
         orElse: () => null,
       ),
       body: companyState.when(
         loading: () => const PremiumLoader(),
-        error: (e, _) => _errorState(e, theme),
+        error: (e, _) => _CompanyErrorState(
+          error: e,
+          onRetry: () => ref.invalidate(companyDetailProvider(companyId)),
+        ),
         data: (company) => _CompanyDetailBody(
           company: company,
           companyId: companyId,
           scaffoldKey: scaffoldKey,
-          onLaunchUrl: _launchUrl,
-          onPhoneCall: _makePhoneCall,
-          onEmail: _sendEmail,
+          onLaunchUrl: (url) => _launchUrl(context, url),
+          onPhoneCall: (phone) => _makePhoneCall(context, phone),
+          onEmail: (email) => _sendEmail(context, email),
         ),
       ),
     );
   }
+}
 
-  Widget _errorState(Object err, AppTheme theme) {
+// ─────────────────────────────────────────────────────────────────────────────
+// ERROR STATE
+// ─────────────────────────────────────────────────────────────────────────────
+class _CompanyErrorState extends StatelessWidget {
+  final Object error;
+  final VoidCallback onRetry;
+  const _CompanyErrorState({required this.error, required this.onRetry});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return Center(
-      child: Text('Error: $err', style: TextStyle(color: theme.textSecondary, fontSize: 13.sp)),
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 32.w),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 72.w,
+              height: 72.w,
+              decoration: BoxDecoration(
+                color: theme.accent.withOpacity(0.10),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(Icons.error_outline_rounded, color: theme.accent, size: 32.sp),
+            ),
+            SizedBox(height: 18.h),
+            Text(
+              'Could not load company',
+              style: TextStyle(
+                fontSize: 16.sp,
+                fontWeight: FontWeight.w800,
+                color: theme.textMain,
+              ),
+            ),
+            SizedBox(height: 8.h),
+            Text(
+              error.toString(),
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 12.sp, color: theme.textSecondary, height: 1.5),
+            ),
+            SizedBox(height: 24.h),
+            GestureDetector(
+              onTap: onRetry,
+              child: Container(
+                padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 13.h),
+                decoration: BoxDecoration(
+                  gradient: theme.navyGradient,
+                  borderRadius: BorderRadius.circular(14.r),
+                  boxShadow: [
+                    BoxShadow(
+                      color: theme.primary.withOpacity(0.28),
+                      blurRadius: 14,
+                      offset: const Offset(0, 6),
+                    ),
+                  ],
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(Icons.refresh_rounded, color: theme.accentGold, size: 16.sp),
+                    SizedBox(width: 8.w),
+                    Text(
+                      'Try Again',
+                      style: TextStyle(
+                        fontSize: 13.sp,
+                        fontWeight: FontWeight.w700,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -308,18 +408,18 @@ class _CompanyHero extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
+                Wrap(
+                  spacing: 8.w,
+                  runSpacing: 8.h,
                   children: [
                     SolidBadge(label: company.nature.isNotEmpty ? company.nature : 'Exhibitor'),
-                    if (company.stallNo != null && company.stallNo!.isNotEmpty) ...[
-                      SizedBox(width: 8.w),
+                    if (company.stallNo != null && company.stallNo!.isNotEmpty)
                       SolidBadge(
                         label: (company.hallNo?.isNotEmpty ?? false)
                             ? '${company.hallNo} · Stall ${company.stallNo}'
                             : 'Stall ${company.stallNo}',
                         color: theme.accentGold,
                       ),
-                    ],
                   ],
                 ),
                 SizedBox(height: 10.h),
@@ -415,9 +515,24 @@ class _ProductsSection extends ConsumerWidget {
             padding: EdgeInsets.symmetric(vertical: 24),
             child: PremiumLoader(),
           ),
-          error: (err, stack) => Text(
-            'Error loading products: $err',
-            style: TextStyle(color: theme.accent, fontSize: 12.sp),
+          error: (err, stack) => Padding(
+            padding: EdgeInsets.symmetric(vertical: 20.h),
+            child: Row(
+              children: [
+                Icon(Icons.error_outline_rounded, size: 15.sp, color: theme.accent),
+                SizedBox(width: 8.w),
+                Expanded(
+                  child: Text(
+                    'Could not load products',
+                    style: TextStyle(
+                      color: theme.textSecondary,
+                      fontSize: 12.sp,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ],

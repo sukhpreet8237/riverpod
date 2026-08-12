@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:riverpod_sm_practise/core/theme/app_colors.dart';
+import 'package:riverpod_sm_practise/core/widgets/app_toast.dart';
+import 'package:riverpod_sm_practise/core/widgets/premium_detail_widgets.dart';
 import 'package:riverpod_sm_practise/features/auth/presentation/News_deatil_Screen.dart';
 import 'package:riverpod_sm_practise/features/auth/viewmodel/news_viewmodel.dart';
 import 'package:video_player/video_player.dart';
@@ -33,7 +35,7 @@ class _PremiumAdvertisementVideoState
     super.initState();
     controller = VideoPlayerController.networkUrl(
         Uri.parse(
-            'https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4'));
+            'https://assets.mixkit.co/videos/22193/22193-720.mp4'));
     _initVideo();
   }
 
@@ -207,36 +209,198 @@ class _PremiumAdvertisementVideoState
 
 class AdvertisementDetailScreen extends StatelessWidget {
   const AdvertisementDetailScreen({super.key});
+
+  static const _highlights = [
+    (Icons.memory_rounded, 'Technology'),
+    (Icons.lightbulb_outline_rounded, 'Innovation'),
+    (Icons.smart_toy_outlined, 'AI & Robotics'),
+    (Icons.rocket_launch_outlined, 'Startups'),
+    (Icons.groups_outlined, 'Networking'),
+  ];
+
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
     return Scaffold(
-      backgroundColor: const Color(0xFF0F0F0F),
-      appBar: AppBar(
-          backgroundColor: const Color(0xFF0F0F0F),
-          elevation: 0,
-          iconTheme: const IconThemeData(color: Colors.white)),
-      body: Padding(
-        padding: EdgeInsets.all(kH.w),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('Dubai Expo 2026',
-                style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 28.sp,
-                    fontWeight: FontWeight.w800)),
-            SizedBox(height: 14.h),
-            Text(
-                "Experience one of the world's largest global business exhibitions with technology, innovation, AI, robotics, startups, and international networking opportunities.",
-                style: TextStyle(
-                    color: Colors.white60,
-                    fontSize: 14.sp,
-                    height: 1.7)),
-          ],
-        ),
+      backgroundColor: theme.bg,
+      body: CustomScrollView(
+        physics: const BouncingScrollPhysics(),
+        slivers: [
+          SliverAppBar(
+            expandedHeight: 260.h,
+            pinned: true,
+            backgroundColor: theme.primary,
+            leading: Padding(
+              padding: EdgeInsets.all(8.w),
+              child: PremiumNavButton(
+                icon: Icons.arrow_back_ios_new_rounded,
+                onTap: () => Navigator.pop(context),
+              ),
+            ),
+            flexibleSpace: FlexibleSpaceBar(
+              background: _AdHeroSection(theme: theme),
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(20.w, 20.h, 20.w,
+                  40.h + MediaQuery.of(context).padding.bottom),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  PremiumInfoCard(
+                    accentColor: theme.accent,
+                    icon: Icons.location_on_rounded,
+                    title: 'Venue',
+                    value: 'Dubai World Trade Centre, UAE',
+                  ),
+                  PremiumInfoCard(
+                    accentColor: theme.accentGold,
+                    icon: Icons.calendar_month_rounded,
+                    title: 'Dates',
+                    value: 'March 15 – 20, 2026',
+                  ),
+
+                  SizedBox(height: 10.h),
+                  PremiumSectionHeader(
+                      icon: Icons.category_rounded, title: 'Highlights'),
+                  SizedBox(height: 14.h),
+                  Wrap(
+                    spacing: 8.w,
+                    runSpacing: 8.h,
+                    children: _highlights
+                        .map((h) => PremiumChip(
+                              icon: h.$1,
+                              label: h.$2,
+                              color: theme.primaryAccent,
+                            ))
+                        .toList(),
+                  ),
+
+                  SizedBox(height: 26.h),
+                  PremiumSectionHeader(
+                      icon: Icons.info_outline_rounded, title: 'About the Event'),
+                  SizedBox(height: 14.h),
+                  Text(
+                    "Experience one of the world's largest global business "
+                    "exhibitions, bringing together technology, innovation, "
+                    "AI, robotics, and startups under one roof. Meet industry "
+                    "leaders, discover emerging trends, and build international "
+                    "business connections across five days of dedicated "
+                    "networking, product showcases, and keynote sessions.",
+                    textAlign: TextAlign.justify,
+                    style: TextStyle(
+                        fontSize: 13.5.sp, height: 1.75, color: theme.textMain),
+                  ),
+
+                  SizedBox(height: 28.h),
+                  GestureDetector(
+                    onTap: () => AppToast.info(
+                        context, 'Registration opens soon — stay tuned!'),
+                    child: Container(
+                      width: double.infinity,
+                      padding: EdgeInsets.symmetric(vertical: 16.h),
+                      decoration: BoxDecoration(
+                        gradient: theme.goldGradient,
+                        borderRadius: BorderRadius.circular(16.r),
+                        boxShadow: [
+                          BoxShadow(
+                              color: theme.accentGold.withOpacity(.35),
+                              blurRadius: 16,
+                              offset: const Offset(0, 6)),
+                        ],
+                      ),
+                      alignment: Alignment.center,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.language_rounded,
+                              color: theme.primary, size: 18.sp),
+                          SizedBox(width: 8.w),
+                          Text('Visit Official Website',
+                              style: TextStyle(
+                                  fontSize: 14.sp,
+                                  fontWeight: FontWeight.w800,
+                                  color: theme.primary)),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
+}
+
+class _AdHeroSection extends StatelessWidget {
+  final AppTheme theme;
+  const _AdHeroSection({required this.theme});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(gradient: theme.navyGradient),
+      child: Stack(
+        children: [
+          Positioned(
+            top: -40,
+            right: -40,
+            child: _glow(180.w, theme.accentGold, .10),
+          ),
+          Positioned(
+            bottom: -20,
+            left: -30,
+            child: _glow(140.w, Colors.white, .05),
+          ),
+          SafeArea(
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(24.w, 60.h, 24.w, 24.h),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  SolidBadge(label: 'Featured Partner', color: theme.accentGold),
+                  SizedBox(height: 14.h),
+                  Text(
+                    'Dubai Expo 2026',
+                    style: TextStyle(
+                      fontSize: 30.sp,
+                      fontWeight: FontWeight.w800,
+                      color: Colors.white,
+                      height: 1.1,
+                      letterSpacing: -.5,
+                    ),
+                  ),
+                  SizedBox(height: 8.h),
+                  Text(
+                    'Experience Global Business Exhibitions',
+                    style: TextStyle(
+                      fontSize: 13.sp,
+                      color: Colors.white.withOpacity(.75),
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _glow(double size, Color color, double opacity) => Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: color.withOpacity(opacity),
+        ),
+      );
 }
 
 // =============================================================================

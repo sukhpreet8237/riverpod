@@ -176,6 +176,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_sm_practise/core/network/api_client.dart';
 import 'package:riverpod_sm_practise/features/auth/data/login_repository.dart';
 import 'package:riverpod_sm_practise/features/auth/model/user_model.dart';
+import 'package:riverpod_sm_practise/features/auth/presentation/remember_me_manager.dart';
 import 'package:riverpod_sm_practise/features/auth/presentation/save_login_data.dart';
 import 'package:riverpod_sm_practise/features/auth/wishlist/wishlist_viewmodel.dart';
 
@@ -183,6 +184,8 @@ class LoginState {
   final bool isLoading;
   final bool isPasswordVisible;
   final bool isLoggingOut;
+  final bool isDeletingAccount;
+  final bool rememberMe;
   final String? errorMessage;
   final String? emailError;
   final String? passwordError;
@@ -193,6 +196,8 @@ class LoginState {
     this.isLoading         = false,
     this.isPasswordVisible = false,
     this.isLoggingOut      = false,
+    this.isDeletingAccount = false,
+    this.rememberMe        = false,
     this.errorMessage,
     this.emailError,
     this.passwordError,
@@ -204,6 +209,8 @@ class LoginState {
     bool?      isLoading,
     bool?      isPasswordVisible,
     bool?      isLoggingOut,
+    bool?      isDeletingAccount,
+    bool?      rememberMe,
     String?    errorMessage,
     String?    emailError,
     String?    passwordError,
@@ -214,6 +221,8 @@ class LoginState {
         isLoading:         isLoading         ?? this.isLoading,
         isPasswordVisible: isPasswordVisible ?? this.isPasswordVisible,
         isLoggingOut:      isLoggingOut      ?? this.isLoggingOut,
+        isDeletingAccount: isDeletingAccount ?? this.isDeletingAccount,
+        rememberMe:        rememberMe        ?? this.rememberMe,
         errorMessage:      errorMessage,
         emailError:        emailError,
         passwordError:     passwordError,
@@ -227,7 +236,9 @@ class LoginState {
 class LoginViewModel extends StateNotifier<LoginState> {
   final LoginRepository repository;
   final Ref _ref;
-  LoginViewModel(this.repository, this._ref) : super(const LoginState());
+  LoginViewModel(this.repository, this._ref) : super(const LoginState()) {
+    _loadRememberedCredentials();
+  }
 
   final emailController    = TextEditingController();
   final passwordController = TextEditingController();
@@ -242,7 +253,28 @@ class LoginViewModel extends StateNotifier<LoginState> {
   void togglePasswordVisibility() =>
       state = state.copyWith(isPasswordVisible: !state.isPasswordVisible);
 
+  void toggleRememberMe() =>
+      state = state.copyWith(rememberMe: !state.rememberMe);
+
   void clearError() => state = state.copyWith(errorMessage: null);
+
+  /// Populates in-memory session state from a [UserModel] that was already
+  /// persisted elsewhere (e.g. right after signup's OTP verification),
+  /// so routes reading this provider don't see a "logged out" state until
+  /// the app is restarted.
+  void setSession(UserModel user) {
+    state = state.copyWith(user: user, token: user.token);
+  }
+
+  /// Prefills the form with previously "remembered" credentials, if any.
+  Future<void> _loadRememberedCredentials() async {
+    final saved = await RememberMeManager.getSaved();
+    if (saved == null) return;
+
+    emailController.text = saved.email;
+    passwordController.text = saved.password;
+    state = state.copyWith(rememberMe: true);
+  }
 
   bool validateFields() {
     String? emailError, passwordError;
@@ -320,6 +352,15 @@ class LoginViewModel extends StateNotifier<LoginState> {
       await SessionManager.saveUser(user);
       print('[LoginVM] SUCCESS — userId: ${user.id}, completion: ${(user.completionRatio * 100).toInt()}%');
 
+      if (state.rememberMe) {
+        await RememberMeManager.save(
+          email: emailController.text.trim(),
+          password: passwordController.text.trim(),
+        );
+      } else {
+        await RememberMeManager.clear();
+      }
+
       // Populate the wishlist's savedIds right away so bookmark icons
       // across the app reflect the real saved state immediately after
       // login, instead of staying empty until the user happens to open
@@ -364,10 +405,38 @@ class LoginViewModel extends StateNotifier<LoginState> {
     }
   }
 
+  /// Verifies [password] with the server, then permanently deletes the
+  /// account. Only the account record is removed — content the user
+  /// created (exhibitions/companies/products) is left in place.
+  Future<bool> deleteAccount({required String password}) async {
+    try {
+      state = state.copyWith(isDeletingAccount: true, errorMessage: null);
+
+      await repository.deleteAccount(password: password);
+
+      await SessionManager.clear();
+      await RememberMeManager.clear();
+      _clearSession();
+
+      print('[LoginVM] Account deleted — session and remembered credentials cleared');
+      return true;
+    } catch (e) {
+      print('[LoginVM] deleteAccount ERROR: $e');
+      state = state.copyWith(
+        isDeletingAccount: false,
+        errorMessage: e.toString().replaceFirst('Exception: ', ''),
+      );
+      return false;
+    }
+  }
+
   void _clearSession() {
     state = const LoginState();
     emailController.clear();
     passwordController.clear();
+    // Re-apply remembered credentials (if any) so the login screen still
+    // shows them after a normal logout — only account deletion clears them.
+    _loadRememberedCredentials();
     print('[LoginVM] Session cleared');
   }
 }

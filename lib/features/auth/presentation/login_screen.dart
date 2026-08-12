@@ -67,20 +67,60 @@ class LoginScreen extends ConsumerWidget {
 
                       SizedBox(height: 8.h),
 
-                      /// Forgot Password
-                      Align(
-                        alignment: Alignment.centerRight,
-                        child: GestureDetector(
-                          onTap: () {},
-                          child: Text(
-                            "Forgot Password?",
-                            style: TextStyle(
-                              fontSize: 13.sp,
-                              color: theme.primaryAccent,
-                              fontWeight: FontWeight.w600,
-                            )
+                      /// Remember Me + Forgot Password
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          GestureDetector(
+                            onTap: viewModel.toggleRememberMe,
+                            behavior: HitTestBehavior.opaque,
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                AnimatedContainer(
+                                  duration: const Duration(milliseconds: 180),
+                                  width: 19.w,
+                                  height: 19.w,
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(5.r),
+                                    gradient: state.rememberMe ? theme.goldGradient : null,
+                                    color: state.rememberMe ? null : Colors.transparent,
+                                    border: Border.all(
+                                      color: state.rememberMe
+                                          ? Colors.transparent
+                                          : theme.textSecondary.withOpacity(0.5),
+                                      width: 1.4,
+                                    ),
+                                  ),
+                                  child: state.rememberMe
+                                      ? const Icon(Icons.check_rounded,
+                                          size: 14, color: Colors.white)
+                                      : null,
+                                ),
+                                SizedBox(width: 8.w),
+                                Text(
+                                  "Remember Me",
+                                  style: TextStyle(
+                                    fontSize: 13.sp,
+                                    color: theme.textSecondary,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
+                          GestureDetector(
+                            onTap: () => context.push('/forgot-password'),
+                            child: Text(
+                              "Forgot Password?",
+                              style: TextStyle(
+                                fontSize: 13.sp,
+                                color: theme.primaryAccent,
+                                fontWeight: FontWeight.w600,
+                              )
+                            ),
+                          ),
+                        ],
                       ),
 
                       SizedBox(height: 28.h),
@@ -94,7 +134,13 @@ class LoginScreen extends ConsumerWidget {
                             : () async {
                           FocusScope.of(context).unfocus();
 
-                          if (!viewModel.validateFields()) return;
+                          if (!viewModel.validateFields()) {
+                            AppToast.error(
+                              context,
+                              "Please fix the highlighted fields",
+                            );
+                            return;
+                          }
 
                           final success = await viewModel.loginUser();
 
@@ -110,9 +156,12 @@ class LoginScreen extends ConsumerWidget {
                               ''',
                             );
 
+                            AppToast.success(context, "Login successful");
                             context.pushReplacement('/congratulations');
                           } else {
-                            AppToast.error(context, state.errorMessage ?? "Login failed");
+                            final freshError =
+                                ref.read(loginViewModelProvider).errorMessage;
+                            AppToast.error(context, freshError ?? "Login failed");
                           }
                         },
                       )

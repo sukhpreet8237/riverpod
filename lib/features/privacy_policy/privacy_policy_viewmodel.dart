@@ -32,19 +32,22 @@
 
 
 
+import 'dart:async';
 import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 import 'package:riverpod_sm_practise/features/privacy_policy/privacy_policy_model.dart';
 
 class PrivacyPolicyNotifier extends AsyncNotifier<PrivacyPolicyModel> {
-  static const _apiUrl = 'http://187.77.185.193:8001/api/getprivacy';
+  static const _apiUrl = 'https://api.onexhib.com/api/getprivacy';
 
   @override
   Future<PrivacyPolicyModel> build() => _fetchPolicy();
 
   Future<PrivacyPolicyModel> _fetchPolicy() async {
-    final response = await http.get(Uri.parse(_apiUrl));
+    final response = await http
+        .get(Uri.parse(_apiUrl))
+        .timeout(const Duration(seconds: 15));
 
     if (response.statusCode != 200) {
       throw Exception('HTTP ${response.statusCode}');

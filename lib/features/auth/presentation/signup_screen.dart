@@ -220,6 +220,13 @@ class SignUpScreen extends ConsumerWidget {
 
                       if (!viewModel.validateAllFields(
                           locationState)) {
+                        final validationError =
+                            ref.read(signUpViewModelProvider).errorMessage;
+                        AppToast.error(
+                          context,
+                          validationError ??
+                              "Please fix the highlighted fields",
+                        );
                         return;
                       }
 
@@ -235,19 +242,24 @@ class SignUpScreen extends ConsumerWidget {
                           "Signup Success UserId: $userId",
                         );
 
-                        if (userId != null && context.mounted) {
-                                  context.push(
-                                    '/email',
-                                    extra: {
-                                      "email": viewModel.emailController.text.trim(),
-                                      "userId": userId,
-                                    },
-                                  );
-                                }
+                        AppToast.success(
+                          context,
+                          "Account created! Verify your email to continue.",
+                        );
+
+                        context.push(
+                          '/email',
+                          extra: {
+                            "email": viewModel.emailController.text.trim(),
+                            "userId": userId,
+                          },
+                        );
 
                       } else {
 
-                        AppToast.error(context, state.errorMessage ?? "Signup failed");
+                        final freshError =
+                            ref.read(signUpViewModelProvider).errorMessage;
+                        AppToast.error(context, freshError ?? "Signup failed");
                       }
                     },
                   ),

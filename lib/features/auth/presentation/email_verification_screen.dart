@@ -9,6 +9,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/app_toast.dart';
 import '../../../core/widgets/primary_button.dart';
 import '../viewmodel/email_verification_viewModel.dart';
+import '../viewmodel/login_viewmodel.dart';
 
 class EmailVerificationScreen extends ConsumerWidget {
   final String email;
@@ -226,18 +227,30 @@ class EmailVerificationScreen extends ConsumerWidget {
                 await viewModel.verifyOtp(
                   otp: state.otp,
                   userId: userId,
+                  email: email,
                 );
 
                 if (success &&
                     context.mounted) {
+                  final verifiedUser =
+                      ref.read(emailVerificationProvider).user;
+                  if (verifiedUser != null) {
+                    ref
+                        .read(loginViewModelProvider.notifier)
+                        .setSession(verifiedUser);
+                  }
+                  AppToast.success(context, "Email verified successfully!");
                   context.push(
                     '/congratulations',
                   );
                 } else {
-                  if (state.errorMessage !=
-                      null &&
-                      context.mounted) {
-                    AppToast.error(context, state.errorMessage!);
+                  if (context.mounted) {
+                    final freshError =
+                        ref.read(emailVerificationProvider).errorMessage;
+                    AppToast.error(
+                      context,
+                      freshError ?? "OTP verification failed",
+                    );
 
                     viewModel.clearError();
                   }

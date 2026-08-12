@@ -87,8 +87,8 @@ class _AllEventsScreenState extends ConsumerState<AllEventsScreen> {
         case ExhibitionType.location:
           ref.read(exhibitionProvider.notifier).applyLocationFilter(
             country: widget.filterCountry!,
-            stateCode: widget.filterState!,
-            city: widget.filterCity!,
+            stateCode: widget.filterState,
+            city: widget.filterCity,
           );
           break;
 
@@ -522,7 +522,7 @@ class _AllEventsScreenState extends ConsumerState<AllEventsScreen> {
                   crossAxisCount: 2,
                   crossAxisSpacing: 12.w,
                   mainAxisSpacing: 12.h,
-                  childAspectRatio: .62,
+                  childAspectRatio: .58,
                 ),
               )
             ),

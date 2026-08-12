@@ -9,7 +9,7 @@ class SearchService {
       Uri.parse(_searchUrl),
       headers: {'Content-Type': 'application/x-www-form-urlencoded'},
       body: {'keyword': keyword},
-    );
+    ).timeout(const Duration(seconds: 12));
 
     if (response.statusCode == 200) {
       final data = jsonDecode(response.body);

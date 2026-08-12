@@ -61,17 +61,20 @@ class ExhibitionRepository {
 
   /// ---------------- FILTER ----------------
 
+  /// Filters progressively — only the fields that are provided are sent,
+  /// so selecting country-only, country+state, or all three each narrow
+  /// the results by exactly what was selected.
   Future<List<Exhibition>> filterExhibitions({
     required String country,
-    required String state,
-    required String city,
+    String? state,
+    String? city,
   }) async {
     final response = await _apiClient.post(
       ApiConstants.filterExhibitions,
       {
         "country": country,
-        "state": state,
-        "city": city,
+        if (state != null && state.isNotEmpty) "state": state,
+        if (city != null && city.isNotEmpty) "city": city,
       },
     );
 

@@ -59,7 +59,7 @@ class AppStepIndicator extends StatelessWidget {
                         duration:
                         const Duration(milliseconds:350),
 
-                        curve: Curves.easeOutBack,
+                        curve: Curves.easeOutCubic,
 
                         width:active ? 46.w : 40.w,
 

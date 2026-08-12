@@ -7,6 +7,7 @@ import 'all_companies_screen.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/network/image_builder.dart';
 import '../../../core/widgets/premium_detail_widgets.dart';
+import 'CompanyDetailScreen.dart';
 
 class CompanyListSection extends ConsumerWidget {
   final String exhibitionId;
@@ -90,7 +91,14 @@ class _CompanyPreviewCard extends StatelessWidget {
     final imageUrl = company.imageUrl;
     final theme = context.appTheme;
 
-    return Container(
+    return GestureDetector(
+      onTap: () => Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => CompanyDetailScreen(companyId: company.id),
+        ),
+      ),
+      child: Container(
       width: 158.w,
       decoration: BoxDecoration(
         color: theme.cardBg,
@@ -185,6 +193,7 @@ class _CompanyPreviewCard extends StatelessWidget {
             ),
           ),
         ],
+      ),
       ),
     );
   }

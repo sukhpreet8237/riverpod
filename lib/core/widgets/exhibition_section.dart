@@ -414,9 +414,6 @@
 // typedef PremiumSection   = ExhibitionSection;
 // typedef PremiumEventCard = ExhibitionCard;
 
-
-
-
 // ============================================================
 //  exhibition_section.dart  (UPDATED)
 //  Cards replaced with flat list rows — no images.
@@ -447,9 +444,6 @@ class ExhibitionSection extends StatelessWidget {
   });
 
   @override
-
-
-
   Widget build(BuildContext context) {
     final theme = context.appTheme;
     return Padding(
@@ -494,8 +488,11 @@ class ExhibitionSection extends StatelessWidget {
                         ),
                       ),
                       SizedBox(width: 2.w),
-                      Icon(Icons.arrow_forward_rounded,
-                          size: 13, color: accentColor),
+                      Icon(
+                        Icons.arrow_forward_rounded,
+                        size: 13,
+                        color: accentColor,
+                      ),
                     ],
                   ),
                 ),
@@ -507,34 +504,29 @@ class ExhibitionSection extends StatelessWidget {
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
 
+            child: SizedBox(
+              height: 230.h,
 
-              child: SizedBox(
-                height: 230.h,
+              child: ListView.builder(
+                scrollDirection: Axis.horizontal,
 
-                child: ListView.builder(
-                  scrollDirection: Axis.horizontal,
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
 
-                  padding:
-                  EdgeInsets.symmetric(horizontal: 16.w),
+                physics: const BouncingScrollPhysics(),
 
-                  physics:
-                  const BouncingScrollPhysics(),
+                itemCount: events.length > 10 ? 10 : events.length,
 
-                  itemCount:
-                  events.length > 10 ? 10 : events.length,
+                itemBuilder: (_, index) {
+                  final event = events[index];
 
-                  itemBuilder: (_, index) {
-
-                    final event = events[index];
-
-                    return EventListRow(
-                      event: event,
-                      accentColor: accentColor,
-                      onTap: () => onEventTap?.call(event),
-                    );
-                  },
-                ),
+                  return EventListRow(
+                    event: event,
+                    accentColor: accentColor,
+                    onTap: () => onEventTap?.call(event),
+                  );
+                },
               ),
+            ),
             // child: Column(
             //   children: events
             //       .take(3) // show max 3 on explore screen
@@ -718,7 +710,6 @@ class ExhibitionSection extends StatelessWidget {
 //   }
 // }
 
-
 class EventListRow extends StatelessWidget {
   final Exhibition event;
   final Color accentColor;
@@ -732,8 +723,6 @@ class EventListRow extends StatelessWidget {
   });
 
   @override
-
-
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onTap,
@@ -759,15 +748,9 @@ class EventListRow extends StatelessWidget {
 
           child: Stack(
             children: [
-
-
-
-
               /// IMAGE
               Positioned.fill(
-                child: EventImageWidget(
-                  imageUrl: event.exhibitionUrl ?? '',
-                ),
+                child: EventImageWidget(imageUrl: event.exhibitionUrl ?? ''),
               ),
 
               /// DARK OVERLAY
@@ -790,9 +773,7 @@ class EventListRow extends StatelessWidget {
               Positioned(
                 top: 10.h,
                 right: 10.w,
-                child: LargeBookmarkButton(
-                  exhibitionId: event.id ?? '',
-                ),
+                child: LargeBookmarkButton(exhibitionId: event.id ?? ''),
               ),
 
               /// BADGE
@@ -806,8 +787,7 @@ class EventListRow extends StatelessWidget {
                   ),
                   decoration: BoxDecoration(
                     color: accentColor,
-                    borderRadius:
-                    BorderRadius.circular(30.r),
+                    borderRadius: BorderRadius.circular(30.r),
                   ),
                   child: Text(
                     "LIVE",
@@ -826,16 +806,13 @@ class EventListRow extends StatelessWidget {
                 right: 12.w,
                 bottom: 12.h,
                 child: Column(
-                  crossAxisAlignment:
-                  CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-
                     Flexible(
                       child: Text(
                         event.exhibitionName ?? '',
                         maxLines: 2,
-                        overflow:
-                        TextOverflow.ellipsis,
+                        overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 12.sp,
@@ -845,11 +822,9 @@ class EventListRow extends StatelessWidget {
                       ),
                     ),
 
-                  //  SizedBox(height: 1.h),
-
+                    //  SizedBox(height: 1.h),
                     Row(
                       children: [
-
                         Icon(
                           Icons.calendar_today,
                           color: Colors.white70,
@@ -860,10 +835,7 @@ class EventListRow extends StatelessWidget {
 
                         Expanded(
                           child: Text(
-                            event.startingDate
-                                ?.toString()
-                                .split(' ')
-                                .first ??
+                            event.startingDate?.toString().split(' ').first ??
                                 '',
                             style: TextStyle(
                               color: Colors.white70,
@@ -884,15 +856,9 @@ class EventListRow extends StatelessWidget {
   }
 }
 
-
 // ──────────────────────────────────────────────────────────
 // ALL EVENTS LIST ROW  (AllEventsScreen — after View All)
 // ──────────────────────────────────────────────────────────
-
-
-
-
-
 
 class EventGridCard extends StatelessWidget {
   final Exhibition event;
@@ -916,10 +882,8 @@ class EventGridCard extends StatelessWidget {
     this.onDelete,
   });
 
-
   Widget _placeholder(AppTheme theme) {
-    final firstLetter =
-    (event.exhibitionName?.isNotEmpty ?? false)
+    final firstLetter = (event.exhibitionName?.isNotEmpty ?? false)
         ? event.exhibitionName![0].toUpperCase()
         : 'E';
 
@@ -937,212 +901,183 @@ class EventGridCard extends StatelessWidget {
       ),
     );
   }
+
   @override
-
-
   Widget build(BuildContext context) {
     final theme = context.appTheme;
     final imageUrl = event.exhibitionUrl ?? '';
 
-    return InkWell(
-      borderRadius: BorderRadius.circular(20.r),
-      onTap: onTap,
-      child: Container(
-        decoration: BoxDecoration(
-          color: theme.surface,
-          borderRadius: BorderRadius.circular(20.r),
-          border: Border.all(
-            color: theme.border,
+    // Fixed-aspect-ratio grid card: cap the system font-size scale so
+    // accessibility "large text" settings can't overflow the card height.
+    final cappedTextScaler = MediaQuery.textScalerOf(
+      context,
+    ).clamp(maxScaleFactor: 1.15);
+
+    return MediaQuery(
+      data: MediaQuery.of(context).copyWith(textScaler: cappedTextScaler),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(20.r),
+        onTap: onTap,
+        child: Container(
+          decoration: BoxDecoration(
+            color: theme.surface,
+            borderRadius: BorderRadius.circular(20.r),
+            border: Border.all(color: theme.border),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(.05),
+                blurRadius: 12,
+                offset: const Offset(0, 6),
+              ),
+            ],
           ),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(.05),
-              blurRadius: 12,
-              offset: const Offset(0, 6),
-            ),
-          ],
-        ),
-        child: Column(
-          crossAxisAlignment:
-          CrossAxisAlignment.start,
-          children: [
-
-            /// IMAGE
-            SizedBox(
-              height: 150.h,
-              child: ClipRRect(
-                borderRadius: BorderRadius.vertical(
-                  top: Radius.circular(20.r),
-                ),
-                child: Stack(
-                  children: [
-
-                    Positioned.fill(
-                      child: imageUrl.isNotEmpty
-                          ? Image.network(
-                        imageUrl,
-                        fit: BoxFit.contain,
-                        width: double.infinity,
-                        errorBuilder: (_, __, ___) => _placeholder(theme),
-                      )
-                          : _placeholder(theme),
-                    ),
-
-                    Positioned(
-                      top: 10,
-                      right: 10,
-                      child: isMyExhibition
-                          ? PopupMenuButton<String>(
-                        icon: const Icon(
-                          Icons.more_vert,
-                          color: Colors.white,
-                        ),
-                        onSelected: (value) {
-                          switch (value) {
-                            case "preview":
-                              onPreview?.call();
-                              break;
-
-                            case "edit":
-                              onEdit?.call();
-                              break;
-
-                            case "delete":
-                              onDelete?.call();
-                              break;
-                          }
-                        },
-                        itemBuilder: (context) => const [
-                          PopupMenuItem(
-                            value: "preview",
-                            child: Text("Preview"),
-                          ),
-                          PopupMenuItem(
-                            value: "edit",
-                            child: Text("Edit"),
-                          ),
-                          PopupMenuItem(
-                            value: "delete",
-                            child: Text("Delete"),
-                          ),
-                        ],
-                      )
-                          : LargeBookmarkButton(
-                        exhibitionId: event.id ?? '',
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              /// IMAGE
+              SizedBox(
+                height: 150.h,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.vertical(
+                    top: Radius.circular(20.r),
+                  ),
+                  child: Stack(
+                    children: [
+                      Positioned.fill(
+                        child: imageUrl.isNotEmpty
+                            ? Image.network(
+                                imageUrl,
+                                fit: BoxFit.contain,
+                                width: double.infinity,
+                                errorBuilder: (_, __, ___) =>
+                                    _placeholder(theme),
+                              )
+                            : _placeholder(theme),
                       ),
-                    ),
-                  ],
+
+                      Positioned(
+                        top: 10,
+                        right: 10,
+                        child: isMyExhibition
+                            ? PopupMenuButton<String>(
+                                icon: const Icon(
+                                  Icons.more_vert,
+                                  color: Colors.white,
+                                ),
+                                onSelected: (value) {
+                                  switch (value) {
+                                    case "preview":
+                                      onPreview?.call();
+                                      break;
+
+                                    case "edit":
+                                      onEdit?.call();
+                                      break;
+
+                                    case "delete":
+                                      onDelete?.call();
+                                      break;
+                                  }
+                                },
+                                itemBuilder: (context) => const [
+                                  PopupMenuItem(
+                                    value: "preview",
+                                    child: Text("Preview"),
+                                  ),
+                                  PopupMenuItem(
+                                    value: "edit",
+                                    child: Text("Edit"),
+                                  ),
+                                  PopupMenuItem(
+                                    value: "delete",
+                                    child: Text("Delete"),
+                                  ),
+                                ],
+                              )
+                            : LargeBookmarkButton(exhibitionId: event.id ?? ''),
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
 
-            /// CONTENT
-            Expanded(
-              flex: 4,
-              child: Padding(
-                padding: EdgeInsets.all(10.w),
-                child: Column(
-                  crossAxisAlignment:
-                  CrossAxisAlignment.start,
-                  children: [
-
-                    Text(
-                      event.exhibitionName ??
-                          '',
-                      maxLines: 2,
-                      overflow:
-                      TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 13.sp,
-                        fontWeight:
-                        FontWeight.w700,
-                        color:
-                        AppThemeColors
-                            .textPrimary,
-                      ),
-                    ),
-
-                    SizedBox(height: 6.h),
-
-                    Row(
-                      children: [
-
-                        Icon(
-                          Icons.location_on,
-                          size: 12,
-                          color:
-                          AppThemeColors
-                              .accent,
+              /// CONTENT
+              Expanded(
+                flex: 4,
+                child: Padding(
+                  padding: EdgeInsets.all(10.w),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        event.exhibitionName ?? '',
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 13.sp,
+                          fontWeight: FontWeight.w700,
+                          color: theme.textMain,
                         ),
+                      ),
 
-                        SizedBox(width: 3.w),
+                      SizedBox(height: 6.h),
 
-                        Expanded(
-                          child: Text(
-                            event.venue ?? '',
-                            maxLines: 1,
-                            overflow:
-                            TextOverflow
-                                .ellipsis,
-                            style: TextStyle(
-                              fontSize: 10.sp,
-                              color:
-                              AppThemeColors
-                                  .textSecondary,
+                      Row(
+                        children: [
+                          Icon(
+                            Icons.location_on,
+                            size: 12,
+                            color: theme.accent,
+                          ),
+
+                          SizedBox(width: 3.w),
+
+                          Expanded(
+                            child: Text(
+                              event.venue ?? '',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 10.sp,
+                                color: theme.textSecondary,
+                              ),
                             ),
                           ),
+                        ],
+                      ),
+
+                      // const Spacer(),
+                      SizedBox(height: 6.h),
+
+                      Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 8.w,
+                          vertical: 4.h,
                         ),
-                      ],
-                    ),
-
-                   // const Spacer(),
-                    SizedBox(height: 6.h),
-
-                    Container(
-                      padding:
-                      EdgeInsets.symmetric(
-                        horizontal: 8.w,
-                        vertical: 4.h,
-                      ),
-                      decoration:
-                      BoxDecoration(
-                        color: AppThemeColors
-                            .gold
-                            .withOpacity(.15),
-                        borderRadius:
-                        BorderRadius
-                            .circular(30),
-                      ),
-                      child: Text(
-                        event.startingDate
-                            ?.toString()
-                            .split(' ')
-                            .first ??
-                            '',
-                        style: TextStyle(
-                          fontSize: 9.sp,
-                          fontWeight:
-                          FontWeight.w700,
-                          color:
-                          AppThemeColors
-                              .gold,
+                        decoration: BoxDecoration(
+                          color: theme.accentGold.withOpacity(.15),
+                          borderRadius: BorderRadius.circular(30),
+                        ),
+                        child: Text(
+                          event.startingDate?.toString().split(' ').first ?? '',
+                          style: TextStyle(
+                            fontSize: 9.sp,
+                            fontWeight: FontWeight.w700,
+                            color: theme.accentGold,
+                          ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
   }
-
-
 }
-
-
 
 // class EventGridCard extends StatefulWidget {
 //   final Exhibition event;
@@ -1298,12 +1233,8 @@ class EventGridCard extends StatelessWidget {
 //   }
 // }
 
-typedef PremiumSection   = ExhibitionSection;
+typedef PremiumSection = ExhibitionSection;
 typedef PremiumEventCard = EventListRow;
-
-
-
-
 
 class EventImageWidget extends StatefulWidget {
   final String imageUrl;
@@ -1316,13 +1247,10 @@ class EventImageWidget extends StatefulWidget {
   });
 
   @override
-  State<EventImageWidget> createState() =>
-      _EventImageWidgetState();
+  State<EventImageWidget> createState() => _EventImageWidgetState();
 }
 
-class _EventImageWidgetState
-    extends State<EventImageWidget> {
-
+class _EventImageWidgetState extends State<EventImageWidget> {
   Color? bgColor;
 
   @override
@@ -1336,8 +1264,7 @@ class _EventImageWidgetState
 
   Future<void> _extractColor() async {
     try {
-      final palette =
-      await PaletteGenerator.fromImageProvider(
+      final palette = await PaletteGenerator.fromImageProvider(
         NetworkImage(widget.imageUrl),
       );
 
@@ -1346,10 +1273,10 @@ class _EventImageWidgetState
       setState(() {
         bgColor =
             palette.vibrantColor?.color ??
-                palette.lightVibrantColor?.color ??
-                palette.darkVibrantColor?.color ??
-                palette.dominantColor?.color ??
-                context.appTheme.primary;
+            palette.lightVibrantColor?.color ??
+            palette.darkVibrantColor?.color ??
+            palette.dominantColor?.color ??
+            context.appTheme.primary;
       });
     } catch (_) {}
   }
@@ -1368,13 +1295,13 @@ class _EventImageWidgetState
         color: bgColor ?? theme.primary,
         child: widget.imageUrl.isNotEmpty
             ? Image.network(
-          widget.imageUrl,
-          fit: BoxFit.contain,
-          width: double.infinity,
-          errorBuilder: (_, __, ___) {
-            return _placeholder(theme);
-          },
-        )
+                widget.imageUrl,
+                fit: BoxFit.contain,
+                width: double.infinity,
+                errorBuilder: (_, __, ___) {
+                  return _placeholder(theme);
+                },
+              )
             : _placeholder(theme),
       ),
     );
@@ -1384,13 +1311,8 @@ class _EventImageWidgetState
     return Container(
       color: theme.primary,
       child: const Center(
-        child: Icon(
-          Icons.image_outlined,
-          color: Colors.white,
-          size: 40,
-        ),
+        child: Icon(Icons.image_outlined, color: Colors.white, size: 40),
       ),
     );
   }
 }
-
