@@ -89,6 +89,13 @@ class _UpdateProfileSheetState extends ConsumerState<UpdateProfileSheet> {
     print('[UpdateProfileSheet] _submit() called');
     setState(() => _isLoading = true);
 
+    // Grab the messenger (and any theme colors) BEFORE the async gap —
+    // `mounted` alone doesn't protect a post-await `ScaffoldMessenger.of(context)`
+    // lookup, since the sheet's element can be deactivated (e.g. dismissed
+    // while the request is in flight) while `mounted` still reads true.
+    final messenger = ScaffoldMessenger.of(context);
+    final savedColor = context.appTheme.sage;
+
     final success = await widget.viewModel.updateProfile(
       name:  _nameCtrl.text.trim(),
       email: _emailCtrl.text.trim(),
@@ -102,11 +109,11 @@ class _UpdateProfileSheetState extends ConsumerState<UpdateProfileSheet> {
 
     if (success) {
       Navigator.pop(context);
-      AppToast.success(context, 'Profile updated successfully');
+      AppToast.showRaw(messenger, 'Profile updated successfully', savedColor, Icons.check_circle_rounded);
     } else {
       // ✅ FIX: Show error snackbar when API fails
       final errMsg = widget.viewModel.state.profileError ?? 'Update failed. Please try again.';
-      AppToast.error(context, errMsg);
+      AppToast.showRaw(messenger, errMsg, AppToast.errorColor, Icons.error_outline_rounded);
     }
   }
 

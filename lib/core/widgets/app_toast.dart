@@ -6,13 +6,13 @@ import '../theme/app_colors.dart';
 class AppToast {
   AppToast._();
 
-  static const _error = Color(0xFFD94F4F);
+  static const errorColor = Color(0xFFD94F4F);
 
   static void success(BuildContext context, String message) => showRaw(
       ScaffoldMessenger.of(context), message, context.appTheme.sage, Icons.check_circle_rounded);
 
   static void error(BuildContext context, String message) =>
-      showRaw(ScaffoldMessenger.of(context), message, _error, Icons.error_outline_rounded);
+      showRaw(ScaffoldMessenger.of(context), message, errorColor, Icons.error_outline_rounded);
 
   static void info(BuildContext context, String message) => showRaw(
       ScaffoldMessenger.of(context), message, context.appTheme.primary, Icons.info_outline_rounded);

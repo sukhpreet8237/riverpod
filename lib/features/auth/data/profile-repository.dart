@@ -11,6 +11,7 @@
 
 import 'package:dio/dio.dart';
 import 'package:riverpod_sm_practise/core/network/api_constants.dart';
+import 'package:riverpod_sm_practise/features/auth/presentation/save_login_data.dart';
 
 class ProfileRepository {
 
@@ -23,15 +24,31 @@ class ProfileRepository {
       receiveTimeout: const Duration(seconds: 15),
       // Do NOT set a baseUrl here — we pass full URLs in each call
     ),
-  )..interceptors.add(
-    LogInterceptor(
-      requestBody:  true,   // prints what we SEND
-      responseBody: true,   // prints what server RETURNS
-      requestHeader: true,
-      error: true,
-      logPrint: (o) => print('[ProfileRepo] $o'),  // visible in console
-    ),
-  );
+  )
+    // ✅ FIX: this Dio instance never attached the session token, so every
+    // call (including updateProfile) hit the server unauthenticated and
+    // got back 401 "Not logged in" regardless of the user's actual session.
+    // Mirror ApiClient's interceptor so the Bearer token is sent here too.
+    ..interceptors.add(
+      InterceptorsWrapper(
+        onRequest: (options, handler) async {
+          final token = await SessionManager.getToken();
+          if (token != null && token.isNotEmpty) {
+            options.headers['Authorization'] = 'Bearer $token';
+          }
+          handler.next(options);
+        },
+      ),
+    )
+    ..interceptors.add(
+      LogInterceptor(
+        requestBody:  true,   // prints what we SEND
+        responseBody: true,   // prints what server RETURNS
+        requestHeader: true,
+        error: true,
+        logPrint: (o) => print('[ProfileRepo] $o'),  // visible in console
+      ),
+    );
 
   // ──────────────────────────────────────────────────────
   // UPDATE PROFILE
