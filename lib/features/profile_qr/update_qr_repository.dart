@@ -63,6 +63,12 @@ class UpdateProfileRepository {
         },
         options: Options(
           contentType: Headers.formUrlEncodedContentType,
+          // This endpoint requires the caller's session — without this
+          // header the backend rejected every request as unauthenticated.
+          headers: {
+            if (existingToken.isNotEmpty)
+              'Authorization': 'Bearer $existingToken',
+          },
         ),
       );
 

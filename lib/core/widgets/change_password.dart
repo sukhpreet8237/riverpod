@@ -89,6 +89,8 @@ class _ChangePasswordSheetState extends State<ChangePasswordSheet> {
 
     if (ok) {
       setState(() => _otpSent = true);
+      if (!mounted) return;
+      AppToast.info(context, 'OTP sent to your email');
     } else {
       // ✅ FIX: Show the actual error message from the API
       if (!mounted) return;

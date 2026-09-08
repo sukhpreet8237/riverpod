@@ -26,6 +26,11 @@ class ExhibitionServiceDetailScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    ref.listen(exhibitionServiceDetailProvider(serviceId), (previous, next) {
+      if (next.hasError && (previous == null || !previous.hasError)) {
+        AppToast.error(context, next.error.toString());
+      }
+    });
     final state = ref.watch(exhibitionServiceDetailProvider(serviceId));
     final theme = context.appTheme;
 

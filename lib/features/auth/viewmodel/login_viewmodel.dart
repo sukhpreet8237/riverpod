@@ -387,22 +387,27 @@ class LoginViewModel extends StateNotifier<LoginState> {
     print('[LoginVM] updateUser() — name: ${updatedUser.name}, qrCode updated: ${updatedUser.qrCode != null}');
   }
 
+  /// Always clears the local session, even if the remote logout call fails.
+  /// Returns false only to signal that failure to the caller (e.g. for a
+  /// toast) — the user is still logged out locally either way.
   Future<bool> logout() async {
     final token = state.token;
-    if (token == null) { await SessionManager.clear();
-    _clearSession(); return true; }
-    state = state.copyWith(isLoggingOut: true);
-    try {
-      await repository.logout(token: token);
-      await SessionManager.clear();
-      _clearSession();
-      return true;
-    } catch (e) {
-      print('[LoginVM] logout ERROR: $e');
+    if (token == null) {
       await SessionManager.clear();
       _clearSession();
       return true;
     }
+    state = state.copyWith(isLoggingOut: true);
+    var remoteSucceeded = true;
+    try {
+      await repository.logout(token: token);
+    } catch (e) {
+      print('[LoginVM] logout ERROR: $e');
+      remoteSucceeded = false;
+    }
+    await SessionManager.clear();
+    _clearSession();
+    return remoteSucceeded;
   }
 
   /// Verifies [password] with the server, then permanently deletes the

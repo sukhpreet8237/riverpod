@@ -12,6 +12,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:riverpod_sm_practise/core/theme/app_colors.dart';
+import 'package:riverpod_sm_practise/core/widgets/app_toast.dart';
 import 'package:riverpod_sm_practise/features/exhibition_services/exhibition_services_detail.dart';
 import 'package:riverpod_sm_practise/features/exhibition_services/exhibition_services_model.dart';
 import 'package:riverpod_sm_practise/features/exhibition_services/exhibition_services_vm.dart';
@@ -40,6 +41,11 @@ class _ExhibitionServicesScreenState
 
   @override
   Widget build(BuildContext context) {
+    ref.listen(exhibitionServiceProvider, (previous, next) {
+      if (next.error != null && next.error != previous?.error) {
+        AppToast.error(context, next.error!);
+      }
+    });
     final state = ref.watch(exhibitionServiceProvider);
     final theme = context.appTheme;
 

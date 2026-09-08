@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:riverpod_sm_practise/core/theme/app_colors.dart';
+import 'package:riverpod_sm_practise/core/widgets/app_toast.dart';
 import 'package:riverpod_sm_practise/features/auth/model/exhibition_model.dart';
 import 'package:riverpod_sm_practise/features/auth/presentation/CompanyDetailScreen.dart';
 import 'package:riverpod_sm_practise/features/auth/presentation/exhibition_detail_screen.dart';
@@ -154,6 +155,11 @@ class _ExploreSearchHeaderState extends ConsumerState<ExploreSearchHeader> {
 
   @override
   Widget build(BuildContext context) {
+    ref.listen(searchProvider, (previous, next) {
+      if (next.error != null && next.error != previous?.error) {
+        AppToast.error(context, 'Could not connect. Try again.');
+      }
+    });
     final searchState = ref.watch(searchProvider);
     if (searchState.isVisible &&
         _controller.text.trim().isNotEmpty &&

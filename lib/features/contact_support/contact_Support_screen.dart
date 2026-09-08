@@ -13,6 +13,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:riverpod_sm_practise/core/theme/app_colors.dart';
+import 'package:riverpod_sm_practise/core/widgets/app_toast.dart';
 import 'package:riverpod_sm_practise/features/auth/viewmodel/login_viewmodel.dart';
 import 'package:riverpod_sm_practise/features/contact_support/support_viewmodel.dart';
 
@@ -108,7 +109,12 @@ class _ContactSupportScreenState
       message: _messageCtrl.text.trim(),
     );
 
-    if (success) _successCtrl.forward();
+    if (success) {
+      _successCtrl.forward();
+    } else if (mounted) {
+      final error = ref.read(supportViewModelProvider).error ?? 'Submission failed.';
+      AppToast.error(context, error);
+    }
   }
 
   @override

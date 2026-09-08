@@ -777,6 +777,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:riverpod_sm_practise/core/theme/app_colors.dart';
+import 'package:riverpod_sm_practise/core/widgets/app_toast.dart';
 import 'package:riverpod_sm_practise/core/widgets/exhibition_section.dart';
 import 'package:riverpod_sm_practise/features/auth/model/exhibition_model.dart';
 import 'package:riverpod_sm_practise/features/auth/presentation/exhibition_detail_screen.dart';
@@ -851,6 +852,11 @@ class _WishlistScreenState extends ConsumerState<WishlistScreen> {
   @override
   Widget build(BuildContext context) {
     final theme       = context.appTheme;
+    ref.listen(wishlistViewModelProvider, (previous, next) {
+      if (next.error != null && next.error != previous?.error) {
+        AppToast.error(context, next.error!);
+      }
+    });
     final state       = ref.watch(wishlistViewModelProvider);
     final exhibitions = state.items.map(_toExhibition).toList();
     print('[WishlistScreen] build() — isLoading=${state.isLoading}, '

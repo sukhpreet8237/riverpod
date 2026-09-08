@@ -210,6 +210,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_sm_practise/core/theme/app_colors.dart';
+import 'package:riverpod_sm_practise/core/widgets/app_toast.dart';
 import 'package:riverpod_sm_practise/core/widgets/change_password.dart';
 import 'package:riverpod_sm_practise/core/widgets/profile_widgets.dart';
 import 'package:riverpod_sm_practise/core/widgets/update_profile_sheet.dart';
@@ -364,10 +365,18 @@ class ProfileScreen extends ConsumerWidget {
     if (confirmed != true || !context.mounted) return;
 
     // Step 2: Call logout API + clear state
-    await loginVM.logout();
+    final remoteSucceeded = await loginVM.logout();
+
+    if (!context.mounted) return;
+
+    if (remoteSucceeded) {
+      AppToast.success(context, 'Logged out successfully');
+    } else {
+      AppToast.error(context, 'Logged out, but the server could not be notified');
+    }
 
     // Step 3: Navigate to login, remove all previous routes
-    if (context.mounted) context.go('/login');
+    context.go('/login');
   }
 
   void _openUpdateProfile(BuildContext ctx, UserModel user, ProfileViewModel vm) {

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:riverpod_sm_practise/core/widgets/app_toast.dart';
 import 'package:riverpod_sm_practise/features/auth/presentation/become_organiser_Screen.dart';
 import 'package:riverpod_sm_practise/features/auth/viewmodel/login_viewmodel.dart';
 
@@ -112,14 +113,7 @@ class OrganiserPermissionDialog extends ConsumerWidget {
 
             if (selectedRole == "ORGANISER") {
 
-              ScaffoldMessenger.of(context)
-                  .showSnackBar(
-                const SnackBar(
-                  content: Text(
-                    "Role updated successfully",
-                  ),
-                ),
-              );
+              AppToast.success(context, "Role updated successfully");
 
               context.push("/add-exhibition");
 
